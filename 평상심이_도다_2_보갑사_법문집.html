@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>평상심이 도다 2 — 보갑사 관음재일 법문집</title>
+  <meta name="theme-color" content="#7a3e2d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="보갑사 서재" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #efe9de;
+      --bg-paper: #fffdf9;
+      --bg-accent: #f4ede1;
+      --bg-quote: #f7f1e6;
+      --text-main: #26221e;
+      --text-sub: #5c534a;
+      --text-muted: #8a7f73;
+      --accent-primary: #7a3e2d;
+      --accent-gold: #a9844f;
+      --accent-ink: #3c342d;
+      --border-soft: #e3d9c8;
+      --shadow-paper: 0 12px 32px rgba(48, 36, 24, 0.09);
+      --font-serif: 'Noto Serif KR', 'Batang', 'Georgia', serif;
+      --font-sans: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --base-font-size: 21px;
+    }
+
+    body.theme-dark {
+      --bg-page: #141210;
+      --bg-paper: #211e1b;
+      --bg-accent: #2a2622;
+      --bg-quote: #28231e;
+      --text-main: #e7dfd5;
+      --text-sub: #bfb4a7;
+      --text-muted: #8e8377;
+      --accent-primary: #d4896e;
+      --accent-gold: #cba870;
+      --accent-ink: #d9cfc4;
+      --border-soft: #3a342e;
+      --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: var(--base-font-size);
+      line-height: 2.02;
+      letter-spacing: -0.015em;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding-bottom: 84px;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .topbar-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-badge {
+      font-size: 0.72rem;
+      color: var(--accent-primary);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-accent);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.32rem 0.62rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-primary);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 2.2rem auto 4.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.4rem 1.2rem;
+      font-family: var(--font-sans);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .sidebar-heading {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.08em;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-sub);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .toc-list a:hover,
+    .toc-list a.active {
+      background: var(--bg-accent);
+      color: var(--accent-primary);
+      border-left-color: var(--accent-primary);
+      font-weight: 500;
+    }
+
+    .toc-chapter-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      margin-right: 0.35rem;
+      font-weight: 600;
+    }
+
+    /* Pages Stack: Each chapter is its own distinct page */
+    .book-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+
+    .book-page {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      box-shadow: var(--shadow-paper);
+      padding: 4rem 4.2rem 3.4rem;
+      position: relative;
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .book-page.cover-page {
+      page-break-before: auto;
+      break-before: auto;
+      padding: 4.5rem 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 72%);
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Page Footer Marker */
+    .page-footer {
+      margin-top: 3.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Cover Design */
+    .cover-frame {
+      border: 1px solid color-mix(in srgb, var(--accent-gold) 58%, transparent);
+      padding: 4rem 2.6rem;
+      position: relative;
+    }
+
+    .cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, transparent);
+      pointer-events: none;
+    }
+
+    .cover-ornament {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.8rem;
+      color: var(--accent-gold);
+      opacity: 0.9;
+    }
+
+    .cover-series {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      letter-spacing: 0.24em;
+      color: var(--accent-gold);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      margin-bottom: 1.3rem;
+      text-align: center;
+    }
+
+    .cover-subtitle {
+      font-size: 1.18rem;
+      color: var(--text-sub);
+      font-weight: 400;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.85;
+      text-align: center;
+    }
+
+    .cover-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 0 auto 2rem;
+    }
+
+    .cover-meta {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    .cover-meta strong {
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* Chapter Header & Minimalist Buddhist Illustration */
+    .chapter-header {
+      margin-bottom: 2.9rem;
+      text-align: center;
+    }
+
+    .chapter-art-wrap {
+      margin: 0.4rem auto 2.3rem;
+      max-width: 350px;
+      padding: 1.25rem 1.5rem 0.9rem;
+      background: color-mix(in srgb, var(--bg-accent) 70%, transparent);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    .chapter-art {
+      width: 100%;
+      height: auto;
+      max-height: 148px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .chapter-art-caption {
+      margin-top: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .chapter-label {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--accent-gold);
+      margin-bottom: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .chapter-label::before,
+    .chapter-label::after {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--accent-gold);
+      opacity: 0.65;
+    }
+
+    .chapter-title {
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+
+    .chapter-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    /* Preface balanced spacing */
+    #preface .chapter-art-wrap {
+      margin-top: 1.2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    #preface .chapter-label {
+      margin-bottom: 1.25rem;
+    }
+
+    #preface .chapter-header {
+      margin-bottom: 3.4rem;
+    }
+
+    #preface p {
+      margin-bottom: 2.1rem;
+      line-height: 2.18;
+    }
+
+    h3.subhead {
+      font-size: 1.18em;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 2.9rem 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h3.subhead::before {
+      content: "◆";
+      font-size: 0.62rem;
+      color: var(--accent-gold);
+    }
+
+    p {
+      margin-bottom: 1.45rem;
+      text-align: justify;
+      word-break: keep-all;
+    }
+
+    /* Callout / Quote Boxes */
+    blockquote.dharma-quote {
+      margin: 2.4rem 0;
+      padding: 1.5rem 1.85rem;
+      background: var(--bg-quote);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 1.03em;
+      color: var(--text-main);
+      line-height: 1.9;
+    }
+
+    blockquote.dharma-quote p {
+      margin-bottom: 0;
+    }
+
+    /* Highlight Insight Card */
+    .insight-box {
+      margin: 2.7rem 0;
+      padding: 1.65rem 1.85rem;
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    .insight-title {
+      font-family: var(--font-sans);
+      font-size: 0.96em;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    .insight-box p {
+      font-size: 0.95em;
+      color: var(--text-sub);
+      margin-bottom: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .insight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Aphorism Cards */
+    .aphorism-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.05rem;
+      margin-top: 1.5rem;
+    }
+
+    .aphorism-card {
+      padding: 1.2rem 1.45rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: var(--bg-paper);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .aphorism-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.2rem;
+    }
+
+    .aphorism-text strong {
+      display: block;
+      font-size: 1.04em;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .aphorism-text span {
+      font-size: 0.94em;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* Reflection List */
+    .reflection-list {
+      list-style: none;
+      margin-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .reflection-list li {
+      padding: 0.95rem 1.25rem;
+      background: var(--bg-accent);
+      border-radius: 8px;
+      font-size: 0.96em;
+      color: var(--text-sub);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    /* Colophon */
+    .colophon {
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.7rem;
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+
+    .colophon h4 {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .colophon p {
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .colophon a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Mobile TOC */
+    .mobile-toc-btn {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        margin-top: 1rem;
+      }
+
+      .sidebar {
+        position: static;
+        display: none;
+        margin-bottom: 1rem;
+      }
+
+      .sidebar.open {
+        display: block;
+      }
+
+      .mobile-toc-btn {
+        display: inline-block;
+      }
+
+      .book-page {
+        padding: 2.4rem 1.5rem 2.2rem;
+      }
+
+      .book-page.cover-page {
+        padding: 2.6rem 1.4rem;
+        min-height: auto;
+      }
+
+      .cover-frame {
+        padding: 2.4rem 1.2rem;
+      }
+    }
+
+    /* Audiobook / TTS Player Styles */
+    .chapter-play-btn {
+      margin-top: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.36rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent-gold) 65%, var(--border-soft));
+      background: var(--bg-accent);
+      color: var(--accent-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-play-btn:hover {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .tts-active {
+      background: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important;
+      box-shadow: -5px 0 0 0 var(--accent-primary);
+      border-radius: 6px;
+      transition: background-color 0.25s ease;
+    }
+
+    .audio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: color-mix(in srgb, var(--bg-paper) 95%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.08);
+      padding: 0.65rem 1.4rem;
+      font-family: var(--font-sans);
+      transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+
+    .audio-bar.hidden {
+      transform: translateY(110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .audio-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .audio-btn {
+      background: var(--bg-accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.38rem 0.72rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-primary);
+    }
+
+    .audio-btn.primary {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+      min-width: 82px;
+      justify-content: center;
+    }
+
+    .audio-btn.primary:hover {
+      filter: brightness(1.08);
+      color: #fff;
+    }
+
+    .audio-status {
+      flex: 1 1 220px;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .audio-status-text {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-status-text strong {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .audio-progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
+      transition: width 0.25s ease;
+    }
+
+    .audio-settings {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-select {
+      background: var(--bg-accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 0.34rem 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      max-width: 155px;
+    }
+
+    .audio-bgm-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 0.22rem 0.5rem;
+    }
+
+    .bgm-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      padding: 0.1rem 0.2rem;
+    }
+
+    .bgm-toggle-btn.active {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .bgm-volume {
+      width: 58px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: 148px;
+      }
+      .audio-bar {
+        padding: 0.6rem 0.9rem;
+      }
+      .audio-bar-inner {
+        gap: 0.55rem;
+      }
+      .audio-settings {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .audio-select {
+        flex: 1;
+        max-width: none;
+      }
+    }
+
+
+    .audio-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .audio-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+    }
+
+    .audio-seek {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .chapter-play-btn.playing {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    /* Print Styles: Strict New Page Per Chapter & Balanced Vertical Rhythm */
+    @page {
+      size: A4;
+      margin: 19mm 17mm;
+    }
+
+    @media print {
+      #progress-bar,
+      .topbar,
+      .sidebar,
+      .audio-bar,
+      .chapter-play-btn,
+      #audioBarToggle {
+        display: none !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 13.5pt;
+        line-height: 1.92;
+        padding-bottom: 0 !important;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .book-pages {
+        display: block;
+      }
+
+      .book-page {
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0.8rem 0 0;
+        margin: 0;
+        page-break-before: always;
+        break-before: page;
+        background: #fff !important;
+      }
+
+      .book-page.cover-page {
+        page-break-before: auto;
+        break-before: auto;
+        min-height: 248mm;
+        padding: 2rem 1rem;
+      }
+
+      .cover-subtitle,
+      .chapter-lead {
+        text-align: center !important;
+      }
+
+      .chapter-art-wrap {
+        margin: 0.5rem auto 2.2rem;
+      }
+
+      .chapter-label {
+        margin-bottom: 1rem;
+      }
+
+      .chapter-title {
+        margin-bottom: 1.05rem;
+      }
+
+      .chapter-header {
+        margin-bottom: 2.7rem;
+      }
+
+      #preface {
+        padding-top: 2.2rem;
+      }
+
+      #preface .chapter-art-wrap {
+        margin-top: 0.5rem;
+        margin-bottom: 3rem;
+      }
+
+      #preface .chapter-label {
+        margin-bottom: 1.3rem;
+      }
+
+      #preface .chapter-header {
+        margin-bottom: 3.6rem;
+      }
+
+      #preface p {
+        line-height: 2.25;
+        margin-bottom: 2.3rem;
+      }
+
+      h3.subhead {
+        margin: 2.9rem 0 1.25rem;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      p {
+        margin-bottom: 1.45rem;
+      }
+
+      blockquote.dharma-quote {
+        margin: 2.5rem 0;
+        padding: 1.45rem 1.8rem;
+      }
+
+      .insight-box {
+        margin: 2.7rem 0;
+        padding: 1.6rem 1.8rem;
+      }
+
+      .chapter-art-wrap,
+      blockquote.dharma-quote,
+      .insight-box,
+      .aphorism-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .page-footer {
+        display: none;
+      }
+
+      .tts-active {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="ctrl-btn" href="index.html" title="보갑사 디지털 서재로 돌아가기">← 서재</a>
+      <button class="ctrl-btn mobile-toc-btn" id="tocToggle">목차</button>
+      <span class="topbar-title">평상심이 도다 2</span>
+      <span class="topbar-badge">여항산 보갑사 관음재일 법문</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="audioBarToggle" title="오디오북 플레이어 열기/닫기">🎧 듣기</button>
+      <button class="ctrl-btn" id="fontDec" title="글자 작게">가-</button>
+      <button class="ctrl-btn" id="fontInc" title="글자 크게">가+</button>
+      <button class="ctrl-btn" id="themeToggle" title="야간/주간 모드">야간 모드</button>
+      <button class="ctrl-btn" onclick="window.print()" title="인쇄 또는 PDF 저장 (챕터별 새 페이지)">인쇄 / PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading">차 례</div>
+      <ul class="toc-list">
+        <li><a href="#cover"><span class="toc-chapter-num">表</span>표지</a></li>
+        <li><a href="#preface"><span class="toc-chapter-num">序</span>책머리에</a></li>
+        <li><a href="#ch1"><span class="toc-chapter-num">01</span>진실을 넘어선 습관과 전생</a></li>
+        <li><a href="#ch2"><span class="toc-chapter-num">02</span>문턱을 낮추고 씨앗을 남기는 기도</a></li>
+        <li><a href="#ch3"><span class="toc-chapter-num">03</span>하늘 천마(天魔)를 항복받는 공부</a></li>
+        <li><a href="#ch4"><span class="toc-chapter-num">04</span>칼을 내려놓고 불을 끄는 기도</a></li>
+        <li><a href="#ch5"><span class="toc-chapter-num">05</span>말의 마구니와 부처의 눈</a></li>
+        <li><a href="#appendix"><span class="toc-chapter-num">附</span>마음에 새기는 핵심 법어</a></li>
+      </ul>
+    </aside>
+
+    <main class="book-pages">
+      <!-- 표지 페이지 -->
+      <section class="book-page cover-page" id="cover">
+        <div class="cover-frame">
+          <!-- 표지 문양: 열린 일원상과 피어나는 연꽃 -->
+          <svg class="cover-ornament" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M40 10C57 10 70 23 70 40C70 57 57 70 40 70C23 70 10 57 10 40C10 25 20 13 33 10.8" stroke-width="1.8" opacity="0.7" />
+            <path d="M40 20C34 31 34 43 40 53C46 43 46 31 40 20Z" />
+            <path d="M40 53C30 47 22 39 20 29C29 31 36 39 40 53Z" />
+            <path d="M40 53C50 47 58 39 60 29C51 31 44 39 40 53Z" />
+            <path d="M25 60H55" opacity="0.85" />
+          </svg>
+          <div class="cover-series">여항산 보갑사 관음재일 법문집 · 제4권</div>
+          <h1 class="cover-title">평상심이 도다 2</h1>
+          <p class="cover-subtitle">
+            지금 금생의 내 행동이 곧 전생이요, 감각의 고집이 곧 천마(天魔)다.<br />
+            나의 습관을 항복받고 일상 뒤끝을 맑게 가꿀 때 비로소 부처의 눈이 열린다
+          </p>
+          <div class="cover-divider"></div>
+          <div class="cover-meta">
+            <strong>법회 일시</strong> &nbsp;2016년 4월 30일 (불기 2560년 병신년 음력 3월 24일 관음재일)<br />
+            <strong>설 법 자</strong> &nbsp;묘일심 대법사<br />
+            <strong>법회 도량</strong> &nbsp;여항산 보갑사 진동 포교원
+          </div>
+        </div>
+      </section>
+
+      <!-- 책머리에 (새 페이지) -->
+      <section class="book-page chapter" id="preface">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 서문 일러스트: 아침 햇살 아래 맑은 길과 연잎 -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="아침 햇살과 고요한 수행의 길">
+              <circle cx="160" cy="44" r="22" fill="var(--accent-gold)" opacity="0.18" />
+              <path d="M160 14V20M130 44H136M184 44H190M139 23L143 27M181 23L177 27" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M58 118C98 94 128 86 160 86C192 86 222 94 262 118" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <path d="M160 86C150 98 144 110 132 122" stroke="var(--accent-gold)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M160 86C170 98 176 110 188 122" stroke="var(--accent-gold)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M108 122H212" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">내 습관을 꿰뚫어 보는 자리가 곧 평상심의 도(道)</div>
+          </div>
+          <div class="chapter-label">PREFACE</div>
+          <h2 class="chapter-title">책머리에 — ‘평상심시도(平常心是道)’ 두 번째 이야기</h2>
+          <button class="chapter-play-btn" data-chapter="preface" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          2016년 4월 30일(불기 2560년 병신년 음력 3월 24일) 여항산 보갑사 진동 포교원 관음재일 법회에서 묘일심 대법사님이 설하신 이 법문은 지난 관음재일 <strong>‘평상심이 도다’</strong>에 이어 미처 다 풀지 못했던 깊은 이야기를 마무리하는 두 번째 편입니다.
+        </p>
+        <p>
+          배고픔에 출가했으나 습관을 다스리지 못해 발가락을 잘라내고 새 문신의 업연에 시달린 스님의 이야기, 공예 솜씨와 끼만 믿고 기도를 가벼이 여긴 어머니와 아이의 공부 사연, 하늘 천마(天魔)를 항복받기 위해 살이 쏙 빠지도록 자신을 다잡은 서른네 살 청년, 하루 다라니 천 독의 뜨거운 칼을 내려놓고 관세음보살께 마음을 바친 보살님, 그리고 시냇물 속에 비친 보덕각시의 일화까지—.
+        </p>
+        <p>
+          어느 것 하나 허투루 넘길 수 없는 생생한 삶의 거울 앞에서, “아는 것이 부처요 모르는 것이 중생”이라는 가르침을 가슴 깊이 새겨 보시기 바랍니다.
+        </p>
+
+        <div class="page-footer">
+          <span>평상심이 도다 2 — 보갑사 법문집</span>
+          <span>序</span>
+        </div>
+      </section>
+
+      <!-- 제1장 (새 페이지) -->
+      <section class="book-page chapter" id="ch1">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 제1장 일러스트: 경전 두루마리와 날아오르는 새 -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="경전과 자유롭게 날아가는 새">
+              <circle cx="160" cy="68" r="46" stroke="var(--accent-gold)" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.5" />
+              <!-- 날아가는 새 -->
+              <path d="M138 42C146 34 154 36 160 44C166 36 174 34 182 42" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M188 30C193 26 198 27 201 32C204 27 209 26 214 30" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.8" />
+              <!-- 펼친 경전 두루마리 -->
+              <rect x="108" y="72" width="104" height="36" rx="4" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <rect x="100" y="68" width="10" height="44" rx="4" stroke="var(--accent-gold)" stroke-width="1.6" fill="var(--bg-paper)" />
+              <rect x="210" y="68" width="10" height="44" rx="4" stroke="var(--accent-gold)" stroke-width="1.6" fill="var(--bg-paper)" />
+              <line x1="126" y1="84" x2="194" y2="84" stroke="var(--accent-gold)" stroke-width="1.2" opacity="0.7" />
+              <line x1="126" y1="94" x2="184" y2="94" stroke="var(--accent-gold)" stroke-width="1.2" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">경전을 가까이하고 정진을 놓지 않을 때 업의 그늘이 벗겨진다</div>
+          </div>
+          <div class="chapter-label">CHAPTER 01</div>
+          <h2 class="chapter-title">진실을 넘어선 습관과 전생의 그림자</h2>
+          <p class="chapter-lead">배고파 출가한 스님의 잣 과식, 팔에 새긴 새 문신, 그리고 지금 행동이 곧 전생인 이치</p>
+          <button class="chapter-play-btn" data-chapter="ch1" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          지난 법회에서 매일 찻집에 눌러앉아 하루 종일 차만 마시던 어느 스님의 이야기를 꺼냈습니다. 그 스님에게 대법사님이 물었습니다. “스님, 출가하실 때는 뜻이 있어서 출가하셨을 텐데, 그 뜻이 무엇이옵니까?”
+        </p>
+
+        <h3 class="subhead">배가 고파 출가한 사연과 잣 반 되의 과식</h3>
+        <p>
+          스님의 대답은 뜻밖에도 소박하고 애달팠습니다. “저는 출가한 별 뜻이 없습니다. 배가 고파서 출가했습니다.” 아버지가 일찍 돌아가시고 젊은 어머니가 재혼한 뒤 할머니 밑에서 자랐는데, 할머니마저 일찍 세상을 떠나시자 잘 곳도 먹을 것도 없어 늘 외롭고 배가 고팠다는 것입니다.
+        </p>
+        <p>
+          출가하면 배는 곯지 않겠다 싶어 절에 들어왔더니 과연 먹을 것이 넉넉했습니다. 그런데 하루 종일 차를 마시다 보니 속이 허해지고, 그 허기를 달래려고 날마다 잣을 반 되 가까이 쉬지 않고 먹어댔습니다. 그렇게 지나친 과다 섭취가 쌓여 결국 당뇨 합병증으로 발가락을 하나, 둘, 셋이나 잘라내고, 승복을 입은 채 목발을 짚고 다니는 안타까운 처지에 이르고 말았습니다.
+        </p>
+
+        <h3 class="subhead">금생의 내 행동이 곧 전생이다 — 새 문신의 업연</h3>
+        <p>
+          어느 날 식사 자리를 마련해 스님에게 진심 어린 직언을 건넸습니다. 과다 섭취로 온몸의 피부가 쩍쩍 갈라지고 부스럼이 돋아 여름이면 속옷에 피고름이 배어 나올 지경이었습니다.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “전생이 따로 있는 것이 아닙니다.<br />
+            지금 금생에 내가 하는 이 행동이 곧 전생입니다.<br />
+            전생에도 이렇듯 안이하게 살았기에 복도 덕도 쌓지 못한 것입니다.”
+          </p>
+        </blockquote>
+
+        <p>
+          노력이 부족하니 인연 맺은 여인을 행복하게 해주지 못하고 헤어졌고, 그 여인의 깊은 원한이 따라와 스님 곁에서 새소리로 울고 있다고 일러주었습니다. 그러자 스님이 깜짝 놀라며 소매를 걷어 올렸습니다. 팔에 <strong>새 한 마리 문신</strong>이 새겨져 있었고, 공교롭게도 그 문신을 한 뒤부터 몸에 부스럼이 돋고 모든 일이 꼬이기 시작했다는 것입니다.
+        </p>
+        <p>
+          “그 넋을 어떻게 달래주어야 합니까?” 묻는 스님에게 대법사님은 오직 <strong>경전을 가까이하고 정진을 놓지 않는 길</strong>뿐이라고 수없이 일러주었습니다. 하지만 이미 스님의 습관이 자기 안의 진실을 넘어서 버렸기에, 끝내 제 업에서 해탈하지 못하고 말았습니다.
+        </p>
+
+        <div class="insight-box">
+          <div class="insight-title">열심히 사는 것과 ‘습(習)’을 버리는 것은 다르다</div>
+          <p>
+            우리 역시 스스로를 돌아보면 열심히 일하고 열심히 살아가는 만큼 자신의 나쁜 습관도 함께 버려야 합니다. 그러나 대부분은 열심히 사는 것은 사는 대로 두고, 습관은 습관대로 그대로 끌어안고 살아갑니다. 그러니 아무리 애써 살아도 그것이 복도 되고 덕도 되지 못하는 삶이 되고 맙니다.
+          </p>
+        </div>
+
+        <div class="page-footer">
+          <span>제1장 · 진실을 넘어선 습관과 전생</span>
+          <span>1</span>
+        </div>
+      </section>
+
+      <!-- 제2장 (새 페이지) -->
+      <section class="book-page chapter" id="ch2">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 제2장 일러스트: 활짝 열린 사찰 산문과 씨앗에서 자라는 새싹 -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="열린 문과 자라나는 씨앗">
+              <!-- 전통 지붕과 활짝 열린 문 (문턱 없는 낮은 문) -->
+              <path d="M96 46C124 38 196 38 224 46L212 58H108L96 46Z" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <line x1="120" y1="58" x2="120" y2="114" stroke="var(--accent-primary)" stroke-width="1.8" />
+              <line x1="200" y1="58" x2="200" y2="114" stroke="var(--accent-primary)" stroke-width="1.8" />
+              <!-- 문 가운데 씨앗과 새싹 -->
+              <ellipse cx="160" cy="112" rx="8" ry="4.5" stroke="var(--accent-gold)" stroke-width="1.5" fill="var(--bg-paper)" />
+              <path d="M160 107V78" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M160 92C148 88 142 82 140 74C150 75 157 81 160 92Z" stroke="var(--accent-gold)" stroke-width="1.4" fill="var(--bg-paper)" />
+              <path d="M160 88C172 84 178 78 180 70C170 71 163 77 160 88Z" stroke="var(--accent-primary)" stroke-width="1.4" fill="var(--bg-paper)" />
+              <!-- 문턱 없이 평평한 바닥선 -->
+              <path d="M84 114H236" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">문턱을 낮추고 내일을 위한 정진의 씨앗을 남겨라</div>
+          </div>
+          <div class="chapter-label">CHAPTER 02</div>
+          <h2 class="chapter-title">문턱을 낮추고 씨앗을 남기는 기도</h2>
+          <p class="chapter-lead">울산과 칠원에서 온 두 보살의 상담, 끼와 산만함의 상대성 원리, 그리고 기도의 힘</p>
+          <button class="chapter-play-btn" data-chapter="ch2" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          며칠 전, 울산에서 한 보살님이 칠원에 사는 사촌 동생과 함께 상담을 받으러 찾아왔습니다. 상담은 결코 거창한 점사가 아니었습니다. 대법사님은 첫눈에 그 사람의 막힌 자리를 짚어주었습니다.
+        </p>
+
+        <h3 class="subhead">문턱을 높이고 문을 잠가놓으면 누가 들어오겠는가</h3>
+        <p>
+          “보살님, 신명(神明, 자기 고집과 기운)이 과해서 되는 일이 없겠습니다.” 보살님이 신명이 무엇이냐고 묻자 대법사님은 알기 쉽게 비유해 주었습니다. 자신이 보고 듣고 마음 내는 고집이 도를 지나치면 하고자 하는 일이 열리지 않는다는 것입니다.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “문턱이 없고 문이 활짝 열려 있어야 사람이 들어오기 쉽지,<br />
+            문턱을 높여놓고 문을 꽉 잠가놓으면 어느 누구도 들어올 수 없습니다.”
+          </p>
+        </blockquote>
+
+        <h3 class="subhead">일 년 농사지어 한입에 털어 넣으면 내년 씨앗이 없다</h3>
+        <p>
+          옆에서 법문을 듣던 사촌 동생도 마음이 움직여 상담을 청했습니다. 대법사님은 “자식에게 복을 지어주어야 합니다”라고 일러주었습니다. 열 문제 중 아홉 문제를 맞히고 한 문제를 틀려도 고민할 판에, 그 아들은 아홉 문제를 틀리고 한 문제만 맞히는 형편이었습니다.
+        </p>
+        <p>
+          어머니는 공예를 하며 손재주가 뛰어나고 ‘끼’가 넘치는 사람이었습니다. 새벽 기도를 일러주자 “아이고, 일찍 일어나서 기도하면 뭐 합니까? 기도 안 해도 이렇게 열심히 사는 모습이 잘 사는 것 아닙니까?” 하고 반문했습니다.
+        </p>
+        <p>
+          그러나 끼와 자기 생각만 믿고 살아가는 것은 <strong>일 년 내내 땀 흘려 농사지은 곡식을 한입에 톡 털어 먹어버리는 것</strong>과 같습니다. 다음에 심을 <strong>씨앗</strong>이 사라져 버리는 것입니다. 스승을 생각하며 아침저녁으로 정진하고 기도하는 것이 바로 삶과 자식을 위한 씨앗을 남겨두는 일입니다.
+        </p>
+
+        <h3 class="subhead">어머니의 마음과 아이의 공부 — 상대성 원리</h3>
+        <p>
+          아침저녁으로 기도해 내 안에 정진력과 내공의 빛이 쌓이면, 그 고요한 마음이 고스란히 아이에게 전해집니다. 반대로 어머니의 들뜬 끼와 산만한 기운이 아이에게 흘러가면, 아이 역시 마음이 산만해져 공부가 될 수 없습니다.
+        </p>
+        <p>
+          세상에서는 이를 텔레파시라 부르고, 부처님께서는 <strong>상대성 원리(연기)</strong>라 말씀하셨습니다. 산에 올라 맑은 공기를 마시면 마음이 상쾌해지고, 거친 파도를 바라보면 마음이 출렁이며 불안해지는 것과 꼭 같은 이치입니다.
+        </p>
+        <p>
+          기도를 열심히 하는 이들은 늘 “좋아졌습니다, 감사합니다” 하고 연락이 옵니다. 그런데 기도를 하면서도 오히려 더 나빠지는 사람이 있습니다. 그 까닭은 단 하나—<strong>자기 나쁜 습관을 고치지 않고, 그 습관을 억지로 도(道)로 만들려 하기 때문</strong>입니다. 나쁜 것은 나쁜 것이지, 결코 도가 될 수 없습니다.
+        </p>
+
+        <div class="page-footer">
+          <span>제2장 · 문턱을 낮추고 씨앗을 남기는 기도</span>
+          <span>2</span>
+        </div>
+      </section>
+
+      <!-- 제3장 (새 페이지) -->
+      <section class="book-page chapter" id="ch3">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 제3장 일러스트: 번뇌의 구름을 가르는 금강저(金剛杵)와 원상 -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="천마를 항복받는 지혜의 금강저">
+              <circle cx="160" cy="70" r="46" stroke="var(--accent-gold)" stroke-width="1.2" opacity="0.55" />
+              <circle cx="160" cy="70" r="10" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <!-- 좌우 금강저 갈래 -->
+              <line x1="94" y1="70" x2="150" y2="70" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" />
+              <line x1="170" y1="70" x2="226" y2="70" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" />
+              <path d="M128 70C118 54 102 52 94 70C102 88 118 86 128 70Z" stroke="var(--accent-gold)" stroke-width="1.5" />
+              <path d="M192 70C202 54 218 52 226 70C218 88 202 86 192 70Z" stroke="var(--accent-gold)" stroke-width="1.5" />
+              <circle cx="160" cy="70" r="3.5" fill="var(--accent-gold)" />
+            </svg>
+            <div class="chapter-art-caption">내 감각과 아집의 천마(天魔)를 항복받는 자리</div>
+          </div>
+          <div class="chapter-label">CHAPTER 03</div>
+          <h2 class="chapter-title">하늘 천마(天魔)를 항복받는 공부</h2>
+          <p class="chapter-lead">도인처럼 머리를 기른 서른네 살 청년의 방황, 살이 쏙 빠지도록 다잡은 습관, 그리고 안이비설신</p>
+          <button class="chapter-play-btn" data-chapter="ch3" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          연세 많은 부모님이 늦게 둔 서른네 살 청년이 보갑사를 찾아왔습니다. 그는 좀처럼 자신의 들뜬 기운(신명)을 잡지 못해 절로 떠돌다 중국 회사에 다니고, 미국으로 건너갔다가 한국 직장에 들어가도 적응하지 못한 채 세계를 떠돌며 방황했습니다.
+        </p>
+
+        <h3 class="subhead">끝없는 천도재와 구병시식, 그리고 “하늘 천마가 붙었구나”</h3>
+        <p>
+          원인을 찾겠다며 이 스님 저 스님을 찾아다니니 “귀신이 들었으니 천도재를 지내라”, “독한 귀신이니 구병시식을 하라”는 말만 돌아왔습니다. 없는 살림에 수도 없는 재를 올리다 부모님 집안은 끝내 거덜이 났지만, 아들은 조금도 나아지지 않았습니다.
+        </p>
+        <p>
+          처음 보갑사에 왔을 때 그는 도인처럼 머리를 엉덩이까지 길게 기르고 있었습니다. 대법사님은 그 긴 머리를 싹둑 잘라 절에 보관해 두고 단호하게 일렀습니다. <strong>“너는 하늘 천마(天魔)가 붙었구나. 그 천마를 항복받지 못하면 네 인생이 없다.”</strong>
+        </p>
+        <p>
+          그때는 아직 천마가 무엇인지 설명해 주어도 소화할 자세가 되어 있지 않았습니다. 한동안 밖으로 나가 떠돌다 다시 보갑사가 그리워 받아달라고 매달렸을 때, 총무보살을 시켜 돌려보내던 길에 그의 원한이 얼마나 무서웠던지 총무보살이 탄 차가 앞문·옆문이 다 부서지는 대형 사고를 당할 뻔했습니다. 부처님 공덕으로 다행히 털끝 하나 다치지 않았습니다.
+        </p>
+
+        <h3 class="subhead">“네 감각 바탕이 최고라는 생각, 그것이 천마다”</h3>
+        <p>
+          세월이 흘러 다시 찾아온 청년이 비로소 고개를 숙이며 물었습니다. “천마가 무엇입니까?” 대법사님이 정면으로 답해주었습니다.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “네가 보고 듣고 느끼는 감각 바탕이 최고라고 생각하고,<br />
+            그것이 전부라고 여기는 것—그것이 바로 천마(天魔)이니라.<br />
+            그것을 버리고 항복받을 때 비로소 부처가 되는 것이다.”
+          </p>
+        </blockquote>
+
+        <p>
+          “그것이 천마라면 제가 한번 잡아보겠습니다” 하고 집으로 돌아간 청년은, 제 안의 안 되는 습관을 꺾으려고 얼마나 피나는 용을 썼던지 나중에 다시 나타났을 때는 <strong>살이 쏙 다 빠져 있었습니다.</strong> 예전에는 늘 쩌렁쩌렁 큰소리만 치던 사람이, 며칠 전 큰스님께 전화를 걸어와서는 모기 소리만 한 작은 목소리로 “이제 저를 이만큼 죽였으니 불러주십시오” 하고 청할 만큼 달라져 있었습니다.
+        </p>
+
+        <div class="insight-box">
+          <div class="insight-title">안이비설신(眼耳鼻舌身) 경계 — 아는 것이 부처요, 모르는 것이 중생</div>
+          <p>
+            내 습관이 곧 내가 되어 버리면, 스스로도 내 습을 모르고 남도 대신 잡아줄 수 없습니다. 오직 내가 다스리고 내가 잡아야 합니다.
+          </p>
+          <p>
+            부처님께서 말씀하신 ‘안이비설신 경계’를 우리말로 풀어낸 것이 바로 <strong>‘평상심이 도다’</strong>입니다. 눈·귀·코·혀·몸이 없다는 뜻이 아니라, 내가 보고 들은 감각을 제멋대로 받아들여 굳어진 습관이 나를 괴롭히는데도 그 사실조차 모르고 살아가는 것이 중생이요, 그것을 분명히 알아차리고 다스리는 것이 곧 부처입니다.
+          </p>
+        </div>
+
+        <div class="page-footer">
+          <span>제3장 · 하늘 천마(天魔)를 항복받는 공부</span>
+          <span>3</span>
+        </div>
+      </section>
+
+      <!-- 제4장 (새 페이지) -->
+      <section class="book-page chapter" id="ch4">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 제4장 일러스트: 뜨거운 불길을 맑게 식히는 연꽃과 감로수 물방울 -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="뜨거운 마음을 식히는 감로수와 연꽃">
+              <circle cx="160" cy="70" r="44" fill="var(--accent-gold)" opacity="0.12" />
+              <!-- 떨어지는 감로수 물방울 -->
+              <path d="M160 22C154 32 154 40 160 44C166 40 166 32 160 22Z" stroke="var(--accent-primary)" stroke-width="1.6" fill="var(--accent-gold)" fill-opacity="0.35" />
+              <!-- 아래에서 받아 안는 연꽃 -->
+              <path d="M160 56C152 70 152 86 160 98C168 86 168 70 160 56Z" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <path d="M160 98C144 90 132 80 128 66C141 69 152 80 160 98Z" stroke="var(--accent-primary)" stroke-width="1.5" fill="var(--bg-paper)" />
+              <path d="M160 98C176 90 188 80 192 66C179 69 168 80 160 98Z" stroke="var(--accent-primary)" stroke-width="1.5" fill="var(--bg-paper)" />
+              <!-- 잔잔한 파문 -->
+              <ellipse cx="160" cy="112" rx="46" ry="9" stroke="var(--accent-gold)" stroke-width="1.3" opacity="0.7" />
+              <ellipse cx="160" cy="112" rx="70" ry="14" stroke="var(--accent-gold)" stroke-width="1" opacity="0.4" />
+            </svg>
+            <div class="chapter-art-caption">날 선 칼을 관세음보살님께 맡기고 온화한 마음을 열라</div>
+          </div>
+          <div class="chapter-label">CHAPTER 04</div>
+          <h2 class="chapter-title">칼을 내려놓고 불을 끄는 기도</h2>
+          <p class="chapter-lead">반찬 투정의 습관, 다라니 천 독의 뜨거운 불길, 그리고 관세음보살 삼천 주력의 변화</p>
+          <button class="chapter-play-btn" data-chapter="ch4" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          습관은 아주 사소한 일상에서 드러납니다. 남이 정성껏 반찬을 해놓으면 조심스럽게 맛을 보고 “맛있습니다” 혹은 “조금 짭니다” 하고 부드럽게 말하면 될 것을, “짜다! 맛없다!” 소리치며 투정을 부리면 음식 만든 사람뿐 아니라 옆에 앉은 이들까지 기분을 상하게 합니다. 그것 역시 고쳐야 할 습관입니다.
+        </p>
+        <p>
+          남의 잘못을 지적할 때도 마찬가지입니다. 도량에서 공양주가 본분을 잊고 색과 신명을 부릴 때처럼 바로잡아 줄 일이 있더라도, “내가 너를 바로잡지 않으면 부처님을 모시는 내 자신이 죄를 짓기 때문에 말한다”고 분명한 이치를 밝혀야 상대가 받아들입니다. 그렇지 않고 감정대로 치면 그 자리에 또 원한만 쌓입니다.
+        </p>
+
+        <h3 class="subhead">“당신의 칼은 이제 그만 갈아라” — 다라니 천 독 보살의 사연</h3>
+        <p>
+          하루에 다라니를 108독 하기도 벅찬데, 놀랍게도 하루에 <strong>다라니 천 독(1,000독)</strong>을 해내던 한 보살님이 상담을 받으러 왔습니다. 대법사님은 그 보살님을 보자마자 뜻밖의 말씀을 건넸습니다.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “당신의 칼은 이제 그만 갈아라.<br />
+            너무 잘 갈아놓은 칼을 품고 있으면 결국 자기 자신이 다친다.<br />
+            그 칼을 관세음보살님께 바쳐라. 매일 아침 관세음보살 삼천 주력을 하며 모든 것을 맡겨라.”
+          </p>
+        </blockquote>
+
+        <h3 class="subhead">불붙은 마음에 휘발유를 부었던 이유</h3>
+        <p>
+          그 보살님은 그동안 다라니를 하루 천 독씩 하며 누구보다 열심히 수행한다고 자부했는데, 이상하게도 스님도, 도반들도, 주변 모든 사람이 자기를 싫어하고 피하는 까닭을 알지 못해 괴로워했습니다.
+        </p>
+        <p>
+          이유는 분명했습니다. <strong>신명(자기 기운과 고집)이 과도한 상태는 이미 마음속에 불이 활활 붙어 있는 상태</strong>입니다. 불이 붙어 있는 곳에 강한 다라니를 하루 천 독씩 밀어 넣으니, 마치 불길 위에 <strong>휘발유를 한 바가지 쏟아부은 꼴</strong>이 되었습니다. 너무 뜨거우니 주변 사람들이 도저히 곁에 다가갈 수 없었던 것입니다.
+        </p>
+        <p>
+          그 뒤 관세음보살께 마음을 내려놓고 기도하라는 가르침을 따랐더니, 얼마 뒤 안부 전화를 걸었을 때 보살님은 “스님, 너무 감사합니다. 스스로 생각해도 성품이 무척 온화해지고 마음에 여유가 생겼습니다. 기도가 이렇게 좋은 줄 몰랐습니다” 하며 환하게 기뻐했습니다.
+        </p>
+
+        <div class="page-footer">
+          <span>제4장 · 칼을 내려놓고 불을 끄는 기도</span>
+          <span>4</span>
+        </div>
+      </section>
+
+      <!-- 제5장 (새 페이지) -->
+      <section class="book-page chapter" id="ch5">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 제5장 일러스트: 맑은 시냇물 속에 비친 보름달 (보덕각시와 부처의 눈) -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="시냇물에 비친 보름달">
+              <!-- 하늘의 희미한 원 (중생의 눈에는 보이지 않는 허공) -->
+              <circle cx="160" cy="36" r="18" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.55" />
+              <!-- 흐르는 시냇물 경계 -->
+              <path d="M52 72C96 66 132 76 160 72C188 68 224 76 268 72" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="round" />
+              <!-- 물속에 선명히 비친 달 -->
+              <circle cx="160" cy="98" r="19" fill="var(--accent-gold)" fill-opacity="0.24" stroke="var(--accent-primary)" stroke-width="1.6" />
+              <path d="M108 106C128 102 146 110 160 106C174 102 192 110 212 106" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+              <path d="M126 122H194" stroke="var(--accent-gold)" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+            </svg>
+            <div class="chapter-art-caption">중생의 눈에는 보이지 않으나 맑은 물과 부처의 눈에는 드러난다</div>
+          </div>
+          <div class="chapter-label">CHAPTER 05</div>
+          <h2 class="chapter-title">말의 마구니와 부처의 눈</h2>
+          <p class="chapter-lead">말 잘하는 대마구니, 복을 깎는 우월감, 깔끔한 하루 일과, 그리고 보덕각시의 비유</p>
+          <button class="chapter-play-btn" data-chapter="ch5" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <p>
+          수행자에게는 좋은 친구와 좋은 도반이 무엇보다 중요합니다. 특히 출가한 수행자라면 부처님 말씀만 온전히 받들면 될 뿐, 그 위에 사사로운 인연에 휘둘릴 까닭이 없습니다.
+        </p>
+
+        <h3 class="subhead">말을 잘하는 습이 곧 대마구니(大魔軍)다</h3>
+        <p>
+          어느 수행자가 친하게 사귀던 이는 삿된 길에 빠져 성(性)에 대한 도덕성조차 없이 지갑에 돈 대신 부끄러운 물건을 넣고 다니는 사람이었습니다. 그런데도 <strong>말을 너무나 유창하게 잘하니</strong> 사람들이 그 말에 홀리고 말았습니다.
+        </p>
+        <p>
+          <strong>말을 번드르르하게 잘하는 습관이야말로 대마구니입니다.</strong> 마구니는 하늘에서 떨어지거나 땅에서 솟아나는 존재가 아닙니다. 내 정신과 사고로 자기 욕심대로 지어내는 그 마음이 곧 마(魔)입니다.
+        </p>
+
+        <h3 class="subhead">자랑과 우월감은 복을 깎고, 감사는 공덕을 지킨다</h3>
+        <p>
+          남자든 여자든 무슨 일을 해놓고 나서 “다 내 공덕이다, 내가 뭐라 하더노!” 하며 생색내는 순간, 애써 쌓은 복을 스스로 깎아 먹고 덕을 무너뜨립니다. 신앙이 있는 불자라면 늘 <strong>“관세음보살님 감사합니다, 이 모든 것이 관세음보살님의 뜻입니다”</strong> 하고 공을 돌리며 살아야 합니다.
+        </p>
+        <p>
+          옛날에 큰 사업을 했다, 수십억을 빌려주었다, 동생이 판사·검사다 하며 끊임없이 자랑을 늘어놓는 ‘우월감’과 ‘과대망상’은 자기 영혼을 위안하려는 헛된 버릇일 뿐입니다. 정작 그런 이들의 살림을 들여다보면 형편없기 일쑤이며, 결국 스스로를 욕되게 할 뿐입니다.
+        </p>
+
+        <h3 class="subhead">내 뒤끝이 깔끔한 삶 — 전화 목소리 하나까지 점검하라</h3>
+        <p>
+          그렇다면 우리가 매일 실천해야 할 <strong>평상심이 도(道)</strong>는 무엇일까요? 아침에 일어나 하루 일과를 마칠 때까지 <strong>먹고 입고 앉고 서는 모든 뒤끝이 깔끔한 삶</strong>, 지나간 자리에 남의 입방아와 욕을 듣지 않는 삶입니다.
+        </p>
+        <p>
+          심지어 전화를 받는 태도 하나도 마찬가지입니다. 거칠고 퉁명스럽게 “여보세요!” 하고 받으면 전화 건 사람까지 민망해집니다. 내가 전화하는 목소리를 녹음기에 담아 한번 들어보고, 내 억양과 행동이 남에게 어떻게 비치는지 정직하게 점검해 보십시오. 그래서 이웃들이 <strong>“저분은 부처님을 믿더니 참 나무랄 데가 없다”</strong>고 말할 수 있어야 합니다.
+        </p>
+
+        <div class="insight-box">
+          <div class="insight-title">납작 엎드리는 겸손과 보덕각시(관세음보살)의 일화</div>
+          <p>
+            주인이 개를 구석에 몰아넣으면 두 종류가 있습니다. 주인을 향해 이빨을 드러내고 무는 개와, 그 자리에 납작 엎드리는 개입니다. 어느 개가 주인의 사랑을 받겠습니까? 답은 묻지 않아도 분명합니다.
+          </p>
+          <p>
+            옛 설화에서 관세음보살님이 보덕각시로 화현해 혜정 처사를 제도하려 대궐 같은 집을 지었다가 한순간에 무너뜨렸습니다. 각시를 찾아 헤매던 혜정이 시냇가에서 한탄하며 내려다보니, <strong>물속에는 관세음보살님이 선명히 비치는데 정작 공중을 올려다보면 보이지 않았습니다.</strong> 부처의 눈으로는 보이지만 중생의 눈으로는 볼 수 없는 불가사의한 이치입니다.
+          </p>
+        </div>
+
+        <p>
+          도(道)는 저 높은 하늘 위나 땅 밑에 따로 숨어 있지 않습니다. 바로 우리의 마음과 정신 한가운데, 오늘의 평상심 속에 있습니다. 자신의 습관을 맑게 살피고 다스려 모두가 건강하고 성불하시기를 축원합니다.
+        </p>
+
+        <div class="page-footer">
+          <span>제5장 · 말의 마구니와 부처의 눈</span>
+          <span>5</span>
+        </div>
+      </section>
+
+      <!-- 부록 (새 페이지) -->
+      <section class="book-page chapter" id="appendix">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <!-- 부록 일러스트: 은은히 울리는 사찰 범종(梵鐘) -->
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="은은히 울리는 사찰 범종">
+              <circle cx="160" cy="70" r="46" fill="var(--accent-gold)" opacity="0.1" />
+              <!-- 종 고리(용뉴) -->
+              <path d="M150 28C150 20 170 20 170 28" stroke="var(--accent-gold)" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="160" y1="16" x2="160" y2="23" stroke="var(--accent-gold)" stroke-width="1.6" stroke-linecap="round" />
+              <!-- 범종 몸체 -->
+              <path d="M134 32C134 28 186 28 186 32L194 98C194 106 126 106 126 98L134 32Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <line x1="133" y1="46" x2="187" y2="46" stroke="var(--accent-gold)" stroke-width="1.1" opacity="0.7" />
+              <circle cx="160" cy="72" r="7" stroke="var(--accent-gold)" stroke-width="1.3" />
+              <line x1="128" y1="90" x2="192" y2="90" stroke="var(--accent-gold)" stroke-width="1.1" opacity="0.7" />
+              <!-- 울림 파동 -->
+              <path d="M110 72C105 78 105 88 110 94" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+              <path d="M210 72C215 78 215 88 210 94" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+              <path d="M104 120H216" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+            </svg>
+            <div class="chapter-art-caption">평상심의 도를 일깨우는 맑은 범종 소리처럼</div>
+          </div>
+          <div class="chapter-label">APPENDIX</div>
+          <h2 class="chapter-title">마음속에 새기는 오늘의 법어 7선</h2>
+          <p class="chapter-lead">안이비설신의 습관을 항복받고 평상심을 가꾸기 위한 보갑사 법문의 핵심 가르침</p>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+        </div>
+
+        <div class="aphorism-grid">
+          <div class="aphorism-card">
+            <div class="aphorism-num">1</div>
+            <div class="aphorism-text">
+              <strong>지금 금생에 내가 하는 행동이 곧 나의 전생이다</strong>
+              <span>열심히 살아가는 것과 나쁜 습관을 버리는 일은 다르니, 습관이 진실을 넘어서기 전에 정진으로 다스려야 합니다.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">2</div>
+            <div class="aphorism-text">
+              <strong>문턱을 없애고 문을 열어야 복과 사람이 들어온다</strong>
+              <span>자기 끼와 생각만 믿고 살아가면 내년 농사지을 씨앗을 다 먹어버리는 꼴이니, 아침저녁 기도로 정진의 씨앗을 남기십시오.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">3</div>
+            <div class="aphorism-text">
+              <strong>내 감각 바탕이 최고라는 고집, 그것이 바로 천마(天魔)다</strong>
+              <span>보고 들은 감각을 제멋대로 습관으로 굳혀 스스로를 괴롭히는 줄 알면 부처요, 모르면 중생입니다.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">4</div>
+            <div class="aphorism-text">
+              <strong>너무 잘 갈아놓은 칼은 결국 자신을 다치게 한다</strong>
+              <span>마음에 불이 붙어 있을 때 억지 수행으로 휘발유를 붓지 말고, 관세음보살님께 모든 것을 맡겨 온화한 마음을 여십시오.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">5</div>
+            <div class="aphorism-text">
+              <strong>말을 번드르르하게 잘하는 습이 곧 대마구니(大魔軍)다</strong>
+              <span>마구니는 하늘이나 땅에서 나오는 것이 아니라, 내 욕심과 아집으로 지어내는 생각과 말 속에서 생겨납니다.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">6</div>
+            <div class="aphorism-text">
+              <strong>내 공덕이라 자랑하면 복이 깎이고, 감사하면 공덕이 자란다</strong>
+              <span>우월감과 자랑은 스스로를 욕되게 하니, 매사에 “관세음보살님 감사합니다” 하며 공을 돌리고 겸손히 엎드리십시오.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">7</div>
+            <div class="aphorism-text">
+              <strong>먹고 입고 앉고 서는 뒤끝이 깔끔한 삶이 곧 평상심의 도다</strong>
+              <span>전화 받는 목소리 하나, 반찬을 대하는 말 한마디까지 정직하게 돌아볼 때 부처의 눈이 열립니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead" style="margin-top: 2.8rem;">나를 돌이키는 세 가지 성찰 질문</h3>
+        <ul class="reflection-list">
+          <li>1. 나는 내 고집의 문턱을 너무 높여놓고, 정작 내일을 위한 기도와 정진의 ‘씨앗’을 잊고 있지는 않나요?</li>
+          <li>2. 내가 옳다고 믿는 감각과 판단(천마)을 내려놓고, 상대 앞에서 먼저 부드럽게 낮출 수 있는 일은 무엇인가요?</li>
+          <li>3. 오늘 하루 나의 말투, 전화 받는 목소리, 그리고 지나간 자리의 뒤끝은 얼마나 깔끔하고 온화했나요?</li>
+        </ul>
+
+        <footer class="colophon">
+          <h4>책의 출처 및 안내</h4>
+          <p>
+            이 HTML 법문집은 2016년 4월 30일(불기 2560년 병신년 음력 3월 24일) 여항산 보갑사 진동 포교원 관음재일 법회에서 묘일심 대법사님이 설하신 법문 영상의 내용을 바탕으로, 생생한 일화와 핵심 가르침을 어르신도 편안하게 읽고 들을 수 있도록 큰글자 책자 형식으로 엮었습니다.<br />
+            원본 영상: <a href="http://www.youtube.com/watch?v=VHEddsL0FHQ" target="_blank" rel="noopener noreferrer">여항산 보갑사 — 평상심이 도다 2 (관음재일 2016년 4월 30일)</a>
+          </p>
+        </footer>
+
+        <div class="page-footer">
+          <span>부록 · 마음에 새기는 핵심 법어</span>
+          <span>附</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 오디오북 플레이어 바 (성우 음성 파일 + 사찰 명상 배경음악) -->
+  <div class="audio-bar" id="audioBar" role="region" aria-label="오디오북 듣기 플레이어">
+    <div class="audio-bar-inner">
+      <div class="audio-controls">
+        <button class="audio-btn primary" id="audPlayPause" title="재생 또는 일시정지">▶ 듣기</button>
+        <button class="audio-btn" id="audPrev" title="이전 장">⏮</button>
+        <button class="audio-btn" id="audNext" title="다음 장">⏭</button>
+        <button class="audio-btn" id="audStop" title="정지">⏹</button>
+      </div>
+      <div class="audio-status">
+        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 원하는 장의 "이 장부터 듣기" 또는 문단을 더블클릭하세요</div>
+        <div class="audio-seek-row">
+          <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="재생 위치 이동" />
+          <span class="audio-time" id="audTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="audio-settings">
+        <div class="audio-bgm-group" title="사찰 명상 배경음악 켜기/끄기 및 음량">
+          <button class="bgm-toggle-btn active" id="bgmToggle" type="button">🎵 배경음 켜짐</button>
+          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="22" aria-label="배경음악 음량" />
+        </div>
+        <select class="audio-select" id="audRate" aria-label="재생 속도" title="재생 속도">
+          <option value="0.85">0.85x 천천히</option>
+          <option value="0.95">0.95x 차분하게</option>
+          <option value="1.0" selected>1.0x 원음</option>
+          <option value="1.1">1.1x 약간 빠르게</option>
+          <option value="1.25">1.25x 빠르게</option>
+        </select>
+      </div>
+    </div>
+  </div>
+<script>
+
+    const progressBar = document.getElementById('progress-bar');
+    const sections = document.querySelectorAll('section.book-page');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+
+    function updateScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressBar) progressBar.style.width = progress + '%';
+
+      let currentId = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 140;
+        if (scrollTop >= top) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + currentId) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    let currentSize = 21;
+    const fontIncBtn = document.getElementById('fontInc');
+    const fontDecBtn = document.getElementById('fontDec');
+    if (fontIncBtn) fontIncBtn.addEventListener('click', () => {
+      if (currentSize < 28) {
+        currentSize += 1.5;
+        document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
+      }
+    });
+    if (fontDecBtn) fontDecBtn.addEventListener('click', () => {
+      if (currentSize > 17) {
+        currentSize -= 1.5;
+        document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
+      }
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('theme-dark');
+      themeBtn.textContent = document.body.classList.contains('theme-dark') ? '주간 모드' : '야간 모드';
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    const tocToggle = document.getElementById('tocToggle');
+    if (tocToggle && sidebar) tocToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (sidebar) sidebar.classList.remove('open');
+      });
+    });
+
+    // ===== Audiobook (Separated Mobile WAV + Silence-Aligned Text Sync + Meditative BGM) =====
+    (function initAudiobook() {
+      const audioBar = document.getElementById('audioBar');
+      const audioBarToggle = document.getElementById('audioBarToggle');
+      const playPauseBtn = document.getElementById('audPlayPause');
+      const prevBtn = document.getElementById('audPrev');
+      const nextBtn = document.getElementById('audNext');
+      const stopBtn = document.getElementById('audStop');
+      const seekInput = document.getElementById('audSeek');
+      const timeLabel = document.getElementById('audTime');
+      const rateSelect = document.getElementById('audRate');
+      const bgmToggleBtn = document.getElementById('bgmToggle');
+      const bgmVolumeInput = document.getElementById('bgmVolume');
+      const statusText = document.getElementById('audStatusText');
+
+      if (audioBarToggle && audioBar) {
+        audioBarToggle.addEventListener('click', () => {
+          audioBar.classList.toggle('hidden');
+        });
+      }
+
+      // Hide legacy manual file-picker controls if present
+      const legacyFileBtn = document.getElementById('audFolderBtn');
+      const legacyFileInput = document.getElementById('audFolderInput');
+      if (legacyFileBtn) legacyFileBtn.style.display = 'none';
+      if (legacyFileInput) legacyFileInput.style.display = 'none';
+
+      // ===== Synthesized Buddhist Temple Meditation BGM (Web Audio API) =====
+      const TempleBGM = (function createTempleBGM() {
+        let ctx = null;
+        let masterGain = null;
+        let droneNodes = [];
+        let chimeTimer = null;
+        let isRunning = false;
+        let enabled = true;
+
+        const bowlFreqs = [146.83, 164.81, 196.00, 220.00, 246.94, 293.66, 329.63, 440.00];
+
+        function getTargetVolume() {
+          const v = Number(bgmVolumeInput ? bgmVolumeInput.value : 22) / 100;
+          return Math.max(0, Math.min(1, v)) * 0.20;
+        }
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          return ctx;
+        }
+
+        function startDrone() {
+          if (!ctx || droneNodes.length > 0) return;
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.setValueAtTime(340, ctx.currentTime);
+          lowpass.connect(masterGain);
+
+          const droneFreqs = [73.42, 110.00, 146.83];
+          const droneGains = [0.22, 0.14, 0.08];
+
+          droneFreqs.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = i === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.07 + i * 0.03, ctx.currentTime);
+            lfoGain.gain.setValueAtTime(droneGains[i] * 0.28, ctx.currentTime);
+
+            g.gain.setValueAtTime(droneGains[i], ctx.currentTime);
+            lfo.connect(lfoGain);
+            lfoGain.connect(g.gain);
+
+            osc.connect(g);
+            g.connect(lowpass);
+            osc.start();
+            lfo.start();
+            droneNodes.push(osc, lfo, g, lfoGain);
+          });
+          droneNodes.push(lowpass);
+        }
+
+        function playSingingBowl() {
+          if (!ctx || !isRunning || !enabled) return;
+          const now = ctx.currentTime;
+          const baseFreq = bowlFreqs[Math.floor(Math.random() * bowlFreqs.length)];
+          const partials = [
+            { mult: 1.0, amp: 0.22, dur: 7.5 },
+            { mult: 2.0, amp: 0.07, dur: 5.5 },
+            { mult: 2.756, amp: 0.035, dur: 4.0 }
+          ];
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.connect(masterGain);
+
+          partials.forEach(p => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq * p.mult, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(p.amp, now + 0.45);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+
+            osc.connect(gain);
+            gain.connect(filter);
+            osc.start(now);
+            osc.stop(now + p.dur + 0.1);
+          });
+        }
+
+        function scheduleNextBowl() {
+          if (!isRunning || !enabled) return;
+          const delay = 4200 + Math.random() * 4800;
+          chimeTimer = setTimeout(() => {
+            playSingingBowl();
+            scheduleNextBowl();
+          }, delay);
+        }
+
+        function start() {
+          if (!enabled) return;
+          if (!ensureContext()) return;
+          startDrone();
+          isRunning = true;
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, getTargetVolume()), now + 1.2);
+          if (!chimeTimer) {
+            playSingingBowl();
+            scheduleNextBowl();
+          }
+        }
+
+        function stop() {
+          isRunning = false;
+          if (chimeTimer) {
+            clearTimeout(chimeTimer);
+            chimeTimer = null;
+          }
+          if (ctx && masterGain) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+          }
+        }
+
+        function updateVolume() {
+          if (ctx && masterGain && isRunning && enabled) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(Math.max(0.0001, getTargetVolume()), now, 0.15);
+          }
+        }
+
+        function setEnabled(val) {
+          enabled = val;
+          if (!enabled) stop();
+        }
+
+        return { start, stop, updateVolume, setEnabled, isEnabled: () => enabled };
+      })();
+
+      if (bgmToggleBtn) {
+        bgmToggleBtn.addEventListener('click', () => {
+          const nextState = !TempleBGM.isEnabled();
+          TempleBGM.setEnabled(nextState);
+          bgmToggleBtn.classList.toggle('active', nextState);
+          bgmToggleBtn.textContent = nextState ? '🎵 배경음 켜짐' : '🔇 배경음 꺼짐';
+          if (nextState && !audio.paused) {
+            TempleBGM.start();
+          }
+        });
+      }
+
+      if (bgmVolumeInput) {
+        bgmVolumeInput.addEventListener('input', () => {
+          TempleBGM.updateVolume();
+        });
+      }
+
+      const TRACKS = [{"id": "preface", "title": "책머리에 — ‘평상심시도’ 두 번째 이야기", "src": "audio/b4_01_preface.wav"}, {"id": "ch1", "title": "제1장 · 진실을 넘어선 습관과 전생의 그림자", "src": "audio/b4_02_ch1.wav"}, {"id": "ch2", "title": "제2장 · 문턱을 낮추고 씨앗을 남기는 기도", "src": "audio/b4_03_ch2.wav"}, {"id": "ch3", "title": "제3장 · 하늘 천마를 항복받는 공부", "src": "audio/b4_04_ch3.wav"}, {"id": "ch4", "title": "제4장 · 칼을 내려놓고 불을 끄는 기도", "src": "audio/b4_05_ch4.wav"}, {"id": "ch5", "title": "제5장 · 말의 마구니와 부처의 눈", "src": "audio/b4_06_ch5.wav"}, {"id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/b4_07_appendix.wav"}];
+      const SYNC_TIMINGS = {"preface": [[0.0, 3.24], [3.24, 9.28], [9.28, 27.38], [27.38, 33.56], [33.56, 53.78], [53.78, 89.82], [89.82, 107.27]], "ch1": [[0.0, 8.24], [8.24, 17.74], [17.74, 40.88], [40.88, 46.9], [46.9, 78.86], [78.86, 114.94], [114.94, 119.0], [119.0, 138.16], [138.16, 150.24], [150.24, 188.64], [188.64, 214.86], [214.86, 220.28], [220.28, 248.65]], "ch2": [[0.0, 6.56], [6.56, 17.34], [17.34, 38.24], [38.24, 44.04], [44.04, 69.28], [69.28, 82.18], [82.18, 87.9], [87.9, 118.8], [118.8, 139.88], [139.88, 167.18], [167.18, 173.76], [173.76, 195.64], [195.64, 217.06], [217.06, 248.21]], "ch3": [[0.0, 6.98], [6.98, 18.34], [18.34, 41.0], [41.0, 47.58], [47.58, 70.16], [70.16, 92.46], [92.46, 126.32], [126.32, 134.38], [134.38, 146.76], [146.76, 164.32], [164.32, 197.04], [197.04, 204.4], [204.4, 218.34], [218.34, 247.95]], "ch4": [[0.0, 6.84], [6.84, 17.12], [17.12, 48.36], [48.36, 75.34], [75.34, 84.76], [84.76, 104.58], [104.58, 124.06], [124.06, 127.98], [127.98, 148.6], [148.6, 176.48], [176.48, 204.04]], "ch5": [[0.0, 6.12], [6.12, 16.98], [16.98, 35.52], [35.52, 39.66], [39.66, 60.38], [60.38, 82.24], [82.24, 89.24], [89.24, 117.4], [117.4, 143.3], [143.3, 149.12], [149.12, 171.66], [171.66, 207.24], [207.24, 213.98], [213.98, 236.26], [236.26, 268.88], [268.88, 289.49]], "appendix": [[0.0, 5.82], [5.82, 16.3], [16.3, 31.98], [31.98, 49.94], [49.94, 66.7], [66.7, 83.74], [83.74, 100.74], [100.74, 119.6], [119.6, 136.08], [136.08, 140.92], [140.92, 151.8], [151.8, 165.02], [165.02, 176.91]]};
+
+      TRACKS.forEach((track, trackIdx) => {
+        const sec = document.getElementById(track.id);
+        track.segments = [];
+        if (!sec) return;
+
+        const nodeList = [];
+        if (track.id === 'preface') {
+          const coverSec = document.getElementById('cover');
+          if (coverSec) {
+            const ct = coverSec.querySelector('.cover-title');
+            const cs = coverSec.querySelector('.cover-series');
+            const csub = coverSec.querySelector('.cover-subtitle');
+            if (ct) nodeList.push(ct);
+            if (cs) nodeList.push(cs);
+            if (csub) nodeList.push(csub);
+          }
+        }
+
+        const nodes = sec.querySelectorAll('.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li');
+        nodes.forEach(node => {
+          if (node.closest('.colophon') || node.closest('.page-footer')) return;
+          const text = (node.textContent || '').trim();
+          if (!text) return;
+          nodeList.push(node);
+        });
+
+        const timingArr = SYNC_TIMINGS[track.id] || [];
+        nodeList.forEach((node, i) => {
+          const pair = timingArr[i] || [0, 0];
+          const seg = { el: node, startSec: pair[0], endSec: pair[1] };
+          track.segments.push(seg);
+
+          seg.el.style.cursor = 'pointer';
+          seg.el.title = '더블클릭하면 이 문단 위치부터 성우 음성으로 듣습니다';
+          seg.el.addEventListener('dblclick', () => {
+            jumpToTrackTime(trackIdx, seg.startSec, seg.el);
+          });
+        });
+      });
+
+      const audio = new Audio();
+      audio.preload = 'metadata';
+
+      let currentTrackIdx = 0;
+      let isSeeking = false;
+      let hasLoadedTrack = false;
+      let pendingSeekSec = null;
+      let activeHighlightEl = null;
+
+      function clearTextHighlight() {
+        if (activeHighlightEl) {
+          activeHighlightEl.classList.remove('tts-active');
+          activeHighlightEl = null;
+        }
+      }
+
+      function highlightAndScrollTo(el) {
+        if (!el || activeHighlightEl === el) return;
+        clearTextHighlight();
+        activeHighlightEl = el;
+        activeHighlightEl.classList.add('tts-active');
+        activeHighlightEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function syncTextToCurrentTime() {
+        const track = TRACKS[currentTrackIdx];
+        if (!track || !track.segments.length) return;
+        const cur = audio.currentTime || 0;
+        let found = track.segments[track.segments.length - 1];
+        for (let i = 0; i < track.segments.length; i++) {
+          const seg = track.segments[i];
+          if (cur >= seg.startSec && cur < seg.endSec) {
+            found = seg;
+            break;
+          }
+        }
+        if (found && found.el) {
+          highlightAndScrollTo(found.el);
+        }
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function updateChapterButtons(activeId, isPlayingNow) {
+        document.querySelectorAll('.chapter-play-btn').forEach(btn => {
+          const chId = btn.getAttribute('data-chapter');
+          const isThis = chId === activeId && isPlayingNow;
+          btn.classList.toggle('playing', isThis);
+          btn.innerHTML = isThis
+            ? '<span aria-hidden="true">⏸</span> 이 장 일시정지'
+            : '<span aria-hidden="true">🎧</span> 이 장부터 듣기';
+        });
+      }
+
+      function applyPlaybackRate() {
+        const rate = parseFloat(rateSelect ? rateSelect.value : '1.0') || 1.0;
+        audio.playbackRate = rate;
+        if ('preservesPitch' in audio) audio.preservesPitch = true;
+      }
+
+      function jumpToTrackTime(trackIdx, targetSec, targetEl) {
+        if (hasLoadedTrack && currentTrackIdx === trackIdx && isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetSec));
+          highlightAndScrollTo(targetEl);
+          if (audio.paused) {
+            resumeAudio();
+          }
+        } else {
+          pendingSeekSec = targetSec;
+          playTrack(trackIdx, false);
+          if (targetEl) highlightAndScrollTo(targetEl);
+        }
+      }
+
+      function playTrack(idx, shouldScroll) {
+        if (idx < 0) idx = 0;
+        if (idx >= TRACKS.length) {
+          stopAll();
+          if (statusText) statusText.innerHTML = '<strong>낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+          return;
+        }
+
+        currentTrackIdx = idx;
+        const track = TRACKS[currentTrackIdx];
+        hasLoadedTrack = true;
+
+        if (audioBar) audioBar.classList.remove('hidden');
+        if (shouldScroll && track.segments.length > 0) {
+          highlightAndScrollTo(track.segments[0].el);
+        }
+
+        if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 음성 불러오는 중...';
+        audio.src = track.src;
+        applyPlaybackRate();
+        audio.play().then(() => {
+          if (playPauseBtn) playPauseBtn.textContent = '⏸ 일시정지';
+          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 낭독 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+          updateChapterButtons(track.id, true);
+          if (TempleBGM.isEnabled()) TempleBGM.start();
+          syncTextToCurrentTime();
+        }).catch(() => {
+          if (playPauseBtn) playPauseBtn.textContent = '▶ 듣기';
+          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 재생 버튼을 눌러 시작하세요';
+        });
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeekSec !== null && isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
+          pendingSeekSec = null;
+        }
+        if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+        syncTextToCurrentTime();
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          if (seekInput) seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+          if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+          if (!audio.paused) {
+            syncTextToCurrentTime();
+          }
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        if (currentTrackIdx + 1 < TRACKS.length) {
+          setTimeout(() => {
+            playTrack(currentTrackIdx + 1, true);
+          }, 1100);
+        } else {
+          stopAll();
+          if (statusText) statusText.innerHTML = '<strong>전체 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+        }
+      });
+
+      function pauseAudio() {
+        audio.pause();
+        TempleBGM.stop();
+        if (playPauseBtn) playPauseBtn.textContent = '▶ 이어듣기';
+        updateChapterButtons(TRACKS[currentTrackIdx].id, false);
+      }
+
+      function resumeAudio() {
+        if (!hasLoadedTrack || !audio.src) {
+          playTrack(currentTrackIdx, true);
+          return;
+        }
+        applyPlaybackRate();
+        audio.play().then(() => {
+          if (playPauseBtn) playPauseBtn.textContent = '⏸ 일시정지';
+          const track = TRACKS[currentTrackIdx];
+          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 낭독 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+          updateChapterButtons(track.id, true);
+          if (TempleBGM.isEnabled()) TempleBGM.start();
+          syncTextToCurrentTime();
+        }).catch(() => {
+          playTrack(currentTrackIdx, true);
+        });
+      }
+
+      function stopAll() {
+        audio.pause();
+        audio.currentTime = 0;
+        hasLoadedTrack = false;
+        pendingSeekSec = null;
+        TempleBGM.stop();
+        if (playPauseBtn) playPauseBtn.textContent = '▶ 듣기';
+        if (seekInput) seekInput.value = '0';
+        if (timeLabel) timeLabel.textContent = '00:00 / 00:00';
+        updateChapterButtons(null, false);
+        clearTextHighlight();
+        if (statusText) statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 원하는 장의 "이 장부터 듣기" 또는 문단을 더블클릭하세요';
+      }
+
+      if (playPauseBtn) playPauseBtn.addEventListener('click', () => {
+        if (!audio.paused && hasLoadedTrack) {
+          pauseAudio();
+        } else {
+          resumeAudio();
+        }
+      });
+
+      if (stopBtn) stopBtn.addEventListener('click', stopAll);
+
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        const target = currentTrackIdx > 0 ? currentTrackIdx - 1 : 0;
+        playTrack(target, true);
+      });
+
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        const target = currentTrackIdx < TRACKS.length - 1 ? currentTrackIdx + 1 : 0;
+        playTrack(target, true);
+      });
+
+      if (rateSelect) rateSelect.addEventListener('change', applyPlaybackRate);
+
+      if (seekInput) {
+        seekInput.addEventListener('input', () => {
+          isSeeking = true;
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            const previewSec = (Number(seekInput.value) / 1000) * audio.duration;
+            if (timeLabel) timeLabel.textContent = formatTime(previewSec) + ' / ' + formatTime(audio.duration);
+          }
+        });
+
+        seekInput.addEventListener('change', () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
+            syncTextToCurrentTime();
+          }
+          isSeeking = false;
+        });
+      }
+
+      document.querySelectorAll('.chapter-play-btn').forEach(btn => {
+        const chId = btn.getAttribute('data-chapter');
+        btn.addEventListener('click', () => {
+          const idx = TRACKS.findIndex(t => t.id === chId);
+          if (idx < 0) return;
+          if (hasLoadedTrack && currentTrackIdx === idx && !audio.paused) {
+            pauseAudio();
+          } else {
+            playTrack(idx, true);
+          }
+        });
+      });
+
+      window.addEventListener('beforeunload', () => {
+        audio.pause();
+        TempleBGM.stop();
+      });
+    })();
+
+  </script>
+</body>
+</html>

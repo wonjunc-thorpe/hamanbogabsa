@@ -1,0 +1,26 @@
+{
+  "name": "여항산 보갑사 법문 서재",
+  "short_name": "보갑사 서재",
+  "description": "어르신도 편안하게 보고 듣는 여항산 보갑사 큰글자 법문집 & 오디오북 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efe9de",
+  "theme_color": "#7a3e2d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
