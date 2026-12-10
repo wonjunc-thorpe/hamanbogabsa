@@ -629,6 +629,51 @@
       color: var(--text-sub);
     }
 
+
+    /* Wi-Fi Recommendation Notice */
+    .wifi-notice {
+      max-width: 1080px;
+      margin: 0 auto 1.4rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .wifi-notice-inner {
+      background: var(--bg-paper);
+      border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, var(--border-soft));
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 10px;
+      padding: 0.85rem 1.15rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .wifi-notice-ico {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .wifi-notice-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .wifi-notice-text strong {
+      color: var(--accent-primary);
+    }
+
+    .wifi-notice-text small {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
     .mobile-bottom-nav {
       display: none;
     }
@@ -733,6 +778,16 @@
     </div>
   </section>
 
+  <section class="wifi-notice" aria-label="와이파이 환경 이용 권장 안내">
+    <div class="wifi-notice-inner">
+      <span class="wifi-notice-ico" aria-hidden="true">📶</span>
+      <div class="wifi-notice-text">
+        <strong>음성 듣기는 와이파이(Wi-Fi) 환경에서 사용하기를 권장합니다.</strong>
+        <small>고음질 원본 성우 음성이 제공되므로, 모바일 데이터(LTE·5G)로 재생 시 요금제에 따라 데이터 사용량이 늘어날 수 있습니다.</small>
+      </div>
+    </div>
+  </section>
+
   <section class="toolbar">
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">🔍</span>
@@ -760,7 +815,7 @@
 ├── sw.js
 ├── .nojekyll
 ├── icons/ (연꽃 앱 아이콘)
-├── audio/ (제1~3권 경량 성우 음성 19트랙)
+├── audio/ (제1~4권 24kHz 원본 성우 음성 27트랙)
 ├── 집착의_무서움_보갑사_법문집-v10.html
 ├── 자승자박의_업_보갑사_법문집-v8.html
 ├── 평상심이_도다_보갑사_법문집-v3.html
@@ -822,7 +877,7 @@
         youtube: 'http://www.youtube.com/watch?v=VHEddsL0FHQ',
         motif: 'lotus',
         subtitle: '지금 금생의 내 행동이 곧 전생이요, 감각의 고집이 곧 천마(天魔)다. 나의 습관을 항복받고 일상 뒤끝을 맑게 가꿀 때 부처의 눈이 열린다.',
-        tags: ['평상심', '천마', '기도', '관세음보살']
+        tags: ['평상심', '천마', '기도', '관세음보살', '성우음성']
       },
       {
         vol: '제5권',
