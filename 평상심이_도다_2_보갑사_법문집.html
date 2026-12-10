@@ -837,34 +837,6 @@
       }
     }
 
-
-    .audio-seek-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .audio-time {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 78px;
-      text-align: right;
-    }
-
-    .audio-seek {
-      flex: 1;
-      height: 5px;
-      accent-color: var(--accent-primary);
-      cursor: pointer;
-    }
-
-    .chapter-play-btn.playing {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-
     /* Print Styles: Strict New Page Per Chapter & Balanced Vertical Rhythm */
     @page {
       size: A4;
@@ -1550,39 +1522,47 @@
     </main>
   </div>
 
-  <!-- 오디오북 플레이어 바 (성우 음성 파일 + 사찰 명상 배경음악) -->
+  <!-- 오디오북 플레이어 바 -->
   <div class="audio-bar" id="audioBar" role="region" aria-label="오디오북 듣기 플레이어">
     <div class="audio-bar-inner">
       <div class="audio-controls">
-        <button class="audio-btn primary" id="audPlayPause" title="재생 또는 일시정지">▶ 듣기</button>
-        <button class="audio-btn" id="audPrev" title="이전 장">⏮</button>
-        <button class="audio-btn" id="audNext" title="다음 장">⏭</button>
-        <button class="audio-btn" id="audStop" title="정지">⏹</button>
+        <button class="audio-btn primary" id="ttsPlayPause" title="재생 또는 일시정지">▶ 듣기</button>
+        <button class="audio-btn" id="ttsPrev" title="이전 문단">⏮</button>
+        <button class="audio-btn" id="ttsNext" title="다음 문단">⏭</button>
+        <button class="audio-btn" id="ttsStop" title="정지">⏹</button>
       </div>
       <div class="audio-status">
-        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 원하는 장의 "이 장부터 듣기" 또는 문단을 더블클릭하세요</div>
-        <div class="audio-seek-row">
-          <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="재생 위치 이동" />
-          <span class="audio-time" id="audTime">00:00 / 00:00</span>
+        <div class="audio-status-text" id="ttsStatusText"><strong>오디오북 준비됨</strong> · 낮은 톤 낭독과 명상 배경음악이 함께 재생됩니다</div>
+        <div class="audio-progress-track">
+          <div class="audio-progress-fill" id="ttsProgressFill"></div>
         </div>
       </div>
       <div class="audio-settings">
         <div class="audio-bgm-group" title="사찰 명상 배경음악 켜기/끄기 및 음량">
           <button class="bgm-toggle-btn active" id="bgmToggle" type="button">🎵 배경음 켜짐</button>
-          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="22" aria-label="배경음악 음량" />
+          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="28" aria-label="배경음악 음량" />
         </div>
-        <select class="audio-select" id="audRate" aria-label="재생 속도" title="재생 속도">
-          <option value="0.85">0.85x 천천히</option>
-          <option value="0.95">0.95x 차분하게</option>
-          <option value="1.0" selected>1.0x 원음</option>
-          <option value="1.1">1.1x 약간 빠르게</option>
-          <option value="1.25">1.25x 빠르게</option>
+        <select class="audio-select" id="ttsPitch" aria-label="목소리 톤" title="목소리 톤(높낮이)">
+          <option value="0.72">아주 낮은 톤</option>
+          <option value="0.82" selected>낮은 톤 (법문 추천)</option>
+          <option value="0.90">차분한 중저음</option>
+          <option value="1.00">기본 톤</option>
+        </select>
+        <select class="audio-select" id="ttsRate" aria-label="읽기 속도" title="읽기 속도">
+          <option value="0.80">0.8x 천천히</option>
+          <option value="0.90" selected>0.9x 차분하게</option>
+          <option value="0.95">0.95x 약간 느리게</option>
+          <option value="1.00">1.0x 보통</option>
+          <option value="1.15">1.15x 빠르게</option>
+        </select>
+        <select class="audio-select" id="ttsVoice" aria-label="목소리 선택" title="한국어 목소리 선택">
+          <option value="">기본 한국어 음성</option>
         </select>
       </div>
     </div>
   </div>
-<script>
 
+  <script>
     const progressBar = document.getElementById('progress-bar');
     const sections = document.querySelectorAll('section.book-page');
     const tocLinks = document.querySelectorAll('.toc-list a');
@@ -1591,7 +1571,7 @@
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      if (progressBar) progressBar.style.width = progress + '%';
+      progressBar.style.width = progress + '%';
 
       let currentId = '';
       sections.forEach(sec => {
@@ -1613,15 +1593,13 @@
     updateScroll();
 
     let currentSize = 21;
-    const fontIncBtn = document.getElementById('fontInc');
-    const fontDecBtn = document.getElementById('fontDec');
-    if (fontIncBtn) fontIncBtn.addEventListener('click', () => {
+    document.getElementById('fontInc').addEventListener('click', () => {
       if (currentSize < 28) {
         currentSize += 1.5;
         document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
       }
     });
-    if (fontDecBtn) fontDecBtn.addEventListener('click', () => {
+    document.getElementById('fontDec').addEventListener('click', () => {
       if (currentSize > 17) {
         currentSize -= 1.5;
         document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
@@ -1629,48 +1607,43 @@
     });
 
     const themeBtn = document.getElementById('themeToggle');
-    if (themeBtn) themeBtn.addEventListener('click', () => {
+    themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('theme-dark');
       themeBtn.textContent = document.body.classList.contains('theme-dark') ? '주간 모드' : '야간 모드';
     });
 
     const sidebar = document.getElementById('sidebar');
-    const tocToggle = document.getElementById('tocToggle');
-    if (tocToggle && sidebar) tocToggle.addEventListener('click', () => {
+    document.getElementById('tocToggle').addEventListener('click', () => {
       sidebar.classList.toggle('open');
     });
     tocLinks.forEach(link => {
       link.addEventListener('click', () => {
-        if (sidebar) sidebar.classList.remove('open');
+        sidebar.classList.remove('open');
       });
     });
 
-    // ===== Audiobook (Separated Mobile WAV + Silence-Aligned Text Sync + Meditative BGM) =====
+    // ===== Audiobook (Low-Tone Natural Pacing + Meditative BGM) Engine =====
     (function initAudiobook() {
+      const synth = window.speechSynthesis;
       const audioBar = document.getElementById('audioBar');
       const audioBarToggle = document.getElementById('audioBarToggle');
-      const playPauseBtn = document.getElementById('audPlayPause');
-      const prevBtn = document.getElementById('audPrev');
-      const nextBtn = document.getElementById('audNext');
-      const stopBtn = document.getElementById('audStop');
-      const seekInput = document.getElementById('audSeek');
-      const timeLabel = document.getElementById('audTime');
-      const rateSelect = document.getElementById('audRate');
+      const playPauseBtn = document.getElementById('ttsPlayPause');
+      const prevBtn = document.getElementById('ttsPrev');
+      const nextBtn = document.getElementById('ttsNext');
+      const stopBtn = document.getElementById('ttsStop');
+      const rateSelect = document.getElementById('ttsRate');
+      const pitchSelect = document.getElementById('ttsPitch');
+      const voiceSelect = document.getElementById('ttsVoice');
       const bgmToggleBtn = document.getElementById('bgmToggle');
       const bgmVolumeInput = document.getElementById('bgmVolume');
-      const statusText = document.getElementById('audStatusText');
+      const statusText = document.getElementById('ttsStatusText');
+      const progressFill = document.getElementById('ttsProgressFill');
 
       if (audioBarToggle && audioBar) {
         audioBarToggle.addEventListener('click', () => {
           audioBar.classList.toggle('hidden');
         });
       }
-
-      // Hide legacy manual file-picker controls if present
-      const legacyFileBtn = document.getElementById('audFolderBtn');
-      const legacyFileInput = document.getElementById('audFolderInput');
-      if (legacyFileBtn) legacyFileBtn.style.display = 'none';
-      if (legacyFileInput) legacyFileInput.style.display = 'none';
 
       // ===== Synthesized Buddhist Temple Meditation BGM (Web Audio API) =====
       const TempleBGM = (function createTempleBGM() {
@@ -1684,8 +1657,8 @@
         const bowlFreqs = [146.83, 164.81, 196.00, 220.00, 246.94, 293.66, 329.63, 440.00];
 
         function getTargetVolume() {
-          const v = Number(bgmVolumeInput ? bgmVolumeInput.value : 22) / 100;
-          return Math.max(0, Math.min(1, v)) * 0.20;
+          const v = Number(bgmVolumeInput ? bgmVolumeInput.value : 28) / 100;
+          return Math.max(0, Math.min(1, v)) * 0.22;
         }
 
         function ensureContext() {
@@ -1705,6 +1678,7 @@
 
         function startDrone() {
           if (!ctx || droneNodes.length > 0) return;
+
           const lowpass = ctx.createBiquadFilter();
           lowpass.type = 'lowpass';
           lowpass.frequency.setValueAtTime(340, ctx.currentTime);
@@ -1735,6 +1709,7 @@
             lfo.start();
             droneNodes.push(osc, lfo, g, lfoGain);
           });
+
           droneNodes.push(lowpass);
         }
 
@@ -1742,11 +1717,13 @@
           if (!ctx || !isRunning || !enabled) return;
           const now = ctx.currentTime;
           const baseFreq = bowlFreqs[Math.floor(Math.random() * bowlFreqs.length)];
+
           const partials = [
             { mult: 1.0, amp: 0.22, dur: 7.5 },
             { mult: 2.0, amp: 0.07, dur: 5.5 },
             { mult: 2.756, amp: 0.035, dur: 4.0 }
           ];
+
           const filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
           filter.frequency.setValueAtTime(1100, now);
@@ -1786,7 +1763,8 @@
           const now = ctx.currentTime;
           masterGain.gain.cancelScheduledValues(now);
           masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-          masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, getTargetVolume()), now + 1.2);
+          masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, getTargetVolume()), now + 1.4);
+
           if (!chimeTimer) {
             playSingingBowl();
             scheduleNextBowl();
@@ -1803,7 +1781,7 @@
             const now = ctx.currentTime;
             masterGain.gain.cancelScheduledValues(now);
             masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
           }
         }
 
@@ -1817,10 +1795,18 @@
 
         function setEnabled(val) {
           enabled = val;
-          if (!enabled) stop();
+          if (!enabled) {
+            stop();
+          }
         }
 
-        return { start, stop, updateVolume, setEnabled, isEnabled: () => enabled };
+        return {
+          start,
+          stop,
+          updateVolume,
+          setEnabled,
+          isEnabled: () => enabled
+        };
       })();
 
       if (bgmToggleBtn) {
@@ -1829,7 +1815,7 @@
           TempleBGM.setEnabled(nextState);
           bgmToggleBtn.classList.toggle('active', nextState);
           bgmToggleBtn.textContent = nextState ? '🎵 배경음 켜짐' : '🔇 배경음 꺼짐';
-          if (nextState && !audio.paused) {
+          if (nextState) {
             TempleBGM.start();
           }
         });
@@ -1841,288 +1827,348 @@
         });
       }
 
-      const TRACKS = [{"id": "preface", "title": "책머리에 — ‘평상심시도’ 두 번째 이야기", "src": "audio/b4_01_preface.wav"}, {"id": "ch1", "title": "제1장 · 진실을 넘어선 습관과 전생의 그림자", "src": "audio/b4_02_ch1.wav"}, {"id": "ch2", "title": "제2장 · 문턱을 낮추고 씨앗을 남기는 기도", "src": "audio/b4_03_ch2.wav"}, {"id": "ch3", "title": "제3장 · 하늘 천마를 항복받는 공부", "src": "audio/b4_04_ch3.wav"}, {"id": "ch4", "title": "제4장 · 칼을 내려놓고 불을 끄는 기도", "src": "audio/b4_05_ch4.wav"}, {"id": "ch5", "title": "제5장 · 말의 마구니와 부처의 눈", "src": "audio/b4_06_ch5.wav"}, {"id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/b4_07_appendix.wav"}];
-      const SYNC_TIMINGS = {"preface": [[0.0, 3.24], [3.24, 9.28], [9.28, 27.38], [27.38, 33.56], [33.56, 53.78], [53.78, 89.82], [89.82, 107.27]], "ch1": [[0.0, 8.24], [8.24, 17.74], [17.74, 40.88], [40.88, 46.9], [46.9, 78.86], [78.86, 114.94], [114.94, 119.0], [119.0, 138.16], [138.16, 150.24], [150.24, 188.64], [188.64, 214.86], [214.86, 220.28], [220.28, 248.65]], "ch2": [[0.0, 6.56], [6.56, 17.34], [17.34, 38.24], [38.24, 44.04], [44.04, 69.28], [69.28, 82.18], [82.18, 87.9], [87.9, 118.8], [118.8, 139.88], [139.88, 167.18], [167.18, 173.76], [173.76, 195.64], [195.64, 217.06], [217.06, 248.21]], "ch3": [[0.0, 6.98], [6.98, 18.34], [18.34, 41.0], [41.0, 47.58], [47.58, 70.16], [70.16, 92.46], [92.46, 126.32], [126.32, 134.38], [134.38, 146.76], [146.76, 164.32], [164.32, 197.04], [197.04, 204.4], [204.4, 218.34], [218.34, 247.95]], "ch4": [[0.0, 6.84], [6.84, 17.12], [17.12, 48.36], [48.36, 75.34], [75.34, 84.76], [84.76, 104.58], [104.58, 124.06], [124.06, 127.98], [127.98, 148.6], [148.6, 176.48], [176.48, 204.04]], "ch5": [[0.0, 6.12], [6.12, 16.98], [16.98, 35.52], [35.52, 39.66], [39.66, 60.38], [60.38, 82.24], [82.24, 89.24], [89.24, 117.4], [117.4, 143.3], [143.3, 149.12], [149.12, 171.66], [171.66, 207.24], [207.24, 213.98], [213.98, 236.26], [236.26, 268.88], [268.88, 289.49]], "appendix": [[0.0, 5.82], [5.82, 16.3], [16.3, 31.98], [31.98, 49.94], [49.94, 66.7], [66.7, 83.74], [83.74, 100.74], [100.74, 119.6], [119.6, 136.08], [136.08, 140.92], [140.92, 151.8], [151.8, 165.02], [165.02, 176.91]]};
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+        statusText.innerHTML = '<strong>안내</strong> · 이 뷰어에서는 음성 재생이 제한됩니다. 엣지(Edge) 또는 크롬 브라우저로 열어주세요.';
+        playPauseBtn.disabled = true;
+        return;
+      }
 
-      TRACKS.forEach((track, trackIdx) => {
-        const sec = document.getElementById(track.id);
-        track.segments = [];
-        if (!sec) return;
+      const chapterEls = Array.from(document.querySelectorAll('section.book-page.chapter'));
+      const queue = [];
+      const chapterStartIndex = {};
 
-        const nodeList = [];
-        if (track.id === 'preface') {
-          const coverSec = document.getElementById('cover');
-          if (coverSec) {
-            const ct = coverSec.querySelector('.cover-title');
-            const cs = coverSec.querySelector('.cover-series');
-            const csub = coverSec.querySelector('.cover-subtitle');
-            if (ct) nodeList.push(ct);
-            if (cs) nodeList.push(cs);
-            if (csub) nodeList.push(csub);
-          }
-        }
+      function cleanTextForTTS(raw) {
+        return raw
+          .replace(/[\u4E00-\u9FFF\u3400-\u4DBF]+/g, '')
+          .replace(/\(\s*[,·\s]*\)/g, '')
+          .replace(/\(\s*,\s*/g, '(')
+          .replace(/,\s*\)/g, ')')
+          .replace(/[—–]/g, ', ')
+          .replace(/·/g, ', ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
 
-        const nodes = sec.querySelectorAll('.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li');
-        nodes.forEach(node => {
+      function detectKind(node) {
+        if (node.classList.contains('chapter-title')) return 'chapter';
+        if (node.classList.contains('chapter-lead')) return 'lead';
+        if (node.classList.contains('subhead') || node.classList.contains('insight-title')) return 'subhead';
+        if (node.closest('blockquote.dharma-quote')) return 'quote';
+        return 'body';
+      }
+
+      chapterEls.forEach(chEl => {
+        const chId = chEl.getAttribute('id');
+        const chTitleEl = chEl.querySelector('.chapter-title');
+        const chName = chTitleEl ? chTitleEl.textContent.trim() : chId;
+        chapterStartIndex[chId] = queue.length;
+
+        const readableNodes = chEl.querySelectorAll(
+          '.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li'
+        );
+
+        readableNodes.forEach(node => {
           if (node.closest('.colophon') || node.closest('.page-footer')) return;
-          const text = (node.textContent || '').trim();
-          if (!text) return;
-          nodeList.push(node);
-        });
-
-        const timingArr = SYNC_TIMINGS[track.id] || [];
-        nodeList.forEach((node, i) => {
-          const pair = timingArr[i] || [0, 0];
-          const seg = { el: node, startSec: pair[0], endSec: pair[1] };
-          track.segments.push(seg);
-
-          seg.el.style.cursor = 'pointer';
-          seg.el.title = '더블클릭하면 이 문단 위치부터 성우 음성으로 듣습니다';
-          seg.el.addEventListener('dblclick', () => {
-            jumpToTrackTime(trackIdx, seg.startSec, seg.el);
-          });
+          const text = cleanTextForTTS(node.textContent || '');
+          if (text.length > 0) {
+            queue.push({ el: node, text, chId, chName, kind: detectKind(node) });
+          }
         });
       });
 
-      const audio = new Audio();
-      audio.preload = 'metadata';
+      let voices = [];
 
-      let currentTrackIdx = 0;
-      let isSeeking = false;
-      let hasLoadedTrack = false;
-      let pendingSeekSec = null;
-      let activeHighlightEl = null;
-
-      function clearTextHighlight() {
-        if (activeHighlightEl) {
-          activeHighlightEl.classList.remove('tts-active');
-          activeHighlightEl = null;
-        }
+      function scoreVoice(v) {
+        const name = (v.name || '').toLowerCase();
+        let score = 0;
+        if (v.lang && v.lang.toLowerCase().startsWith('ko')) score += 100;
+        if (/natural|neural|online/i.test(name)) score += 60;
+        if (/injoon|hyunsu|bongjin|gookmin/i.test(name)) score += 48;
+        if (/sunhi|soonbok|yujin|ji-min|seohyeon/i.test(name)) score += 40;
+        if (/enhanced|premium|siri|yuna|sora/i.test(name)) score += 30;
+        if (/google/i.test(name)) score += 20;
+        if (/heami/i.test(name)) score += 5;
+        return score;
       }
 
-      function highlightAndScrollTo(el) {
-        if (!el || activeHighlightEl === el) return;
-        clearTextHighlight();
-        activeHighlightEl = el;
-        activeHighlightEl.classList.add('tts-active');
-        activeHighlightEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      function populateVoices() {
+        const allVoices = synth.getVoices() || [];
+        const koVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+        voices = (koVoices.length ? koVoices : allVoices).slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
 
-      function syncTextToCurrentTime() {
-        const track = TRACKS[currentTrackIdx];
-        if (!track || !track.segments.length) return;
-        const cur = audio.currentTime || 0;
-        let found = track.segments[track.segments.length - 1];
-        for (let i = 0; i < track.segments.length; i++) {
-          const seg = track.segments[i];
-          if (cur >= seg.startSec && cur < seg.endSec) {
-            found = seg;
-            break;
-          }
-        }
-        if (found && found.el) {
-          highlightAndScrollTo(found.el);
-        }
-      }
+        const prevSelected = voiceSelect.value;
+        voiceSelect.innerHTML = '';
 
-      function formatTime(sec) {
-        if (!isFinite(sec) || sec < 0) return '00:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-      }
-
-      function updateChapterButtons(activeId, isPlayingNow) {
-        document.querySelectorAll('.chapter-play-btn').forEach(btn => {
-          const chId = btn.getAttribute('data-chapter');
-          const isThis = chId === activeId && isPlayingNow;
-          btn.classList.toggle('playing', isThis);
-          btn.innerHTML = isThis
-            ? '<span aria-hidden="true">⏸</span> 이 장 일시정지'
-            : '<span aria-hidden="true">🎧</span> 이 장부터 듣기';
-        });
-      }
-
-      function applyPlaybackRate() {
-        const rate = parseFloat(rateSelect ? rateSelect.value : '1.0') || 1.0;
-        audio.playbackRate = rate;
-        if ('preservesPitch' in audio) audio.preservesPitch = true;
-      }
-
-      function jumpToTrackTime(trackIdx, targetSec, targetEl) {
-        if (hasLoadedTrack && currentTrackIdx === trackIdx && isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetSec));
-          highlightAndScrollTo(targetEl);
-          if (audio.paused) {
-            resumeAudio();
-          }
-        } else {
-          pendingSeekSec = targetSec;
-          playTrack(trackIdx, false);
-          if (targetEl) highlightAndScrollTo(targetEl);
-        }
-      }
-
-      function playTrack(idx, shouldScroll) {
-        if (idx < 0) idx = 0;
-        if (idx >= TRACKS.length) {
-          stopAll();
-          if (statusText) statusText.innerHTML = '<strong>낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+        if (!voices.length) {
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = '기본 한국어 음성';
+          voiceSelect.appendChild(defaultOpt);
           return;
         }
 
-        currentTrackIdx = idx;
-        const track = TRACKS[currentTrackIdx];
-        hasLoadedTrack = true;
-
-        if (audioBar) audioBar.classList.remove('hidden');
-        if (shouldScroll && track.segments.length > 0) {
-          highlightAndScrollTo(track.segments[0].el);
-        }
-
-        if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 음성 불러오는 중...';
-        audio.src = track.src;
-        applyPlaybackRate();
-        audio.play().then(() => {
-          if (playPauseBtn) playPauseBtn.textContent = '⏸ 일시정지';
-          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 낭독 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
-          updateChapterButtons(track.id, true);
-          if (TempleBGM.isEnabled()) TempleBGM.start();
-          syncTextToCurrentTime();
-        }).catch(() => {
-          if (playPauseBtn) playPauseBtn.textContent = '▶ 듣기';
-          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 재생 버튼을 눌러 시작하세요';
+        voices.forEach((v, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          const isNatural = /natural|neural|online|enhanced|premium/i.test(v.name || '');
+          const cleanName = (v.name || '')
+            .replace(/Microsoft |Google |Apple /g, '')
+            .replace(/Online \(Natural\) - Korean \(Korea\)/i, '(자연스러운 AI)')
+            .replace(/Korean \(South Korea\)/i, '')
+            .trim();
+          opt.textContent = (isNatural ? '★ ' : '') + cleanName;
+          voiceSelect.appendChild(opt);
         });
+
+        if (prevSelected !== '' && voices[Number(prevSelected)]) {
+          voiceSelect.value = prevSelected;
+        } else {
+          voiceSelect.value = '0';
+        }
       }
 
-      audio.addEventListener('loadedmetadata', () => {
-        if (pendingSeekSec !== null && isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
-          pendingSeekSec = null;
-        }
-        if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
-        syncTextToCurrentTime();
-      });
+      populateVoices();
+      if (typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = populateVoices;
+      }
 
-      audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
-          if (seekInput) seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-          if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
-          if (!audio.paused) {
-            syncTextToCurrentTime();
-          }
-        }
-      });
+      let currentIndex = 0;
+      let isPlaying = false;
+      let isPaused = false;
+      let activeEl = null;
+      let speakSessionId = 0;
+      let currentUtterance = null;
+      let timerId = null;
 
-      audio.addEventListener('ended', () => {
-        if (currentTrackIdx + 1 < TRACKS.length) {
-          setTimeout(() => {
-            playTrack(currentTrackIdx + 1, true);
-          }, 1100);
+      function clearTimers() {
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+
+      function clearHighlight() {
+        if (activeEl) {
+          activeEl.classList.remove('tts-active');
+          activeEl = null;
+        }
+      }
+
+      function updateUI() {
+        if (isPlaying && !isPaused) {
+          playPauseBtn.textContent = '⏸ 일시정지';
+        } else if (isPaused) {
+          playPauseBtn.textContent = '▶ 이어듣기';
         } else {
-          stopAll();
-          if (statusText) statusText.innerHTML = '<strong>전체 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+          playPauseBtn.textContent = '▶ 듣기';
         }
-      });
+
+        const item = queue[currentIndex];
+        if (item && (isPlaying || isPaused)) {
+          const pct = Math.round(((currentIndex + 1) / queue.length) * 100);
+          progressFill.style.width = pct + '%';
+          statusText.innerHTML = '<strong>' + item.chName + '</strong> · ' + (currentIndex + 1) + ' / ' + queue.length + ' (' + pct + '%)';
+        } else {
+          progressFill.style.width = '0%';
+          statusText.innerHTML = '<strong>오디오북 준비됨</strong> · 낮은 톤 낭독과 명상 배경음악이 함께 재생됩니다';
+        }
+      }
+
+      function splitSentences(text) {
+        const parts = text.match(/[^.?!]+[.?!]?/g);
+        if (!parts) return [text];
+        return parts.map(p => p.trim()).filter(Boolean);
+      }
+
+      function getPauseAfterItem(kind) {
+        if (kind === 'chapter') return 1050;
+        if (kind === 'lead') return 850;
+        if (kind === 'subhead') return 780;
+        if (kind === 'quote') return 850;
+        return 620;
+      }
+
+      function speakCurrentItem() {
+        if (currentIndex < 0) currentIndex = 0;
+        if (currentIndex >= queue.length) {
+          stopAudio();
+          statusText.innerHTML = '<strong>낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+          return;
+        }
+
+        clearTimers();
+        const mySession = ++speakSessionId;
+        const needDelay = synth.speaking || synth.pending;
+        if (needDelay) {
+          synth.cancel();
+        }
+        if (synth.paused) {
+          synth.resume();
+        }
+
+        if (TempleBGM.isEnabled()) {
+          TempleBGM.start();
+        }
+
+        const item = queue[currentIndex];
+        clearHighlight();
+        activeEl = item.el;
+        activeEl.classList.add('tts-active');
+        activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        isPlaying = true;
+        isPaused = false;
+        updateUI();
+
+        const sentences = splitSentences(item.text);
+        let sIdx = 0;
+
+        function speakNextSentence() {
+          if (mySession !== speakSessionId || !isPlaying || isPaused) return;
+          if (sIdx >= sentences.length) {
+            const pauseMs = getPauseAfterItem(item.kind);
+            timerId = setTimeout(() => {
+              if (mySession !== speakSessionId || !isPlaying || isPaused) return;
+              currentIndex++;
+              speakCurrentItem();
+            }, pauseMs);
+            return;
+          }
+
+          const baseRate = parseFloat(rateSelect.value) || 0.90;
+          const basePitch = parseFloat(pitchSelect ? pitchSelect.value : '0.82') || 0.82;
+          const utter = new SpeechSynthesisUtterance(sentences[sIdx]);
+          currentUtterance = utter;
+          utter.lang = 'ko-KR';
+
+          if (item.kind === 'chapter' || item.kind === 'subhead') {
+            utter.rate = Math.max(0.72, baseRate * 0.94);
+            utter.pitch = Math.max(0.60, basePitch - 0.03);
+          } else if (item.kind === 'quote') {
+            utter.rate = Math.max(0.72, baseRate * 0.91);
+            utter.pitch = Math.max(0.60, basePitch - 0.05);
+          } else {
+            utter.rate = baseRate;
+            utter.pitch = basePitch;
+          }
+
+          if (voiceSelect.value !== '') {
+            const vIdx = Number(voiceSelect.value);
+            if (voices[vIdx]) {
+              utter.voice = voices[vIdx];
+            }
+          }
+
+          utter.onend = () => {
+            if (mySession !== speakSessionId) return;
+            sIdx++;
+            if (sIdx < sentences.length) {
+              timerId = setTimeout(speakNextSentence, 300);
+            } else {
+              speakNextSentence();
+            }
+          };
+
+          utter.onerror = (e) => {
+            if (mySession !== speakSessionId) return;
+            if (e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+            sIdx++;
+            speakNextSentence();
+          };
+
+          synth.speak(utter);
+        }
+
+        if (needDelay) {
+          timerId = setTimeout(speakNextSentence, 80);
+        } else {
+          speakNextSentence();
+        }
+      }
 
       function pauseAudio() {
-        audio.pause();
+        speakSessionId++;
+        clearTimers();
+        synth.cancel();
         TempleBGM.stop();
-        if (playPauseBtn) playPauseBtn.textContent = '▶ 이어듣기';
-        updateChapterButtons(TRACKS[currentTrackIdx].id, false);
+        currentUtterance = null;
+        isPaused = true;
+        isPlaying = false;
+        updateUI();
       }
 
-      function resumeAudio() {
-        if (!hasLoadedTrack || !audio.src) {
-          playTrack(currentTrackIdx, true);
-          return;
-        }
-        applyPlaybackRate();
-        audio.play().then(() => {
-          if (playPauseBtn) playPauseBtn.textContent = '⏸ 일시정지';
-          const track = TRACKS[currentTrackIdx];
-          if (statusText) statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 낭독 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
-          updateChapterButtons(track.id, true);
-          if (TempleBGM.isEnabled()) TempleBGM.start();
-          syncTextToCurrentTime();
-        }).catch(() => {
-          playTrack(currentTrackIdx, true);
-        });
-      }
-
-      function stopAll() {
-        audio.pause();
-        audio.currentTime = 0;
-        hasLoadedTrack = false;
-        pendingSeekSec = null;
+      function stopAudio() {
+        speakSessionId++;
+        clearTimers();
+        synth.cancel();
         TempleBGM.stop();
-        if (playPauseBtn) playPauseBtn.textContent = '▶ 듣기';
-        if (seekInput) seekInput.value = '0';
-        if (timeLabel) timeLabel.textContent = '00:00 / 00:00';
-        updateChapterButtons(null, false);
-        clearTextHighlight();
-        if (statusText) statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 원하는 장의 "이 장부터 듣기" 또는 문단을 더블클릭하세요';
+        currentUtterance = null;
+        isPlaying = false;
+        isPaused = false;
+        currentIndex = 0;
+        clearHighlight();
+        updateUI();
       }
 
-      if (playPauseBtn) playPauseBtn.addEventListener('click', () => {
-        if (!audio.paused && hasLoadedTrack) {
+      playPauseBtn.addEventListener('click', () => {
+        if (isPlaying && !isPaused) {
           pauseAudio();
         } else {
-          resumeAudio();
+          speakCurrentItem();
         }
       });
 
-      if (stopBtn) stopBtn.addEventListener('click', stopAll);
+      stopBtn.addEventListener('click', stopAudio);
 
-      if (prevBtn) prevBtn.addEventListener('click', () => {
-        const target = currentTrackIdx > 0 ? currentTrackIdx - 1 : 0;
-        playTrack(target, true);
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) currentIndex--;
+        speakCurrentItem();
       });
 
-      if (nextBtn) nextBtn.addEventListener('click', () => {
-        const target = currentTrackIdx < TRACKS.length - 1 ? currentTrackIdx + 1 : 0;
-        playTrack(target, true);
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < queue.length - 1) currentIndex++;
+        speakCurrentItem();
       });
 
-      if (rateSelect) rateSelect.addEventListener('change', applyPlaybackRate);
+      rateSelect.addEventListener('change', () => {
+        if (isPlaying && !isPaused) speakCurrentItem();
+      });
 
-      if (seekInput) {
-        seekInput.addEventListener('input', () => {
-          isSeeking = true;
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            const previewSec = (Number(seekInput.value) / 1000) * audio.duration;
-            if (timeLabel) timeLabel.textContent = formatTime(previewSec) + ' / ' + formatTime(audio.duration);
-          }
-        });
-
-        seekInput.addEventListener('change', () => {
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
-            syncTextToCurrentTime();
-          }
-          isSeeking = false;
+      if (pitchSelect) {
+        pitchSelect.addEventListener('change', () => {
+          if (isPlaying && !isPaused) speakCurrentItem();
         });
       }
 
+      voiceSelect.addEventListener('change', () => {
+        if (isPlaying && !isPaused) speakCurrentItem();
+      });
+
       document.querySelectorAll('.chapter-play-btn').forEach(btn => {
-        const chId = btn.getAttribute('data-chapter');
         btn.addEventListener('click', () => {
-          const idx = TRACKS.findIndex(t => t.id === chId);
-          if (idx < 0) return;
-          if (hasLoadedTrack && currentTrackIdx === idx && !audio.paused) {
-            pauseAudio();
-          } else {
-            playTrack(idx, true);
+          const chId = btn.getAttribute('data-chapter');
+          if (typeof chapterStartIndex[chId] === 'number') {
+            audioBar.classList.remove('hidden');
+            currentIndex = chapterStartIndex[chId];
+            speakCurrentItem();
           }
+        });
+      });
+
+      queue.forEach((item, idx) => {
+        item.el.title = '더블클릭하면 이 문단부터 오디오북으로 듣습니다';
+        item.el.addEventListener('dblclick', () => {
+          audioBar.classList.remove('hidden');
+          currentIndex = idx;
+          speakCurrentItem();
         });
       });
 
       window.addEventListener('beforeunload', () => {
-        audio.pause();
+        synth.cancel();
         TempleBGM.stop();
       });
     })();
-
   </script>
 </body>
 </html>

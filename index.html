@@ -9,11 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="보갑사 서재" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
-  <link rel="shortcut icon" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -698,7 +694,6 @@
       <span class="brand-title">보갑사 디지털 법문 서재</span>
     </div>
     <div class="topbar-actions">
-      <button class="btn" id="openAddModal" type="button">+ 새 법문 등록</button>
       <button class="btn" id="themeToggle" type="button">야간 모드</button>
     </div>
   </header>
@@ -721,7 +716,7 @@
           원하는 법문집을 열어 조용히 읽고, 명상 배경음악과 함께 귀로도 들어보세요.
         </p>
         <div class="hero-stats">
-          <span class="stat-pill">소장 법문집 <strong id="bookCount">4</strong>권</span>
+          <span class="stat-pill">소장 법문집 <strong id="bookCount">6</strong>권</span>
           <span class="stat-pill">큰글자 전자책 · 오디오북 · A4 인쇄 지원</span>
         </div>
       </div>
@@ -753,100 +748,34 @@
   <section class="guide-section">
     <details class="guide-box">
       <summary>
-        <span>📂 서재 운영 및 새 법문집 추가 방법 안내</span>
+        <span>📂 GitHub Pages 배포 및 앱 설치 안내</span>
         <span style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted);">펼쳐보기 ▾</span>
       </summary>
       <div class="guide-content">
-        <p><strong>1. 폴더 구성 (로컬 PC · GitHub Pages 공통)</strong><br />
-        이 <code>index.html</code> 파일과 각 법문집 HTML 파일을 <strong>같은 폴더</strong>에 두면 카드의 '법문집 열기' 버튼을 눌렀을 때 바로 열립니다.</p>
+        <p><strong>1. GitHub Pages 배포 방법</strong><br />
+        압축을 푼 폴더 안의 모든 파일(<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>.nojekyll</code>, 법문집 HTML 6권, <code>audio/</code>, <code>icons/</code>)을 GitHub 저장소에 올린 뒤, <strong>Settings → Pages → Branch: main</strong>으로 설정하면 웹 주소가 생성됩니다.</p>
 <pre>보갑사_법문서재/
 ├── index.html
+├── manifest.json
+├── sw.js
+├── .nojekyll
+├── icons/ (연꽃 앱 아이콘)
+├── audio/ (제1~3권 경량 성우 음성 19트랙)
 ├── 집착의_무서움_보갑사_법문집-v10.html
-├── 자승자박의_업_보갑사_법문집-v7.html
+├── 자승자박의_업_보갑사_법문집-v8.html
 ├── 평상심이_도다_보갑사_법문집-v3.html
 ├── 평상심이_도다_2_보갑사_법문집.html
-└── (앞으로 새로 만드는 제5권, 제6권 HTML 파일들...)</pre>
-        <p><strong>2. 새 법문집 추가하기</strong><br />
-        상단의 <strong>'+ 새 법문 등록'</strong> 버튼을 눌러 새 책 정보를 입력하면 즉시 서재에 추가되며, 영구 저장용 코드 조각도 자동으로 만들어 드립니다. (<code>index.html</code> 안의 <code>DEFAULT_BOOKS</code> 배열에 붙여넣으면 GitHub Pages 등 어디서나 영구 반영됩니다.)</p>
+├── 평상심이_도다_3_보갑사_법문집.html
+└── 평상심이_도다_4_보갑사_법문집.html</pre>
+        <p><strong>2. 스마트폰 앱 설치</strong><br />
+        안드로이드 크롬에서는 하단의 <strong>앱 설치</strong> 버튼을 누르고, 아이폰 Safari에서는 <strong>공유(□↑) → 홈 화면에 추가</strong>를 누르면 주소창 없는 전체화면 앱으로 실행됩니다.</p>
       </div>
     </details>
   </section>
 
-  <!-- 모바일 하단 앱 내비게이션 바 -->
-  <nav class="mobile-bottom-nav" aria-label="모바일 앱 메뉴">
-    <button class="nav-tab active" id="navHome" type="button"><span class="nav-tab-ico">📚</span><span>서재</span></button>
-    <button class="nav-tab" id="navSearch" type="button"><span class="nav-tab-ico">🔍</span><span>검색</span></button>
-    <button class="nav-tab" id="navInstall" type="button"><span class="nav-tab-ico">📲</span><span>앱 설치</span></button>
-    <button class="nav-tab" id="navTheme" type="button"><span class="nav-tab-ico">🌙</span><span>야간</span></button>
-  </nav>
-
-  <!-- 모바일 앱 설치 안내 모달 (iOS / 수동 설치용) -->
-  <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="installGuideTitle">📱 스마트폰 앱 설치 방법</h3>
-        <button class="btn" id="closeInstallGuide" type="button">닫기</button>
-      </div>
-      <div style="font-size: 0.94rem; color: var(--text-sub); line-height: 1.85;">
-        <p style="margin-bottom: 0.9rem;"><strong>안드로이드 (크롬 · 삼성 인터넷)</strong><br />
-        1. 우측 상단 <strong>메뉴(⋮)</strong>를 누릅니다.<br />
-        2. <strong>「앱 설치」</strong> 또는 <strong>「홈 화면에 추가」</strong>를 누릅니다.</p>
-        <p style="margin-bottom: 0.9rem;"><strong>아이폰 (Safari)</strong><br />
-        1. 하단 가운데 <strong>공유 버튼(□↑)</strong>을 누릅니다.<br />
-        2. 아래로 내려 <strong>「홈 화면에 추가」</strong>를 누릅니다.</p>
-        <p style="font-size: 0.84rem; color: var(--text-muted);">※ 웹 주소(GitHub Pages 또는 Netlify)로 접속해야 자동 설치 버튼과 오프라인 저장 기능이 활성화됩니다.</p>
-      </div>
-    </div>
-  </div>
-
   <footer class="site-footer">
     여항산 보갑사 디지털 법문 서재 · 마음의 짐을 내려놓고 나를 돌이키는 정진의 공간
   </footer>
-
-  <!-- 새 법문 등록 모달 -->
-  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="modalTitle">새 법문집 서재에 등록</h3>
-        <button class="btn" id="closeAddModal" type="button">닫기</button>
-      </div>
-      <form id="addBookForm">
-        <div class="form-group">
-          <label for="fTitle">법문집 제목 *</label>
-          <input class="form-input" id="fTitle" required placeholder="예: 하심과 복덕의 이치" />
-        </div>
-        <div class="form-group">
-          <label for="fDate">법회 일시 *</label>
-          <input class="form-input" id="fDate" required placeholder="예: 2023년 11월 8일 (관음재일)" />
-        </div>
-        <div class="form-group">
-          <label for="fFile">HTML 파일명 *</label>
-          <input class="form-input" id="fFile" required placeholder="예: 하심과_복덕_보갑사_법문집.html" />
-        </div>
-        <div class="form-group">
-          <label for="fSubtitle">한 줄 소개 *</label>
-          <input class="form-input" id="fSubtitle" required placeholder="법문의 핵심 울림을 한두 문장으로 적어주세요" />
-        </div>
-        <div class="form-group">
-          <label for="fTags">핵심 키워드 (쉼표로 구분)</label>
-          <input class="form-input" id="fTags" placeholder="예: 하심, 복덕, 수행, 관음재일" />
-        </div>
-        <div class="form-group">
-          <label for="fYoutube">유튜브 원본 링크 (선택)</label>
-          <input class="form-input" id="fYoutube" placeholder="https://youtu.be/..." />
-        </div>
-        <div class="modal-actions">
-          <button class="btn" type="button" id="cancelAddModal">취소</button>
-          <button class="btn btn-primary" type="submit">서재에 추가 & 코드 생성</button>
-        </div>
-      </form>
-      <div class="snippet-box" id="snippetBox">
-        <strong>영구 저장용 코드 (index.html의 DEFAULT_BOOKS 배열에 붙여넣기):</strong>
-        <pre id="snippetCode"></pre>
-        <button class="btn" id="copySnippetBtn" type="button" style="margin-top: 0.5rem;">코드 복사</button>
-      </div>
-    </div>
-  </div>
 
   <script>
     // ===== 소장 법문집 목록 (새 책이 생기면 아래 배열에 항목만 추가하세요) =====
@@ -860,18 +789,18 @@
         youtube: 'http://www.youtube.com/watch?v=48Toy5KsDTc',
         motif: 'lotus',
         subtitle: '놓지 못한 마음 하나가 삶과 죽음의 경계를 흔들고, 나를 돌이키는 고요한 마음 하나가 가장 큰 복을 짓는다.',
-        tags: ['집착', '자비', '복짓기', '원력']
+        tags: ['집착', '자비', '복짓기', '원력', '성우음성']
       },
       {
         vol: '제2권',
         title: '자승자박의 업',
         temple: '여항산 보갑사 관음재일 법회',
         date: '2023.10.08',
-        file: '자승자박의_업_보갑사_법문집-v7.html',
+        file: '자승자박의_업_보갑사_법문집-v8.html',
         youtube: 'http://www.youtube.com/watch?v=0iF52hDBV5U',
         motif: 'enso',
         subtitle: '선도 내가 지어 받고 악도 내가 지어 받는다. 스스로를 얽어매는 당돌함을 내려놓고 하심으로 돌아가는 수행의 길.',
-        tags: ['자승자박', '하심', '불모', '화두']
+        tags: ['자승자박', '하심', '불모', '화두', '성우음성']
       },
       {
         vol: '제3권',
@@ -882,7 +811,7 @@
         youtube: 'http://www.youtube.com/watch?v=niS7_KQJamk',
         motif: 'wheel',
         subtitle: '죽고 사는 생사보다 더 무서운 것이 나의 습관이다. 일상의 기본을 바로 세우고 습관을 다스릴 때 비로소 도(道)와 행복이 열린다.',
-        tags: ['평상심', '습관', '참회', '용서']
+        tags: ['평상심', '습관', '참회', '용서', '성우음성']
       },
       {
         vol: '제4권',
@@ -894,6 +823,28 @@
         motif: 'lotus',
         subtitle: '지금 금생의 내 행동이 곧 전생이요, 감각의 고집이 곧 천마(天魔)다. 나의 습관을 항복받고 일상 뒤끝을 맑게 가꿀 때 부처의 눈이 열린다.',
         tags: ['평상심', '천마', '기도', '관세음보살']
+      },
+      {
+        vol: '제5권',
+        title: '평상심이 도다 3',
+        temple: '여항산 보갑사 진동 포교원 관음재일',
+        date: '2016.05.30',
+        file: '평상심이_도다_3_보갑사_법문집.html',
+        youtube: 'http://www.youtube.com/watch?v=b6a5Fct1OAI',
+        motif: 'enso',
+        subtitle: '내가 옳다는 고집이 독이 되고, 스스로 매이는 마음이 세속이다. 보리심 화두로 나를 비추고 기도와 일삼매로 업장을 녹이는 평상심의 도.',
+        tags: ['평상심', '보리심', '참회', '일삼매']
+      },
+      {
+        vol: '제6권',
+        title: '평상심이 도다 4',
+        temple: '여항산 보갑사 진동 포교원 관음재일',
+        date: '2016.06.28',
+        file: '평상심이_도다_4_보갑사_법문집.html',
+        youtube: 'http://www.youtube.com/watch?v=G3XW1v5LGAg',
+        motif: 'wheel',
+        subtitle: '자세는 바르나 마음이 부실하면 작은 비바람에도 열매가 떨어진다. 내가 거쳐 간 자리에 그리움을 남기고 일편단심으로 내 살림을 가꾸는 평상심의 도.',
+        tags: ['평상심', '내살림', '일편단심', '자성']
       }
     ];
 
@@ -919,20 +870,7 @@
       </svg>`
     };
 
-    const STORAGE_KEY = 'bogapsa_custom_books_v1';
-
-    function loadBooks() {
-      let custom = [];
-      try {
-        custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(custom)) custom = [];
-      } catch (e) {
-        custom = [];
-      }
-      return [...DEFAULT_BOOKS, ...custom];
-    }
-
-    let books = loadBooks();
+    const books = DEFAULT_BOOKS;
     let activeTag = '전체';
 
     const bookGrid = document.getElementById('bookGrid');
@@ -1017,74 +955,6 @@
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('theme-dark');
       themeBtn.textContent = document.body.classList.contains('theme-dark') ? '주간 모드' : '야간 모드';
-    });
-
-    // Add Book Modal
-    const addModal = document.getElementById('addModal');
-    const addForm = document.getElementById('addBookForm');
-    const snippetBox = document.getElementById('snippetBox');
-    const snippetCode = document.getElementById('snippetCode');
-
-    function closeModal() {
-      addModal.classList.remove('open');
-    }
-
-    document.getElementById('openAddModal').addEventListener('click', () => {
-      snippetBox.style.display = 'none';
-      addModal.classList.add('open');
-    });
-    document.getElementById('closeAddModal').addEventListener('click', closeModal);
-    document.getElementById('cancelAddModal').addEventListener('click', closeModal);
-    addModal.addEventListener('click', (e) => {
-      if (e.target === addModal) closeModal();
-    });
-
-    addForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nextVol = '제' + (books.length + 1) + '권';
-      const newBook = {
-        vol: nextVol,
-        title: document.getElementById('fTitle').value.trim(),
-        temple: '여항산 보갑사 관음재일 법회',
-        date: document.getElementById('fDate').value.trim(),
-        file: document.getElementById('fFile').value.trim(),
-        youtube: document.getElementById('fYoutube').value.trim(),
-        motif: 'wheel',
-        subtitle: document.getElementById('fSubtitle').value.trim(),
-        tags: document.getElementById('fTags').value
-          .split(',')
-          .map(s => s.trim())
-          .filter(Boolean)
-      };
-
-      let custom = [];
-      try {
-        custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (!Array.isArray(custom)) custom = [];
-      } catch (err) {
-        custom = [];
-      }
-      custom.push(newBook);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(custom));
-
-      books = loadBooks();
-      activeTag = '전체';
-      renderTags();
-      renderBooks();
-
-      snippetCode.textContent = JSON.stringify(newBook, null, 2) + ',';
-      snippetBox.style.display = 'block';
-      addForm.reset();
-    });
-
-    document.getElementById('copySnippetBtn').addEventListener('click', () => {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(snippetCode.textContent).then(() => {
-          const btn = document.getElementById('copySnippetBtn');
-          btn.textContent = '복사 완료!';
-          setTimeout(() => { btn.textContent = '코드 복사'; }, 1500);
-        });
-      }
     });
 
     renderTags();
