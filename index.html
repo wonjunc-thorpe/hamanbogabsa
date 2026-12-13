@@ -937,7 +937,7 @@
       </svg>`
     };
 
-    const books = DEFAULT_BOOKS;
+    const books = [...DEFAULT_BOOKS].reverse();
     let activeTag = '전체';
 
     const bookGrid = document.getElementById('bookGrid');
