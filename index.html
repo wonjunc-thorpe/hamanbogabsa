@@ -362,6 +362,27 @@
       color: var(--text-muted);
     }
 
+    .book-card.is-latest {
+      border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-soft));
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--accent-primary) 14%, transparent);
+    }
+
+    .update-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+      padding: 0.2rem 0.68rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+    }
+
     .book-motif {
       width: 54px;
       height: 54px;
@@ -948,6 +969,7 @@
         title: '평상심이 도다 5',
         temple: '여항산 보갑사 진동 포교원 관음재일',
         date: '2016.07.27',
+        updated: '2026.12.13',
         file: '평상심이_도다_5_보갑사_법문집.html',
         youtube: 'http://www.youtube.com/watch?v=4Bax-O_JnOU',
         motif: 'lotus',
@@ -979,6 +1001,18 @@
     };
 
     const books = [...DEFAULT_BOOKS].reverse();
+    // 가장 최근에 업데이트된 단 1권만 자동 판별 (새 법문이 추가되면 자동으로 그 책에만 하이라이트 이동)
+    const latestBookFile = (() => {
+      let best = null;
+      let bestDate = '';
+      DEFAULT_BOOKS.forEach(b => {
+        if (b.updated && b.updated >= bestDate) {
+          bestDate = b.updated;
+          best = b;
+        }
+      });
+      return best ? best.file : (books[0] ? books[0].file : null);
+    })();
     let activeTag = '전체';
 
     const bookGrid = document.getElementById('bookGrid');
@@ -1034,14 +1068,19 @@
         const ytBtn = b.youtube
           ? `<a class="btn" href="${escapeHtml(b.youtube)}" target="_blank" rel="noopener noreferrer">▶ 원본 영상</a>`
           : '';
+        const isLatest = b.file === latestBookFile;
+        const updateBadge = isLatest
+          ? `<div class="update-badge">✨ 최신 업데이트 · ${escapeHtml(b.updated || b.date)} 배포</div>`
+          : '';
         return `
-          <article class="book-card">
+          <article class="book-card${isLatest ? ' is-latest' : ''}">
             <div class="book-cover-preview">
               <span class="vol-badge">${escapeHtml(b.vol)}</span>
               <span class="date-badge">${escapeHtml(b.date)}</span>
               ${motifSvg}
               <h2 class="book-card-title">${escapeHtml(b.title)}</h2>
               <div class="book-card-temple">${escapeHtml(b.temple)}</div>
+              ${updateBadge}
             </div>
             <div class="book-card-body">
               <p class="book-card-subtitle">${escapeHtml(b.subtitle)}</p>
