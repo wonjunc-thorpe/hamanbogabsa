@@ -368,19 +368,70 @@
     }
 
     .update-badge {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.28rem;
       margin-top: 0.55rem;
       font-family: var(--font-sans);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #fff;
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
-      padding: 0.2rem 0.68rem;
+      padding: 0.24rem 0.78rem;
       border-radius: 999px;
       letter-spacing: 0.02em;
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--accent-primary) 28%, transparent);
+      box-shadow: 0 3px 12px color-mix(in srgb, var(--accent-primary) 34%, transparent);
+      animation: badgeGlow 2.2s ease-in-out infinite;
+    }
+
+    .update-badge::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -60%;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 30%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(255, 255, 255, 0.15) 70%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: badgeShimmer 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .update-badge .sparkle-icon {
+      display: inline-block;
+      animation: sparkleTwinkle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes badgeShimmer {
+      0% { left: -65%; }
+      55%, 100% { left: 130%; }
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% {
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--accent-primary) 30%, transparent),
+                    0 0 0 0 color-mix(in srgb, var(--accent-gold) 45%, transparent);
+        filter: brightness(1);
+      }
+      50% {
+        box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-gold) 65%, transparent),
+                    0 0 0 5px color-mix(in srgb, var(--accent-gold) 0%, transparent);
+        filter: brightness(1.12);
+      }
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.28) rotate(12deg); opacity: 0.72; }
     }
 
     .book-motif {
@@ -1070,7 +1121,7 @@
           : '';
         const isLatest = b.file === latestBookFile;
         const updateBadge = isLatest
-          ? `<div class="update-badge">✨ 최신 업데이트 · ${escapeHtml(b.updated || b.date)} 배포</div>`
+          ? `<div class="update-badge"><span class="sparkle-icon" aria-hidden="true">✨</span><span>최신 업데이트 · ${escapeHtml(b.updated || b.date)} 배포</span></div>`
           : '';
         return `
           <article class="book-card${isLatest ? ' is-latest' : ''}">
