@@ -2196,6 +2196,60 @@
       const BOOK_META = {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html"};
       const RESUME_KEY = 'bogapsa_resume_' + BOOK_META.file;
       let lastSaveTs = 0;
+      let wantPlaying = false;
+      let preloadedIdx = -1;
+      let preloadedBlobUrl = null;
+      let preloadingIdx = -1;
+
+      function clearPreload() {
+        if (preloadedBlobUrl) {
+          try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
+          preloadedBlobUrl = null;
+        }
+        preloadedIdx = -1;
+        preloadingIdx = -1;
+      }
+
+      function preloadNextTrack(nextIdx) {
+        if (nextIdx < 0 || nextIdx >= TRACKS.length) return;
+        if (preloadedIdx === nextIdx || preloadingIdx === nextIdx) return;
+        const nextTr = TRACKS[nextIdx];
+        if (!nextTr || !nextTr.src) return;
+        preloadingIdx = nextIdx;
+        fetch(nextTr.src)
+          .then(r => (r.ok ? r.blob() : null))
+          .then(blob => {
+            if (!blob || preloadingIdx !== nextIdx) return;
+            if (preloadedBlobUrl) {
+              try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
+            }
+            preloadedBlobUrl = URL.createObjectURL(blob);
+            preloadedIdx = nextIdx;
+            preloadingIdx = -1;
+          })
+          .catch(() => {
+            if (preloadingIdx === nextIdx) preloadingIdx = -1;
+          });
+      }
+
+      function updateBookMediaSession(track, state) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          if (track) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: track.title,
+              artist: BOOK_META.vol + ' ' + BOOK_META.bookTitle,
+              album: '여항산 보갑사 법문 서재',
+              artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            });
+          }
+          if (state) navigator.mediaSession.playbackState = state;
+          navigator.mediaSession.setActionHandler('play', () => resumeAudio());
+          navigator.mediaSession.setActionHandler('pause', () => pauseAudio());
+          navigator.mediaSession.setActionHandler('previoustrack', () => playTrack(Math.max(0, currentTrackIdx - 1), true));
+          navigator.mediaSession.setActionHandler('nexttrack', () => playTrack(Math.min(TRACKS.length - 1, currentTrackIdx + 1), true));
+        } catch (e) {}
+      }
 
       function saveResumeState(force) {
         const now = Date.now();
@@ -2252,9 +2306,11 @@
         clearHighlight();
         activeEl = el;
         activeEl.classList.add('tts-active');
-        const rect = activeEl.getBoundingClientRect();
-        if (rect.top < 80 || rect.bottom > window.innerHeight - 130) {
-          activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!document.hidden) {
+          const rect = activeEl.getBoundingClientRect();
+          if (rect.top < 80 || rect.bottom > window.innerHeight - 130) {
+            activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         }
       }
 
@@ -2337,31 +2393,53 @@
         currentTrackIdx = idx;
         const track = TRACKS[currentTrackIdx];
         hasLoadedTrack = true;
-        audio.src = track.src;
+        wantPlaying = true;
+        if (preloadedIdx === idx && preloadedBlobUrl) {
+          audio.src = preloadedBlobUrl;
+        } else {
+          audio.src = track.src;
+        }
+        audio.load();
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         statusText.innerHTML = '<strong>' + track.title + '</strong> · 불러오는 중...';
+        updateBookMediaSession(track, 'playing');
 
-        if (shouldScroll && track.segments.length) {
+        if (shouldScroll && !document.hidden && track.segments.length) {
           highlightAndScrollTo(track.segments[0].el);
         }
 
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            playPauseBtn.textContent = '⏸ 일시정지';
-            statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 음성 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
-            updateChapterButtons(track.id, true);
-            if (TempleBGM.isEnabled()) TempleBGM.start();
-          }).catch(() => {
-            statusText.innerHTML = '<strong>재생 대기</strong> · ▶ 듣기 버튼을 눌러주세요';
-            playPauseBtn.textContent = '▶ 듣기';
-          });
-        }
+        const startPlayback = () => {
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              playPauseBtn.textContent = '⏸ 일시정지';
+              statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 음성 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+              updateChapterButtons(track.id, true);
+              updateBookMediaSession(track, 'playing');
+              if (TempleBGM.isEnabled()) TempleBGM.start();
+              if (currentTrackIdx < TRACKS.length - 1) {
+                preloadNextTrack(currentTrackIdx + 1);
+              }
+            }).catch(() => {
+              if (wantPlaying) {
+                audio.addEventListener('canplay', function retryOnce() {
+                  audio.removeEventListener('canplay', retryOnce);
+                  if (wantPlaying && audio.paused) audio.play().catch(() => {});
+                }, { once: true });
+              }
+              statusText.innerHTML = '<strong>재생 대기</strong> · ▶ 듣기 버튼을 눌러주세요';
+              playPauseBtn.textContent = '▶ 듣기';
+            });
+          }
+        };
+        startPlayback();
       }
 
       function pauseAudio() {
+        wantPlaying = false;
         saveResumeState(true);
         audio.pause();
+        updateBookMediaSession(TRACKS[currentTrackIdx], 'paused');
         TempleBGM.stop();
         playPauseBtn.textContent = '▶ 이어듣기';
         const track = TRACKS[currentTrackIdx];
@@ -2376,7 +2454,9 @@
           playTrack(currentTrackIdx, true);
           return;
         }
+        wantPlaying = true;
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        updateBookMediaSession(TRACKS[currentTrackIdx], 'playing');
         audio.play().then(() => {
           playPauseBtn.textContent = '⏸ 일시정지';
           const track = TRACKS[currentTrackIdx];
@@ -2389,7 +2469,9 @@
       }
 
       function stopAll() {
+        wantPlaying = false;
         audio.pause();
+        updateBookMediaSession(null, 'none');
         audio.currentTime = 0;
         TempleBGM.stop();
         clearHighlight();
@@ -2414,6 +2496,9 @@
           timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
           syncTextToCurrentTime();
           saveResumeState(false);
+          if (currentTrackIdx < TRACKS.length - 1 && (audio.duration - audio.currentTime) <= 25) {
+            preloadNextTrack(currentTrackIdx + 1);
+          }
         }
       });
 

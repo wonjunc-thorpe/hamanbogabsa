@@ -1758,6 +1758,32 @@
       let isSeeking = false;
       let pendingSeek = null;
       let lastSaveTs = 0;
+      let wantPlaying = false;
+      let preloadedIdx = -1;
+      let preloadedBlobUrl = null;
+      let preloadingIdx = -1;
+
+      function preloadNextGlobal(nextIdx) {
+        if (nextIdx < 0 || nextIdx >= ALL_TRACKS.length) return;
+        if (preloadedIdx === nextIdx || preloadingIdx === nextIdx) return;
+        const nextTr = ALL_TRACKS[nextIdx];
+        if (!nextTr || !nextTr.src) return;
+        preloadingIdx = nextIdx;
+        fetch(nextTr.src)
+          .then(r => (r.ok ? r.blob() : null))
+          .then(blob => {
+            if (!blob || preloadingIdx !== nextIdx) return;
+            if (preloadedBlobUrl) {
+              try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
+            }
+            preloadedBlobUrl = URL.createObjectURL(blob);
+            preloadedIdx = nextIdx;
+            preloadingIdx = -1;
+          })
+          .catch(() => {
+            if (preloadingIdx === nextIdx) preloadingIdx = -1;
+          });
+      }
 
       function fmt(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
@@ -1845,19 +1871,35 @@
         curIdx = idx;
         const tr = ALL_TRACKS[curIdx];
         hasLoaded = true;
+        wantPlaying = true;
         pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
         showBar(true);
-        audio.src = tr.src;
+        if (preloadedIdx === idx && preloadedBlobUrl) {
+          audio.src = preloadedBlobUrl;
+        } else {
+          audio.src = tr.src;
+        }
+        audio.load();
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         openBookLink.href = tr.file + '?resume=1';
         titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
         updateMediaSession(tr);
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+        }
 
         const p = audio.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
             playPauseBtn.textContent = '⏸ 일시정지';
+            if (curIdx < ALL_TRACKS.length - 1) preloadNextGlobal(curIdx + 1);
           }).catch(() => {
+            if (wantPlaying) {
+              audio.addEventListener('canplay', function retryOnce() {
+                audio.removeEventListener('canplay', retryOnce);
+                if (wantPlaying && audio.paused) audio.play().catch(() => {});
+              }, { once: true });
+            }
             playPauseBtn.textContent = '▶ 듣기';
           });
         }
@@ -1876,10 +1918,14 @@
           seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
           timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
           saveGlobalResume(false);
+          if (curIdx < ALL_TRACKS.length - 1 && (audio.duration - audio.currentTime) <= 25) {
+            preloadNextGlobal(curIdx + 1);
+          }
         }
       });
 
       audio.addEventListener('pause', () => {
+        if ('mediaSession' in navigator && !wantPlaying) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
         playPauseBtn.textContent = '▶ 이어듣기';
         saveGlobalResume(true);
       });
@@ -1934,6 +1980,7 @@
         } else if (audio.paused) {
           audio.play().catch(() => {});
         } else {
+          wantPlaying = false;
           audio.pause();
         }
       });
