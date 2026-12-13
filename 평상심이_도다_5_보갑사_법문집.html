@@ -913,6 +913,235 @@
       border-color: var(--accent-primary);
     }
 
+
+    /* Sleep Timer Modal & Button */
+    .sleep-btn.active {
+      background: var(--accent-primary) !important;
+      color: #fff !important;
+      border-color: var(--accent-primary) !important;
+    }
+
+    .sleep-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(18, 14, 10, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sleep-backdrop.open {
+      display: flex;
+    }
+
+    .sleep-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-paper);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      animation: sleepSlideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 600px) {
+      .sleep-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+      .sleep-sheet {
+        border-radius: 16px;
+      }
+    }
+
+    @keyframes sleepSlideUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sleep-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.3rem 0.9rem;
+    }
+
+    .sleep-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sleep-close {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 0.2rem 0.45rem;
+      line-height: 1;
+    }
+
+    .sleep-fade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.3rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .sleep-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .sleep-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .sleep-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-soft);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .sleep-slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .sleep-switch input:checked + .sleep-slider {
+      background: var(--accent-primary);
+    }
+
+    .sleep-switch input:checked + .sleep-slider::before {
+      transform: translateX(20px);
+    }
+
+    .sleep-options {
+      padding: 0.35rem 0;
+    }
+
+    .sleep-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.88rem 1.3rem;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .sleep-option:hover {
+      background: var(--bg-accent);
+    }
+
+    .sleep-opt-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    .sleep-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sleep-option.selected .sleep-radio {
+      border-color: var(--accent-primary);
+    }
+
+    .sleep-option.selected .sleep-radio::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .sleep-custom-bar {
+      border-top: 1px solid var(--border-soft);
+      padding: 0.85rem 1.3rem 1.05rem;
+    }
+
+    .sleep-custom-trigger {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.2rem 0;
+    }
+
+    .sleep-custom-trigger:hover {
+      color: var(--accent-primary);
+    }
+
+    .sleep-custom-editor {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .sleep-custom-editor.open {
+      display: flex;
+    }
+
+    .sleep-custom-input {
+      width: 88px;
+      padding: 0.42rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-accent);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
     /* Print Styles: Strict New Page Per Chapter & Balanced Vertical Rhythm */
     @page {
       size: A4;
@@ -1665,6 +1894,7 @@
         </div>
       </div>
       <div class="audio-settings">
+        <button class="audio-btn sleep-btn" id="audSleepBtn" type="button" title="슬립 타이머">🌙 타이머</button>
         <div class="audio-bgm-group" title="사찰 명상 배경음악 켜기/끄기 및 음량">
           <button class="bgm-toggle-btn active" id="bgmToggle" type="button">🎵 배경음 켜짐</button>
           <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="22" aria-label="배경음악 음량" />
@@ -1676,6 +1906,63 @@
           <option value="1.1">1.1x 약간 빠르게</option>
           <option value="1.25">1.25x 빠르게</option>
         </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 슬립 타이머 팝업 -->
+  <div class="sleep-backdrop" id="sleepModal" role="dialog" aria-modal="true" aria-labelledby="sleepModalTitle">
+    <div class="sleep-sheet">
+      <div class="sleep-header">
+        <span class="sleep-title" id="sleepModalTitle">슬립 타이머</span>
+        <button class="sleep-close" id="sleepCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sleep-fade-row">
+        <span>종료 시 음량 페이드 아웃</span>
+        <label class="sleep-switch">
+          <input type="checkbox" id="sleepFadeToggle" checked />
+          <span class="sleep-slider"></span>
+        </label>
+      </div>
+      <div class="sleep-options" id="sleepOptions">
+        <button class="sleep-option selected" type="button" data-sleep="off">
+          <span>비활성화</span>
+          <span class="sleep-radio"></span>
+        </button>
+        <button class="sleep-option" type="button" data-sleep="15">
+          <span>15분</span>
+          <span class="sleep-radio"></span>
+        </button>
+        <button class="sleep-option" type="button" data-sleep="30">
+          <span>30분</span>
+          <span class="sleep-radio"></span>
+        </button>
+        <button class="sleep-option" type="button" data-sleep="45">
+          <span>45분</span>
+          <span class="sleep-radio"></span>
+        </button>
+        <button class="sleep-option" type="button" data-sleep="chapter">
+          <span>
+            챕터 끝까지
+            <small class="sleep-opt-sub" id="sleepChapterRem">재생 중 남은 시간 표시</small>
+          </span>
+          <span class="sleep-radio"></span>
+        </button>
+        <button class="sleep-option" type="button" data-sleep="custom">
+          <span>
+            <span id="sleepCustomLabel">20분</span>
+            <small class="sleep-opt-sub">맞춤형 타이머</small>
+          </span>
+          <span class="sleep-radio"></span>
+        </button>
+      </div>
+      <div class="sleep-custom-bar">
+        <button class="sleep-custom-trigger" id="sleepCustomEditBtn" type="button">✏️ 맞춤형 타이머 변경</button>
+        <div class="sleep-custom-editor" id="sleepCustomEditor">
+          <input class="sleep-custom-input" id="sleepCustomInput" type="number" min="1" max="180" value="20" aria-label="맞춤형 타이머 분" />
+          <span style="font-size: 0.9rem; color: var(--text-sub);">분</span>
+          <button class="audio-btn primary" id="sleepCustomApplyBtn" type="button" style="padding: 0.38rem 0.78rem; font-size: 0.86rem;">적용</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2180,6 +2467,10 @@
       });
 
       audio.addEventListener('ended', () => {
+        if (typeof sleepMode !== 'undefined' && sleepMode === 'chapter') {
+          triggerSleepStop();
+          return;
+        }
         if (currentTrackIdx < TRACKS.length - 1) {
           playTrack(currentTrackIdx + 1, true);
         } else {
@@ -2233,6 +2524,187 @@
         });
       });
 
+
+
+      // ===== 슬립 타이머 (종료 시 음량 페이드 아웃 / 챕터 끝까지 / 맞춤형 타이머) =====
+      const sleepBtn = document.getElementById('audSleepBtn');
+      const sleepModal = document.getElementById('sleepModal');
+      const sleepCloseBtn = document.getElementById('sleepCloseBtn');
+      const sleepFadeToggle = document.getElementById('sleepFadeToggle');
+      const sleepOptions = document.querySelectorAll('#sleepOptions .sleep-option');
+      const sleepChapterRem = document.getElementById('sleepChapterRem');
+      const sleepCustomLabel = document.getElementById('sleepCustomLabel');
+      const sleepCustomEditBtn = document.getElementById('sleepCustomEditBtn');
+      const sleepCustomEditor = document.getElementById('sleepCustomEditor');
+      const sleepCustomInput = document.getElementById('sleepCustomInput');
+      const sleepCustomApplyBtn = document.getElementById('sleepCustomApplyBtn');
+
+      let sleepMode = 'off'; // 'off' | '15' | '30' | '45' | 'chapter' | 'custom'
+      let sleepEndAt = 0;
+      let sleepTickId = null;
+      let sleepCustomMin = 20;
+      try {
+        const sm = parseInt(localStorage.getItem('bogapsa_sleep_custom_min'), 10);
+        if (!isNaN(sm) && sm >= 1 && sm <= 180) sleepCustomMin = sm;
+        const sf = localStorage.getItem('bogapsa_sleep_fade');
+        if (sf !== null && sleepFadeToggle) sleepFadeToggle.checked = sf !== '0';
+      } catch (e) {}
+
+      if (sleepCustomLabel) sleepCustomLabel.textContent = sleepCustomMin + '분';
+      if (sleepCustomInput) sleepCustomInput.value = String(sleepCustomMin);
+
+      function fmtRemKo(sec) {
+        if (!isFinite(sec) || sec <= 0) return '0분 0초';
+        const s = Math.ceil(sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return m + '분 ' + r + '초';
+      }
+
+      function fmtBadge(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function updateSleepUI() {
+        sleepOptions.forEach(opt => {
+          opt.classList.toggle('selected', opt.getAttribute('data-sleep') === sleepMode);
+        });
+        if (sleepChapterRem) {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            const rate = audio.playbackRate || 1.0;
+            const rem = Math.max(0, (audio.duration - audio.currentTime) / rate);
+            sleepChapterRem.textContent = fmtRemKo(rem);
+          } else {
+            sleepChapterRem.textContent = '재생 중 남은 시간 표시';
+          }
+        }
+        if (sleepBtn) {
+          if (sleepMode === 'off') {
+            sleepBtn.classList.remove('active');
+            sleepBtn.textContent = '🌙 타이머';
+          } else if (sleepMode === 'chapter') {
+            sleepBtn.classList.add('active');
+            sleepBtn.textContent = '🌙 장 끝';
+          } else {
+            const rem = Math.max(0, (sleepEndAt - Date.now()) / 1000);
+            sleepBtn.classList.add('active');
+            sleepBtn.textContent = '🌙 ' + fmtBadge(rem);
+          }
+        }
+      }
+
+      function clearSleepTimer(restoreVol) {
+        sleepMode = 'off';
+        sleepEndAt = 0;
+        if (sleepTickId) {
+          clearInterval(sleepTickId);
+          sleepTickId = null;
+        }
+        if (restoreVol) audio.volume = 1.0;
+        updateSleepUI();
+      }
+
+      function triggerSleepStop() {
+        pauseAudio();
+        clearSleepTimer(true);
+      }
+
+      function setSleepMode(mode) {
+        if (sleepTickId) {
+          clearInterval(sleepTickId);
+          sleepTickId = null;
+        }
+        audio.volume = 1.0;
+        sleepMode = mode;
+        if (mode === 'off') {
+          sleepEndAt = 0;
+          updateSleepUI();
+          return;
+        }
+        if (mode === 'chapter') {
+          sleepEndAt = 0;
+        } else {
+          const mins = mode === 'custom' ? sleepCustomMin : parseInt(mode, 10);
+          sleepEndAt = Date.now() + mins * 60 * 1000;
+        }
+        updateSleepUI();
+        sleepTickId = setInterval(() => {
+          if (sleepMode === 'off') return;
+          const fadeOn = sleepFadeToggle ? sleepFadeToggle.checked : true;
+          if (sleepMode === 'chapter') {
+            updateSleepUI();
+            if (!audio.paused && isFinite(audio.duration) && audio.duration > 0) {
+              const rate = audio.playbackRate || 1.0;
+              const rem = (audio.duration - audio.currentTime) / rate;
+              if (fadeOn && rem <= 8 && rem > 0) {
+                audio.volume = Math.max(0.05, Math.min(1.0, rem / 8));
+              }
+            }
+            return;
+          }
+          const rem = (sleepEndAt - Date.now()) / 1000;
+          if (rem <= 0) {
+            triggerSleepStop();
+            return;
+          }
+          if (fadeOn && rem <= 10 && !audio.paused) {
+            audio.volume = Math.max(0.05, Math.min(1.0, rem / 10));
+          }
+          updateSleepUI();
+        }, 500);
+      }
+
+      if (sleepBtn && sleepModal) {
+        sleepBtn.addEventListener('click', () => {
+          updateSleepUI();
+          sleepModal.classList.add('open');
+        });
+      }
+      if (sleepCloseBtn && sleepModal) {
+        sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
+      }
+      if (sleepModal) {
+        sleepModal.addEventListener('click', (e) => {
+          if (e.target === sleepModal) sleepModal.classList.remove('open');
+        });
+      }
+      if (sleepFadeToggle) {
+        sleepFadeToggle.addEventListener('change', () => {
+          try { localStorage.setItem('bogapsa_sleep_fade', sleepFadeToggle.checked ? '1' : '0'); } catch (e) {}
+          if (!sleepFadeToggle.checked) audio.volume = 1.0;
+        });
+      }
+      sleepOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          setSleepMode(opt.getAttribute('data-sleep'));
+          if (sleepModal) sleepModal.classList.remove('open');
+        });
+      });
+      if (sleepCustomEditBtn && sleepCustomEditor) {
+        sleepCustomEditBtn.addEventListener('click', () => {
+          sleepCustomEditor.classList.toggle('open');
+          if (sleepCustomEditor.classList.contains('open') && sleepCustomInput) {
+            sleepCustomInput.focus();
+            sleepCustomInput.select();
+          }
+        });
+      }
+      if (sleepCustomApplyBtn && sleepCustomInput) {
+        sleepCustomApplyBtn.addEventListener('click', () => {
+          const v = parseInt(sleepCustomInput.value, 10);
+          if (!isNaN(v) && v >= 1 && v <= 180) {
+            sleepCustomMin = v;
+            try { localStorage.setItem('bogapsa_sleep_custom_min', String(v)); } catch (e) {}
+            if (sleepCustomLabel) sleepCustomLabel.textContent = v + '분';
+            sleepCustomEditor.classList.remove('open');
+            setSleepMode('custom');
+            if (sleepModal) sleepModal.classList.remove('open');
+          }
+        });
+      }
 
       // 이전 듣던 위치 자동 복원 (?resume=1 이면 즉시 이어듣기)
       (function checkSavedResume() {

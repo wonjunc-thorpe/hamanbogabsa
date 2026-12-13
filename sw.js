@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v10';
+const CACHE_NAME = 'bogapsa-app-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const CORE_ASSETS = [
   './평상심이_도다_2_보갑사_법문집.html',
   './평상심이_도다_3_보갑사_법문집.html',
   './평상심이_도다_4_보갑사_법문집.html',
-  './평상심이_도다_5_보갑사_법문집.html'
+  './평상심이_도다_5_보갑사_법문집.html',
+  './평상심이_도다_6_보갑사_법문집.html'
 ];
 
 self.addEventListener('install', (event) => {
