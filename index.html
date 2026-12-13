@@ -685,6 +685,170 @@
       }
     }
 
+
+    /* Resume & Full Library Continuous Audio Card */
+    .audio-hub {
+      max-width: 1080px;
+      margin: 0 auto 1.4rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .audio-hub-card {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper));
+      border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, var(--border-soft));
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .audio-hub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-hub-info {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .audio-hub-info strong {
+      color: var(--accent-primary);
+    }
+
+    .audio-hub-info small {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      margin-top: 0.15rem;
+    }
+
+    .audio-hub-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .resume-box {
+      display: none;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .resume-box.visible {
+      display: flex;
+    }
+
+    /* Fixed Continuous Library Audio Bar */
+    .lib-audio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: color-mix(in srgb, var(--bg-paper) 96%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.12);
+      padding: 0.7rem 1.25rem;
+      font-family: var(--font-sans);
+      transition: transform 0.25s ease, opacity 0.22s ease;
+    }
+
+    .lib-audio-bar.hidden {
+      transform: translateY(115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lib-audio-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .lib-audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .lib-audio-status {
+      flex: 1 1 240px;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .lib-audio-title {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lib-audio-title strong {
+      color: var(--accent-primary);
+    }
+
+    .lib-seek-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lib-seek {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .lib-time {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .lib-audio-extra {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .lib-rate {
+      background: var(--bg-accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 0.36rem 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    body.lib-audio-open {
+      padding-bottom: 120px;
+    }
+
     /* Mobile App Bottom Navigation & Install Banner */
     .install-banner {
       max-width: 1080px;
@@ -856,6 +1020,30 @@
     </div>
   </section>
 
+  <section class="audio-hub" aria-label="오디오북 이어듣기 및 전체 연속 재생">
+    <div class="audio-hub-card">
+      <div class="audio-hub-row">
+        <div class="audio-hub-info">
+          <strong>🎧 서재 전체 오디오북 연속 듣기 (총 7권 · 48트랙)</strong>
+          <small>제1권 『집착의 무서움』부터 제7권 『평상심이 도다 5』까지 끊김 없이 처음부터 끝까지 자동 재생됩니다.</small>
+        </div>
+        <div class="audio-hub-actions">
+          <button class="btn btn-primary" id="playAllBtn" type="button">🔊 처음부터 끝까지 듣기</button>
+        </div>
+      </div>
+      <div class="audio-hub-row resume-box" id="resumeBox">
+        <div class="audio-hub-info">
+          <strong>⏯ 기존에 듣던 부분부터 이어듣기</strong>
+          <small id="resumeDesc">마지막으로 듣던 위치를 불러오는 중...</small>
+        </div>
+        <div class="audio-hub-actions">
+          <button class="btn btn-primary" id="resumePlayBtn" type="button">▶ 듣던 부분 이어듣기</button>
+          <a class="btn" id="resumeOpenBookBtn" href="#">📖 본문 보며 이어듣기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="install-banner" id="installBanner">
     <div class="install-banner-inner">
       <div class="install-banner-text">
@@ -938,6 +1126,36 @@
         <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0;">
           ※ 이미 앱이 설치되어 있거나 카카오톡 안에서 열린 경우, 오른쪽 아래(또는 위) 메뉴에서 <strong>[다른 브라우저로 열기]</strong>를 선택하시면 설치 버튼이 나타납니다.
         </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 서재 전체 연속 오디오북 플레이어 바 -->
+  <div class="lib-audio-bar hidden" id="libAudioBar" role="region" aria-label="서재 전체 연속 오디오북 플레이어">
+    <div class="lib-audio-inner">
+      <div class="lib-audio-controls">
+        <button class="btn btn-primary" id="libPlayPause" type="button" style="padding: 0.38rem 0.8rem; font-size: 0.86rem;">▶ 듣기</button>
+        <button class="btn" id="libPrev" type="button" title="이전 트랙" style="padding: 0.38rem 0.6rem; font-size: 0.86rem;">⏮</button>
+        <button class="btn" id="libNext" type="button" title="다음 트랙" style="padding: 0.38rem 0.6rem; font-size: 0.86rem;">⏭</button>
+        <button class="btn" id="libStop" type="button" title="정지" style="padding: 0.38rem 0.6rem; font-size: 0.86rem;">⏹</button>
+        <button class="btn" id="libClose" type="button" title="닫기" style="padding: 0.38rem 0.55rem; font-size: 0.86rem;">✕</button>
+      </div>
+      <div class="lib-audio-status">
+        <div class="lib-audio-title" id="libAudioTitle"><strong>서재 연속 오디오북 준비됨</strong></div>
+        <div class="lib-seek-row">
+          <input class="lib-seek" id="libSeek" type="range" min="0" max="1000" value="0" aria-label="재생 위치" />
+          <span class="lib-time" id="libTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="lib-audio-extra">
+        <select class="lib-rate" id="libRate" aria-label="재생 속도">
+          <option value="0.85">0.85x</option>
+          <option value="0.95">0.95x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.1">1.1x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+        <a class="btn" id="libOpenBook" href="#" style="padding: 0.36rem 0.7rem; font-size: 0.84rem;">📖 본문</a>
       </div>
     </div>
   </div>
@@ -1220,6 +1438,235 @@
     if (navTheme) {
       navTheme.addEventListener('click', () => themeBtn.click());
     }
+
+
+    // ===== 서재 전체 연속 자동 재생 & 기존 듣던 위치 이어듣기 =====
+    (function initLibraryContinuousAudio() {
+      const ALL_TRACKS = [{"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 생생한 삶의 현장에서 길어 올린 가르침", "src": "audio/jipchak_preface.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 집착이 부르는 혼의 장난", "src": "audio/jipchak_ch1.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 미움과 원망이 만든 병", "src": "audio/jipchak_ch2.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 몸을 태워 빛을 내는 덕", "src": "audio/jipchak_ch3.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 가만히 앉아 있는 최고의 복", "src": "audio/jipchak_ch4.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 편안하게 몸을 벗는 법", "src": "audio/jipchak_ch5.wav"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jipchak_appendix.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 0, "id": "ch1", "title": "제1장 · 분수를 모르는 당돌함의 뿌리", "src": "audio/jaseung_ch1.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 1, "id": "ch2", "title": "제2장 · 높은 비탈길에 오른 마음", "src": "audio/jaseung_ch2.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 2, "id": "ch3", "title": "제3장 · 부처님의 어머니, 불모의 공덕", "src": "audio/jaseung_ch3.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 3, "id": "ch4", "title": "제4장 · 하심하고 비울 때 열리는 길", "src": "audio/jaseung_ch4.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 4, "id": "ch5", "title": "제5장 · 분노를 화두로, 나를 꺾는 공부", "src": "audio/jaseung_ch5.wav"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 5, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jaseung_appendix.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 거창한 깨달음보다 무서운 나의 습관", "src": "audio/pyeong1_preface.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 내 몸 하나 복지하는 기본의 도", "src": "audio/pyeong1_ch1.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 생사보다 무서운 습관의 힘", "src": "audio/pyeong1_ch2.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 뿌리 없이 무성한 가지의 위험", "src": "audio/pyeong1_ch3.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 원한을 남기지 않는 참회와 자비", "src": "audio/pyeong1_ch4.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · ‘무의식’의 경고와 진정한 용서", "src": "audio/pyeong1_ch5.wav"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong1_appendix.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 두 번째 이야기", "src": "audio/pyeong2_preface.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 진실을 넘어선 습관과 전생의 그림자", "src": "audio/pyeong2_ch1.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 문턱을 낮추고 씨앗을 남기는 기도", "src": "audio/pyeong2_ch2.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 하늘 천마(天魔)를 항복받는 공부", "src": "audio/pyeong2_ch3.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 칼을 내려놓고 불을 끄는 기도", "src": "audio/pyeong2_ch4.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 말의 마구니와 부처의 눈", "src": "audio/pyeong2_ch5.wav"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong2_appendix.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 세 번째 이야기", "src": "audio/pyeong3_preface.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 완벽한 역사가 독이 될 때", "src": "audio/pyeong3_ch1.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 죽어서 이별하지 말고 살아서 이별하라", "src": "audio/pyeong3_ch2.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 알게 모르게 지은 업과 참회의 눈물", "src": "audio/pyeong3_ch3.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 큰 돌을 옮기며 약을 끊은 청년", "src": "audio/pyeong3_ch4.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 내공의 도량과 부산 시달림의 자비", "src": "audio/pyeong3_ch5.wav"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong3_appendix.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 네 번째 이야기", "src": "audio/pyeong4_preface.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 자세는 바르나 마음이 부실할 때", "src": "audio/pyeong4_ch1.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 남의 살림이 아닌 내 살림을 사는 공부", "src": "audio/pyeong4_ch2.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 선의 열매와 악의 열매, 평상심의 도", "src": "audio/pyeong4_ch3.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 나와 닮은 업연의 거울과 일편단심의 원력", "src": "audio/pyeong4_ch4.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 냉정한 도의 사랑과 진실한 열매", "src": "audio/pyeong4_ch5.wav"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong4_appendix.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 다섯 번째 이야기", "src": "audio/pyeong5_preface.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 인과법의 실체, 지기 싫어하는 마음", "src": "audio/pyeong5_ch1.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 효(孝)의 망각과 선방 좌선의 불가사의", "src": "audio/pyeong5_ch2.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 고통 앞의 네 가지 부처와 칼을 가는 마음", "src": "audio/pyeong5_ch3.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 비단 같은 말 뒤에 숨은 자기애와 향 공양", "src": "audio/pyeong5_ch4.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 사리불 전생의 독사 고집과 노력의 제값", "src": "audio/pyeong5_ch5.wav"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong5_appendix.wav"}];
+
+      const playAllBtn = document.getElementById('playAllBtn');
+      const resumeBox = document.getElementById('resumeBox');
+      const resumeDesc = document.getElementById('resumeDesc');
+      const resumePlayBtn = document.getElementById('resumePlayBtn');
+      const resumeOpenBookBtn = document.getElementById('resumeOpenBookBtn');
+
+      const bar = document.getElementById('libAudioBar');
+      const playPauseBtn = document.getElementById('libPlayPause');
+      const prevBtn = document.getElementById('libPrev');
+      const nextBtn = document.getElementById('libNext');
+      const stopBtn = document.getElementById('libStop');
+      const closeBtn = document.getElementById('libClose');
+      const titleEl = document.getElementById('libAudioTitle');
+      const seekInput = document.getElementById('libSeek');
+      const timeEl = document.getElementById('libTime');
+      const rateSelect = document.getElementById('libRate');
+      const openBookLink = document.getElementById('libOpenBook');
+
+      const audio = new Audio();
+      audio.preload = 'metadata';
+
+      let curIdx = 0;
+      let hasLoaded = false;
+      let isSeeking = false;
+      let pendingSeek = null;
+      let lastSaveTs = 0;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function showBar(show) {
+        bar.classList.toggle('hidden', !show);
+        document.body.classList.toggle('lib-audio-open', show);
+      }
+
+      function saveGlobalResume(force) {
+        const now = Date.now();
+        if (!force && now - lastSaveTs < 2000) return;
+        const tr = ALL_TRACKS[curIdx];
+        if (!tr) return;
+        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        lastSaveTs = now;
+        const payload = {
+          vol: tr.vol,
+          bookTitle: tr.bookTitle,
+          file: tr.file,
+          trackIdx: tr.trackIdx,
+          trackTitle: tr.title,
+          time: t,
+          savedAt: now
+        };
+        try {
+          localStorage.setItem('bogapsa_last_audio', JSON.stringify(payload));
+          localStorage.setItem('bogapsa_resume_' + tr.file, JSON.stringify(payload));
+        } catch (e) {}
+        refreshResumeCard();
+      }
+
+      function getSavedGlobal() {
+        try {
+          const raw = localStorage.getItem('bogapsa_last_audio');
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) { return null; }
+      }
+
+      function findGlobalIndex(saved) {
+        if (!saved) return -1;
+        return ALL_TRACKS.findIndex(t => t.file === saved.file && t.trackIdx === saved.trackIdx);
+      }
+
+      function refreshResumeCard() {
+        const saved = getSavedGlobal();
+        if (!saved || findGlobalIndex(saved) === -1) {
+          resumeBox.classList.remove('visible');
+          return;
+        }
+        resumeBox.classList.add('visible');
+        resumeDesc.textContent = saved.vol + ' 『' + saved.bookTitle + '』 · ' + saved.trackTitle + ' (' + fmt(saved.time || 0) + ')';
+        resumeOpenBookBtn.href = saved.file + '?resume=1';
+      }
+
+      function updateMediaSession(tr) {
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: tr.title,
+              artist: tr.vol + ' ' + tr.bookTitle,
+              album: '여항산 보갑사 법문 서재'
+            });
+            navigator.mediaSession.setActionHandler('play', () => audio.play());
+            navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+            navigator.mediaSession.setActionHandler('previoustrack', () => playGlobal(Math.max(0, curIdx - 1), 0));
+            navigator.mediaSession.setActionHandler('nexttrack', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
+          } catch (e) {}
+        }
+      }
+
+      function playGlobal(idx, startSec) {
+        if (idx < 0) idx = 0;
+        if (idx >= ALL_TRACKS.length) {
+          audio.pause();
+          playPauseBtn.textContent = '▶ 듣기';
+          titleEl.innerHTML = '<strong>서재 전체 7권 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+          return;
+        }
+        curIdx = idx;
+        const tr = ALL_TRACKS[curIdx];
+        hasLoaded = true;
+        pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
+        showBar(true);
+        audio.src = tr.src;
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        openBookLink.href = tr.file + '?resume=1';
+        titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
+        updateMediaSession(tr);
+
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            playPauseBtn.textContent = '⏸ 일시정지';
+          }).catch(() => {
+            playPauseBtn.textContent = '▶ 듣기';
+          });
+        }
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeek !== null && isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, pendingSeek));
+          pendingSeek = null;
+        }
+        timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+          timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+          saveGlobalResume(false);
+        }
+      });
+
+      audio.addEventListener('pause', () => {
+        playPauseBtn.textContent = '▶ 이어듣기';
+        saveGlobalResume(true);
+      });
+
+      audio.addEventListener('play', () => {
+        playPauseBtn.textContent = '⏸ 일시정지';
+      });
+
+      audio.addEventListener('ended', () => {
+        if (curIdx < ALL_TRACKS.length - 1) {
+          playGlobal(curIdx + 1, 0);
+        } else {
+          playPauseBtn.textContent = '▶ 듣기';
+          titleEl.innerHTML = '<strong>서재 전체 7권 낭독 완료</strong>';
+        }
+      });
+
+      seekInput.addEventListener('input', () => {
+        isSeeking = true;
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          timeEl.textContent = fmt((Number(seekInput.value) / 1000) * audio.duration) + ' / ' + fmt(audio.duration);
+        }
+      });
+
+      seekInput.addEventListener('change', () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
+          saveGlobalResume(true);
+        }
+        isSeeking = false;
+      });
+
+      playAllBtn.addEventListener('click', () => playGlobal(0, 0));
+
+      resumePlayBtn.addEventListener('click', () => {
+        const saved = getSavedGlobal();
+        const idx = findGlobalIndex(saved);
+        if (idx !== -1) {
+          playGlobal(idx, saved.time || 0);
+        } else {
+          playGlobal(0, 0);
+        }
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (!hasLoaded) {
+          playGlobal(curIdx, 0);
+        } else if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => playGlobal(Math.max(0, curIdx - 1), 0));
+      nextBtn.addEventListener('click', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
+      stopBtn.addEventListener('click', () => {
+        saveGlobalResume(true);
+        audio.pause();
+        audio.currentTime = 0;
+        seekInput.value = '0';
+        playPauseBtn.textContent = '▶ 듣기';
+      });
+      closeBtn.addEventListener('click', () => {
+        saveGlobalResume(true);
+        audio.pause();
+        showBar(false);
+      });
+      rateSelect.addEventListener('change', () => {
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+      });
+
+      window.addEventListener('beforeunload', () => saveGlobalResume(true));
+      refreshResumeCard();
+    })();
 
   </script>
 </body>

@@ -1899,6 +1899,45 @@
       let isSeeking = false;
       let activeEl = null;
       let pendingSeekSec = null;
+      const BOOK_META = {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html"};
+      const RESUME_KEY = 'bogapsa_resume_' + BOOK_META.file;
+      let lastSaveTs = 0;
+
+      function saveResumeState(force) {
+        const now = Date.now();
+        if (!force && now - lastSaveTs < 2000) return;
+        const track = TRACKS[currentTrackIdx];
+        if (!track) return;
+        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        if (t <= 0 && currentTrackIdx === 0 && !hasLoadedTrack) return;
+        lastSaveTs = now;
+        const payload = {
+          vol: BOOK_META.vol,
+          bookTitle: BOOK_META.bookTitle,
+          file: BOOK_META.file,
+          trackIdx: currentTrackIdx,
+          trackTitle: track.title,
+          time: t,
+          savedAt: now
+        };
+        try {
+          localStorage.setItem(RESUME_KEY, JSON.stringify(payload));
+          localStorage.setItem('bogapsa_last_audio', JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function loadResumeState() {
+        try {
+          const raw = localStorage.getItem(RESUME_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          if (typeof data.trackIdx === 'number' && data.trackIdx >= 0 && data.trackIdx < TRACKS.length) {
+            return data;
+          }
+        } catch (e) {}
+        return null;
+      }
+
 
       function formatTime(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
@@ -2027,6 +2066,7 @@
       }
 
       function pauseAudio() {
+        saveResumeState(true);
         audio.pause();
         TempleBGM.stop();
         playPauseBtn.textContent = '▶ 이어듣기';
@@ -2079,6 +2119,7 @@
           seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
           timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
           syncTextToCurrentTime();
+          saveResumeState(false);
         }
       });
 
@@ -2136,7 +2177,27 @@
         });
       });
 
+
+      // 이전 듣던 위치 자동 복원 (?resume=1 이면 즉시 이어듣기)
+      (function checkSavedResume() {
+        const saved = loadResumeState();
+        const params = new URLSearchParams(location.search);
+        const wantResume = params.get('resume') === '1';
+        if (saved && (saved.trackIdx > 0 || saved.time > 3)) {
+          currentTrackIdx = saved.trackIdx;
+          pendingSeekSec = saved.time;
+          const tr = TRACKS[currentTrackIdx];
+          if (wantResume) {
+            setAudioBarVisible(true);
+            playTrack(currentTrackIdx, false);
+          } else if (tr && statusText) {
+            statusText.innerHTML = '<strong>이어듣기 준비됨</strong> · ' + tr.title + ' (' + formatTime(saved.time) + ')부터 재생됩니다';
+          }
+        }
+      })();
+
       window.addEventListener('beforeunload', () => {
+        saveResumeState(true);
         audio.pause();
         TempleBGM.stop();
       });
