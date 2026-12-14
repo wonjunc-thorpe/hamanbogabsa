@@ -1,0 +1,48 @@
+name: Convert WAV to 192k M4A
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'audio/*.wav'
+      - '.github/workflows/convert_audio.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Convert WAV to 192k M4A and remove WAV
+        run: |
+          shopt -s nullglob
+          for f in audio/*.wav; do
+            out="${f%.wav}.m4a"
+            echo "Converting $f -> $out"
+            ffmpeg -y -hide_banner -loglevel error -i "$f" -c:a aac -b:a 192k -movflags +faststart "$out"
+            if [ -s "$out" ]; then
+              rm -f "$f"
+            fi
+          done
+          rm -f *.wav
+
+      - name: Commit and push M4A files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Convert audio WAV files to 192kbps M4A"
+            git push
+          else
+            echo "No changes to commit."
+          fi
