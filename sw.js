@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v17';
+const CACHE_NAME = 'bogapsa-app-v19';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   './평상심이_도다_3_보갑사_법문집.html',
   './평상심이_도다_4_보갑사_법문집.html',
   './평상심이_도다_5_보갑사_법문집.html',
+  './평상심이_도다_6_보갑사_법문집.html',
   './en/index.html',
   './en/vol1_the_danger_of_attachment.html',
   './en/vol2_the_karma_of_binding_oneself.html',
@@ -19,7 +20,8 @@ const CORE_ASSETS = [
   './en/vol4_ordinary_mind_is_the_way_2.html',
   './en/vol5_ordinary_mind_is_the_way_3.html',
   './en/vol6_ordinary_mind_is_the_way_4.html',
-  './en/vol7_ordinary_mind_is_the_way_5.html'
+  './en/vol7_ordinary_mind_is_the_way_5.html',
+  './en/vol8_ordinary_mind_is_the_way_6.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +43,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.pathname.endsWith('.wav') || url.pathname.endsWith('.mp3')) {
+  if (url.pathname.endsWith('.wav') || url.pathname.endsWith('.mp3') || url.pathname.endsWith('.m4a')) {
     return;
   }
   // Network-first for HTML/JSON so GitHub Pages updates appear immediately on mobile
