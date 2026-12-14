@@ -2248,6 +2248,50 @@
         });
       }
 
+      // 앱을 나갔다가 다시 들어왔을 때 이어듣기 기록 외의 화면/플레이어 상태 초기화
+      function resetAppStateOnReenter() {
+        refreshResumeCard();
+        if (audio.paused) {
+          curIdx = 0;
+          hasLoaded = false;
+          pendingSeek = null;
+          seekInput.value = '0';
+          timeEl.textContent = '00:00 / 00:00';
+          playPauseBtn.textContent = '▶ 듣기';
+          clearSleepTimer(true);
+          showBar(false);
+        }
+        if (searchInput && searchInput.value) {
+          searchInput.value = '';
+        }
+        if (typeof activeTag !== 'undefined' && activeTag !== '전체') {
+          activeTag = '전체';
+          renderTags();
+        }
+        renderBooks();
+        if (installGuideModal) installGuideModal.classList.remove('open');
+        if (sleepModal) sleepModal.classList.remove('open');
+      }
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          resetAppStateOnReenter();
+          window.scrollTo(0, 0);
+        } else {
+          refreshResumeCard();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (audio.paused) {
+            resetAppStateOnReenter();
+          } else {
+            refreshResumeCard();
+          }
+        }
+      });
+
       window.addEventListener('beforeunload', () => saveGlobalResume(true));
       refreshResumeCard();
     })();

@@ -2527,6 +2527,57 @@
         }
       });
 
+      // ===== Network Stall & Error Auto-Recovery =====
+      let _recoveryTimer = null;
+      let _recoveryRetries = 0;
+      const _MAX_RETRIES = 3;
+
+      function _scheduleRecovery(reason) {
+        if (audio.paused || audio.ended || !audio.src) return;
+        if (_recoveryRetries >= _MAX_RETRIES) return;
+        if (_recoveryTimer) clearTimeout(_recoveryTimer);
+        const delayMs = 2000 + _recoveryRetries * 1500;
+        _recoveryTimer = setTimeout(() => {
+          if (audio.paused || audio.ended || !audio.src) return;
+          if (audio.readyState >= 3 && !audio.error) {
+            _recoveryRetries = 0;
+            return;
+          }
+          _recoveryRetries++;
+          const resumePos = isFinite(audio.currentTime) ? audio.currentTime : 0;
+          const curSrc = audio.src;
+          const curRate = audio.playbackRate || 1.0;
+          try {
+            audio.src = curSrc;
+            audio.load();
+            const onReady = () => {
+              audio.removeEventListener('canplay', onReady);
+              if (resumePos > 0.5 && isFinite(audio.duration) && resumePos < audio.duration - 1) {
+                try { audio.currentTime = resumePos; } catch (e) {}
+              }
+              audio.playbackRate = curRate;
+              audio.play().catch(() => {});
+            };
+            audio.addEventListener('canplay', onReady, { once: true });
+          } catch (e) {}
+        }, delayMs);
+      }
+
+      audio.addEventListener('stalled', () => _scheduleRecovery('stalled'));
+      audio.addEventListener('waiting', () => _scheduleRecovery('waiting'));
+      audio.addEventListener('error', () => {
+        if (audio.src && !audio.ended) _scheduleRecovery('error');
+      });
+      audio.addEventListener('playing', () => {
+        _recoveryRetries = 0;
+        if (_recoveryTimer) { clearTimeout(_recoveryTimer); _recoveryTimer = null; }
+      });
+      window.addEventListener('online', () => {
+        if (!audio.paused && !audio.ended && audio.readyState < 3) {
+          _scheduleRecovery('online');
+        }
+      });
+
       seekInput.addEventListener('input', () => {
         isSeeking = true;
         if (isFinite(audio.duration) && audio.duration > 0) {
@@ -2754,23 +2805,41 @@
         });
       }
 
-      // 이전 듣던 위치 자동 복원 (?resume=1 이면 즉시 이어듣기)
+      // 이어듣기(?resume=1)로 들어온 경우에만 이전 위치 복원, 일반 열기는 처음부터 재생
       (function checkSavedResume() {
-        const saved = loadResumeState();
         const params = new URLSearchParams(location.search);
         const wantResume = params.get('resume') === '1';
-        if (saved && (saved.trackIdx > 0 || saved.time > 3)) {
-          currentTrackIdx = saved.trackIdx;
-          pendingSeekSec = saved.time;
-          const tr = TRACKS[currentTrackIdx];
-          if (wantResume) {
+        if (wantResume) {
+          const saved = loadResumeState();
+          if (saved && (saved.trackIdx > 0 || saved.time > 3)) {
+            currentTrackIdx = saved.trackIdx;
+            pendingSeekSec = saved.time;
             setAudioBarVisible(true);
             playTrack(currentTrackIdx, false);
-          } else if (tr && statusText) {
-            statusText.innerHTML = '<strong>이어듣기 준비됨</strong> · ' + tr.title + ' (' + formatTime(saved.time) + ')부터 재생됩니다';
           }
+        } else {
+          currentTrackIdx = 0;
+          pendingSeekSec = null;
+          hasLoadedTrack = false;
         }
       })();
+
+      // 앱/페이지를 나갔다가 다시 들어왔을 때(재생 중이 아니면) 처음 상태로 초기화
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted && audio.paused) {
+          const params = new URLSearchParams(location.search);
+          if (params.get('resume') !== '1') {
+            currentTrackIdx = 0;
+            pendingSeekSec = null;
+            hasLoadedTrack = false;
+            clearSleepTimer(true);
+            stopAll();
+            setAudioBarVisible(false);
+            if (sidebar) sidebar.classList.remove('open');
+            if (sleepModal) sleepModal.classList.remove('open');
+          }
+        }
+      });
 
       window.addEventListener('beforeunload', () => {
         saveResumeState(true);
