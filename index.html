@@ -1294,47 +1294,9 @@
     </div>
   </section>
 
-  <section class="toolbar">
-    <div class="search-box">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input class="search-input" id="searchInput" type="search" placeholder="법문 제목, 주제, 일화 키워드로 검색..." aria-label="법문 검색" />
-    </div>
-    <div class="tag-filters" id="tagFilters"></div>
-  </section>
-
-  <main class="shelf-section">
+  <main class="shelf-section"><main class="shelf-section">
     <div class="book-grid" id="bookGrid"></div>
   </main>
-
-  <section class="guide-section">
-    <details class="guide-box">
-      <summary>
-        <span>📂 GitHub Pages 배포 및 앱 설치 안내</span>
-        <span style="font-family: var(--font-sans); font-size: 0.78rem; color: var(--text-muted);">펼쳐보기 ▾</span>
-      </summary>
-      <div class="guide-content">
-        <p><strong>1. GitHub Pages 배포 방법</strong><br />
-        압축을 푼 폴더 안의 모든 파일(<code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>.nojekyll</code>, 법문집 HTML 8권, <code>audio/</code>, <code>icons/</code>)을 GitHub 저장소에 올린 뒤, <strong>Settings → Pages → Branch: main</strong>으로 설정하면 웹 주소가 생성됩니다.</p>
-<pre>보갑사_법문서재/
-├── index.html
-├── manifest.json
-├── sw.js
-├── .nojekyll
-├── icons/ (연꽃 앱 아이콘)
-├── audio/ (제1~8권 고음질 192kbps M4A 성우 음성 56트랙)
-├── 집착의_무서움_보갑사_법문집-v10.html
-├── 자승자박의_업_보갑사_법문집-v8.html
-├── 평상심이_도다_보갑사_법문집-v3.html
-├── 평상심이_도다_2_보갑사_법문집.html
-├── 평상심이_도다_3_보갑사_법문집.html
-├── 평상심이_도다_4_보갑사_법문집.html
-├── 평상심이_도다_5_보갑사_법문집.html
-└── 평상심이_도다_6_보갑사_법문집.html</pre>
-        <p><strong>2. 스마트폰 앱 설치</strong><br />
-        안드로이드 크롬에서는 하단의 <strong>앱 설치</strong> 버튼을 누르고, 아이폰 Safari에서는 <strong>공유(□↑) → 홈 화면에 추가</strong>를 누르면 주소창 없는 전체화면 앱으로 실행됩니다.</p>
-      </div>
-    </details>
-  </section>
 
   <!-- 앱 설치 안내 팝업 (아이폰 Safari 및 수동 설치 안내) -->
   <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
@@ -1650,29 +1612,9 @@
     let activeTag = '전체';
 
     const bookGrid = document.getElementById('bookGrid');
-    const tagFilters = document.getElementById('tagFilters');
-    const searchInput = document.getElementById('searchInput');
     const bookCount = document.getElementById('bookCount');
-
-    function renderTags() {
-      const tagSet = new Set(['전체']);
-      books.forEach(b => (b.tags || []).forEach(t => tagSet.add(t)));
-      tagFilters.innerHTML = '';
-      tagSet.forEach(tag => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tag-btn' + (tag === activeTag ? ' active' : '');
-        btn.textContent = tag === '전체' ? '전체 보기' : '#' + tag;
-        btn.addEventListener('click', () => {
-          activeTag = tag;
-          renderTags();
-          renderBooks();
-        });
-        tagFilters.appendChild(btn);
-      });
-    }
-
-    function escapeHtml(str) {
+    function renderTags() {}
+function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1681,8 +1623,8 @@
     }
 
     function renderBooks() {
-      const q = (searchInput.value || '').trim().toLowerCase();
-      bookCount.textContent = String(books.length);
+      const q = '';
+bookCount.textContent = String(books.length);
 
       const filtered = books.filter(b => {
         const matchesTag = activeTag === '전체' || (b.tags || []).includes(activeTag);
@@ -1728,9 +1670,6 @@
         `;
       }).join('');
     }
-
-    searchInput.addEventListener('input', renderBooks);
-
     // Theme toggle
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -1790,12 +1729,6 @@
 
     if (navHome) {
       navHome.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
-    if (navSearch) {
-      navSearch.addEventListener('click', () => {
-        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => searchInput.focus(), 350);
-      });
     }
     if (navInstall) {
       navInstall.addEventListener('click', triggerInstall);
@@ -2325,18 +2258,6 @@
           clearSleepTimer(true);
           showBar(false);
         }
-        if (searchInput && searchInput.value) {
-          searchInput.value = '';
-        }
-        if (typeof activeTag !== 'undefined' && activeTag !== '전체') {
-          activeTag = '전체';
-          renderTags();
-        }
-        renderBooks();
-        if (installGuideModal) installGuideModal.classList.remove('open');
-        if (sleepModal) sleepModal.classList.remove('open');
-      }
-
       window.addEventListener('pageshow', (e) => {
         if (e.persisted) {
           resetAppStateOnReenter();

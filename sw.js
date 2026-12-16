@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v24';
+const CACHE_NAME = 'bogapsa-app-v25';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,8 @@ const CORE_ASSETS = [
   './en/vol5_ordinary_mind_is_the_way_3.html',
   './en/vol6_ordinary_mind_is_the_way_4.html',
   './en/vol7_ordinary_mind_is_the_way_5.html',
-  './en/vol8_ordinary_mind_is_the_way_6.html'
+  './en/vol8_ordinary_mind_is_the_way_6.html',
+  './en/vol9_ordinary_mind_is_the_way_7.html'
 ];
 
 self.addEventListener('install', (event) => {
