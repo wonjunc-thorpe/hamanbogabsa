@@ -1254,8 +1254,8 @@
     <div class="audio-hub-card">
       <div class="audio-hub-row">
         <div class="audio-hub-info">
-          <strong>🎧 서재 전체 오디오북 연속 듣기 (총 8권 · 56트랙)</strong>
-          <small>제1권 『집착의 무서움』부터 제8권 『평상심이 도다 6』까지 끊김 없이 처음부터 끝까지 자동 재생됩니다.</small>
+          <strong>🎧 서재 전체 오디오북 연속 듣기 (총 9권 · 63트랙)</strong>
+          <small>제1권 『집착의 무서움』부터 제9권 『평상심이 도다 7』까지 끊김 없이 처음부터 끝까지 자동 재생됩니다.</small>
         </div>
         <div class="audio-hub-actions">
           <button class="btn btn-primary" id="playAllBtn" type="button">🔊 처음부터 끝까지 듣기</button>
@@ -1457,96 +1457,160 @@
     // ===== 소장 법문집 목록 (새 책이 생기면 아래 배열에 항목만 추가하세요) =====
     const DEFAULT_BOOKS = [
       {
-        vol: '제1권',
-        title: '집착의 무서움',
-        temple: '보갑사 관음재일 법회',
-        date: '2023.09.08',
-        file: '집착의_무서움_보갑사_법문집-v10.html',
-        youtube: 'http://www.youtube.com/watch?v=48Toy5KsDTc',
-        motif: 'lotus',
-        subtitle: '놓지 못한 마음 하나가 삶과 죽음의 경계를 흔들고, 나를 돌이키는 고요한 마음 하나가 가장 큰 복을 짓는다.',
-        tags: ['집착', '자비', '복짓기', '원력', '성우음성']
+            "vol": "제1권",
+            "title": "집착의 무서움",
+            "temple": "보갑사 관음재일 법회",
+            "date": "2023.09.08",
+            "file": "집착의_무서움_보갑사_법문집-v10.html",
+            "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc",
+            "motif": "lotus",
+            "subtitle": "놓지 못한 마음 하나가 삶과 죽음의 경계를 흔들고, 나를 돌이키는 고요한 마음 하나가 가장 큰 복을 짓는다.",
+            "tags": [
+                  "집착",
+                  "자비",
+                  "복짓기",
+                  "원력",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제2권',
-        title: '자승자박의 업',
-        temple: '여항산 보갑사 관음재일 법회',
-        date: '2023.10.08',
-        file: '자승자박의_업_보갑사_법문집-v8.html',
-        youtube: 'http://www.youtube.com/watch?v=0iF52hDBV5U',
-        motif: 'enso',
-        subtitle: '선도 내가 지어 받고 악도 내가 지어 받는다. 스스로를 얽어매는 당돌함을 내려놓고 하심으로 돌아가는 수행의 길.',
-        tags: ['자승자박', '하심', '불모', '화두', '성우음성']
+            "vol": "제2권",
+            "title": "자승자박의 업",
+            "temple": "여항산 보갑사 관음재일 법회",
+            "date": "2023.10.08",
+            "file": "자승자박의_업_보갑사_법문집-v8.html",
+            "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U",
+            "motif": "enso",
+            "subtitle": "선도 내가 지어 받고 악도 내가 지어 받는다. 스스로를 얽어매는 당돌함을 내려놓고 하심으로 돌아가는 수행의 길.",
+            "tags": [
+                  "자승자박",
+                  "하심",
+                  "불모",
+                  "화두",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제3권',
-        title: '평상심이 도다',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.04.01',
-        file: '평상심이_도다_보갑사_법문집-v3.html',
-        youtube: 'http://www.youtube.com/watch?v=niS7_KQJamk',
-        motif: 'wheel',
-        subtitle: '죽고 사는 생사보다 더 무서운 것이 나의 습관이다. 일상의 기본을 바로 세우고 습관을 다스릴 때 비로소 도(道)와 행복이 열린다.',
-        tags: ['평상심', '습관', '참회', '용서', '성우음성']
+            "vol": "제3권",
+            "title": "평상심이 도다",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.04.01",
+            "file": "평상심이_도다_보갑사_법문집-v3.html",
+            "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk",
+            "motif": "wheel",
+            "subtitle": "죽고 사는 생사보다 더 무서운 것이 나의 습관이다. 일상의 기본을 바로 세우고 습관을 다스릴 때 비로소 도(道)와 행복이 열린다.",
+            "tags": [
+                  "평상심",
+                  "습관",
+                  "참회",
+                  "용서",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제4권',
-        title: '평상심이 도다 2',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.04.30',
-        file: '평상심이_도다_2_보갑사_법문집.html',
-        youtube: 'http://www.youtube.com/watch?v=VHEddsL0FHQ',
-        motif: 'lotus',
-        subtitle: '지금 금생의 내 행동이 곧 전생이요, 감각의 고집이 곧 천마(天魔)다. 나의 습관을 항복받고 일상 뒤끝을 맑게 가꿀 때 부처의 눈이 열린다.',
-        tags: ['평상심', '천마', '기도', '관세음보살', '성우음성']
+            "vol": "제4권",
+            "title": "평상심이 도다 2",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.04.30",
+            "file": "평상심이_도다_2_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ",
+            "motif": "lotus",
+            "subtitle": "지금 금생의 내 행동이 곧 전생이요, 감각의 고집이 곧 천마(天魔)다. 나의 습관을 항복받고 일상 뒤끝을 맑게 가꿀 때 부처의 눈이 열린다.",
+            "tags": [
+                  "평상심",
+                  "천마",
+                  "기도",
+                  "관세음보살",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제5권',
-        title: '평상심이 도다 3',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.05.30',
-        file: '평상심이_도다_3_보갑사_법문집.html',
-        youtube: 'http://www.youtube.com/watch?v=b6a5Fct1OAI',
-        motif: 'enso',
-        subtitle: '내가 옳다는 고집이 독이 되고, 스스로 매이는 마음이 세속이다. 보리심 화두로 나를 비추고 기도와 일삼매로 업장을 녹이는 평상심의 도.',
-        tags: ['평상심', '보리심', '참회', '일삼매', '성우음성']
+            "vol": "제5권",
+            "title": "평상심이 도다 3",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.05.30",
+            "file": "평상심이_도다_3_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI",
+            "motif": "enso",
+            "subtitle": "내가 옳다는 고집이 독이 되고, 스스로 매이는 마음이 세속이다. 보리심 화두로 나를 비추고 기도와 일삼매로 업장을 녹이는 평상심의 도.",
+            "tags": [
+                  "평상심",
+                  "보리심",
+                  "참회",
+                  "일삼매",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제6권',
-        title: '평상심이 도다 4',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.06.28',
-        file: '평상심이_도다_4_보갑사_법문집.html',
-        youtube: 'http://www.youtube.com/watch?v=G3XW1v5LGAg',
-        motif: 'wheel',
-        subtitle: '자세는 바르나 마음이 부실하면 작은 비바람에도 열매가 떨어진다. 내가 거쳐 간 자리에 그리움을 남기고 일편단심으로 내 살림을 가꾸는 평상심의 도.',
-        tags: ['평상심', '내살림', '일편단심', '자성', '성우음성']
+            "vol": "제6권",
+            "title": "평상심이 도다 4",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.06.28",
+            "file": "평상심이_도다_4_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg",
+            "motif": "wheel",
+            "subtitle": "자세는 바르나 마음이 부실하면 작은 비바람에도 열매가 떨어진다. 내가 거쳐 간 자리에 그리움을 남기고 일편단심으로 내 살림을 가꾸는 평상심의 도.",
+            "tags": [
+                  "평상심",
+                  "내살림",
+                  "일편단심",
+                  "자성",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제7권',
-        title: '평상심이 도다 5',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.07.27',
-        updated: '2026.12.13',
-        file: '평상심이_도다_5_보갑사_법문집.html',
-        youtube: 'http://www.youtube.com/watch?v=4Bax-O_JnOU',
-        motif: 'lotus',
-        subtitle: '지기 싫은 마음과 억지 인내의 칼이 스스로를 묶고, 마음을 쉬고 효(孝)와 복덕을 닦을 때 비로소 인과(因果)의 문이 열린다.',
-        tags: ['평상심', '인과법', '효', '선방', '성우음성']
+            "vol": "제7권",
+            "title": "평상심이 도다 5",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.07.27",
+            "file": "평상심이_도다_5_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU",
+            "motif": "lotus",
+            "subtitle": "지기 싫은 마음과 억지 인내의 칼이 스스로를 묶고, 마음을 쉬고 효(孝)와 복덕을 닦을 때 비로소 인과(因果)의 문이 열린다.",
+            "tags": [
+                  "평상심",
+                  "인과법",
+                  "효",
+                  "선방",
+                  "성우음성"
+            ]
       },
       {
-        vol: '제8권',
-        title: '평상심이 도다 6',
-        temple: '여항산 보갑사 진동 포교원 관음재일',
-        date: '2016.08.26',
-        updated: '2026.12.14',
-        file: '평상심이_도다_6_보갑사_법문집.html',
-        youtube: 'http://www.youtube.com/watch?v=hU3nrZvVBgw',
-        motif: 'enso',
-        subtitle: '부처님 말씀으로 무너진 육문(六門)을 다시 세우고, 가짜 나인 그림자를 부수어 뚜렷한 참나로 거듭나는 평상심의 도.',
-        tags: ['평상심', '육문', '참나', '인과법', '성우음성']
+            "vol": "제8권",
+            "title": "평상심이 도다 6",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.08.26",
+            "file": "평상심이_도다_6_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw",
+            "motif": "enso",
+            "subtitle": "부처님 말씀으로 무너진 육문(六門)을 다시 세우고, 가짜 나인 그림자를 부수어 뚜렷한 참나로 거듭나는 평상심의 도.",
+            "tags": [
+                  "평상심",
+                  "육문",
+                  "참나",
+                  "인과법",
+                  "성우음성"
+            ]
+      },
+      {
+            "vol": "제9권",
+            "title": "평상심이 도다 7",
+            "temple": "여항산 보갑사 진동 포교원 관음재일",
+            "date": "2016.09.24",
+            "updated": "2026.12.16",
+            "file": "평상심이_도다_7_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I",
+            "motif": "lotus",
+            "subtitle": "지옥과 극락은 죽어 가는 곳이 아니라 지금 내 마음과 습관이 짓는 자리다. 계산하는 보시를 비우고 제 수준에 맞춰 하심할 때 복덕의 문이 열린다.",
+            "tags": [
+                  "평상심",
+                  "보시",
+                  "하심",
+                  "기도",
+                  "성우음성"
+            ]
       }
-    ];
+];
 
     const MOTIFS = {
       lotus: `<svg class="book-motif" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1743,7 +1807,7 @@
 
     // ===== 서재 전체 연속 자동 재생 & 기존 듣던 위치 이어듣기 =====
     (function initLibraryContinuousAudio() {
-      const ALL_TRACKS = [{"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 생생한 삶의 현장에서 길어 올린 가르침", "src": "audio/jipchak_preface.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 집착이 부르는 혼의 장난", "src": "audio/jipchak_ch1.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 미움과 원망이 만든 병", "src": "audio/jipchak_ch2.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 몸을 태워 빛을 내는 덕", "src": "audio/jipchak_ch3.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 가만히 앉아 있는 최고의 복", "src": "audio/jipchak_ch4.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 편안하게 몸을 벗는 법", "src": "audio/jipchak_ch5.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jipchak_appendix.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 내가 지어 내가 받는 자승자박", "src": "audio/jaseung_preface.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 분수를 모르는 당돌함의 뿌리", "src": "audio/jaseung_ch1.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 높은 비탈길에 오른 마음", "src": "audio/jaseung_ch2.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 부처님의 어머니, 불모의 공덕", "src": "audio/jaseung_ch3.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 하심하고 비울 때 열리는 길", "src": "audio/jaseung_ch4.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 분노를 화두로, 나를 꺾는 공부", "src": "audio/jaseung_ch5.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jaseung_appendix.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 거창한 깨달음보다 무서운 나의 습관", "src": "audio/pyeong1_preface.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 내 몸 하나 복지하는 기본의 도", "src": "audio/pyeong1_ch1.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 생사보다 무서운 습관의 힘", "src": "audio/pyeong1_ch2.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 뿌리 없이 무성한 가지의 위험", "src": "audio/pyeong1_ch3.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 원한을 남기지 않는 참회와 자비", "src": "audio/pyeong1_ch4.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · ‘무의식’의 경고와 진정한 용서", "src": "audio/pyeong1_ch5.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong1_appendix.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 두 번째 이야기", "src": "audio/pyeong2_preface.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 진실을 넘어선 습관과 전생의 그림자", "src": "audio/pyeong2_ch1.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 문턱을 낮추고 씨앗을 남기는 기도", "src": "audio/pyeong2_ch2.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 하늘 천마(天魔)를 항복받는 공부", "src": "audio/pyeong2_ch3.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 칼을 내려놓고 불을 끄는 기도", "src": "audio/pyeong2_ch4.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 말의 마구니와 부처의 눈", "src": "audio/pyeong2_ch5.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong2_appendix.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 세 번째 이야기", "src": "audio/pyeong3_preface.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 완벽한 역사가 독이 될 때", "src": "audio/pyeong3_ch1.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 죽어서 이별하지 말고 살아서 이별하라", "src": "audio/pyeong3_ch2.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 알게 모르게 지은 업과 참회의 눈물", "src": "audio/pyeong3_ch3.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 큰 돌을 옮기며 약을 끊은 청년", "src": "audio/pyeong3_ch4.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 내공의 도량과 부산 시달림의 자비", "src": "audio/pyeong3_ch5.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong3_appendix.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 네 번째 이야기", "src": "audio/pyeong4_preface.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 자세는 바르나 마음이 부실할 때", "src": "audio/pyeong4_ch1.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 남의 살림이 아닌 내 살림을 사는 공부", "src": "audio/pyeong4_ch2.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 선의 열매와 악의 열매, 평상심의 도", "src": "audio/pyeong4_ch3.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 나와 닮은 업연의 거울과 일편단심의 원력", "src": "audio/pyeong4_ch4.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 냉정한 도의 사랑과 진실한 열매", "src": "audio/pyeong4_ch5.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong4_appendix.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 다섯 번째 이야기", "src": "audio/pyeong5_preface.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 인과법의 실체, 지기 싫어하는 마음", "src": "audio/pyeong5_ch1.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 효(孝)의 망각과 선방 좌선의 불가사의", "src": "audio/pyeong5_ch2.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 고통 앞의 네 가지 부처와 칼을 가는 마음", "src": "audio/pyeong5_ch3.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 비단 같은 말 뒤에 숨은 자기애와 향 공양", "src": "audio/pyeong5_ch4.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 사리불 전생의 독사 고집과 노력의 제값", "src": "audio/pyeong5_ch5.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong5_appendix.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 여섯 번째 이야기", "src": "audio/pyeong6_preface.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 종교의 본분과 육문(六門)이 열리던 세월", "src": "audio/pyeong6_ch1.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 시어머니의 천주교식 장례와 8만 4천 법문", "src": "audio/pyeong6_ch2.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 20년 한(恨)이 녹아내린 밤과 평상심의 화엄경", "src": "audio/pyeong6_ch3.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 등을 돌린 인과와 가뭄의 물 한 동이", "src": "audio/pyeong6_ch4.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 나를 부수어야 탄생하는 ‘참나’와 조율의 지혜", "src": "audio/pyeong6_ch5.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong6_appendix.m4a"}];
+      const ALL_TRACKS = [{"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 생생한 삶의 현장에서 길어 올린 가르침", "src": "audio/jipchak_preface.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 집착이 부르는 혼의 장난", "src": "audio/jipchak_ch1.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 미움과 원망이 만든 병", "src": "audio/jipchak_ch2.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 몸을 태워 빛을 내는 덕", "src": "audio/jipchak_ch3.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 가만히 앉아 있는 최고의 복", "src": "audio/jipchak_ch4.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 편안하게 몸을 벗는 법", "src": "audio/jipchak_ch5.m4a"}, {"vol": "제1권", "bookTitle": "집착의 무서움", "file": "집착의_무서움_보갑사_법문집-v10.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jipchak_appendix.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 내가 지어 내가 받는 자승자박", "src": "audio/jaseung_preface.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 분수를 모르는 당돌함의 뿌리", "src": "audio/jaseung_ch1.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 높은 비탈길에 오른 마음", "src": "audio/jaseung_ch2.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 부처님의 어머니, 불모의 공덕", "src": "audio/jaseung_ch3.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 하심하고 비울 때 열리는 길", "src": "audio/jaseung_ch4.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 분노를 화두로, 나를 꺾는 공부", "src": "audio/jaseung_ch5.m4a"}, {"vol": "제2권", "bookTitle": "자승자박의 업", "file": "자승자박의_업_보갑사_법문집-v8.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/jaseung_appendix.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — 거창한 깨달음보다 무서운 나의 습관", "src": "audio/pyeong1_preface.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 내 몸 하나 복지하는 기본의 도", "src": "audio/pyeong1_ch1.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 생사보다 무서운 습관의 힘", "src": "audio/pyeong1_ch2.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 뿌리 없이 무성한 가지의 위험", "src": "audio/pyeong1_ch3.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 원한을 남기지 않는 참회와 자비", "src": "audio/pyeong1_ch4.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · ‘무의식’의 경고와 진정한 용서", "src": "audio/pyeong1_ch5.m4a"}, {"vol": "제3권", "bookTitle": "평상심이 도다", "file": "평상심이_도다_보갑사_법문집-v3.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong1_appendix.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 두 번째 이야기", "src": "audio/pyeong2_preface.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 진실을 넘어선 습관과 전생의 그림자", "src": "audio/pyeong2_ch1.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 문턱을 낮추고 씨앗을 남기는 기도", "src": "audio/pyeong2_ch2.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 하늘 천마(天魔)를 항복받는 공부", "src": "audio/pyeong2_ch3.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 칼을 내려놓고 불을 끄는 기도", "src": "audio/pyeong2_ch4.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 말의 마구니와 부처의 눈", "src": "audio/pyeong2_ch5.m4a"}, {"vol": "제4권", "bookTitle": "평상심이 도다 2", "file": "평상심이_도다_2_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음속에 새기는 오늘의 법어 7선", "src": "audio/pyeong2_appendix.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 세 번째 이야기", "src": "audio/pyeong3_preface.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 완벽한 역사가 독이 될 때", "src": "audio/pyeong3_ch1.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 죽어서 이별하지 말고 살아서 이별하라", "src": "audio/pyeong3_ch2.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 알게 모르게 지은 업과 참회의 눈물", "src": "audio/pyeong3_ch3.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 큰 돌을 옮기며 약을 끊은 청년", "src": "audio/pyeong3_ch4.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 내공의 도량과 부산 시달림의 자비", "src": "audio/pyeong3_ch5.m4a"}, {"vol": "제5권", "bookTitle": "평상심이 도다 3", "file": "평상심이_도다_3_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong3_appendix.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 네 번째 이야기", "src": "audio/pyeong4_preface.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 자세는 바르나 마음이 부실할 때", "src": "audio/pyeong4_ch1.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 남의 살림이 아닌 내 살림을 사는 공부", "src": "audio/pyeong4_ch2.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 선의 열매와 악의 열매, 평상심의 도", "src": "audio/pyeong4_ch3.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 나와 닮은 업연의 거울과 일편단심의 원력", "src": "audio/pyeong4_ch4.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 냉정한 도의 사랑과 진실한 열매", "src": "audio/pyeong4_ch5.m4a"}, {"vol": "제6권", "bookTitle": "평상심이 도다 4", "file": "평상심이_도다_4_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong4_appendix.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 다섯 번째 이야기", "src": "audio/pyeong5_preface.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 인과법의 실체, 지기 싫어하는 마음", "src": "audio/pyeong5_ch1.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 효(孝)의 망각과 선방 좌선의 불가사의", "src": "audio/pyeong5_ch2.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 고통 앞의 네 가지 부처와 칼을 가는 마음", "src": "audio/pyeong5_ch3.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 비단 같은 말 뒤에 숨은 자기애와 향 공양", "src": "audio/pyeong5_ch4.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 사리불 전생의 독사 고집과 노력의 제값", "src": "audio/pyeong5_ch5.m4a"}, {"vol": "제7권", "bookTitle": "평상심이 도다 5", "file": "평상심이_도다_5_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong5_appendix.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 여섯 번째 이야기", "src": "audio/pyeong6_preface.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 종교의 본분과 육문(六門)이 열리던 세월", "src": "audio/pyeong6_ch1.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 시어머니의 천주교식 장례와 8만 4천 법문", "src": "audio/pyeong6_ch2.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 20년 한(恨)이 녹아내린 밤과 평상심의 화엄경", "src": "audio/pyeong6_ch3.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 등을 돌린 인과와 가뭄의 물 한 동이", "src": "audio/pyeong6_ch4.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 나를 부수어야 탄생하는 ‘참나’와 조율의 지혜", "src": "audio/pyeong6_ch5.m4a"}, {"vol": "제8권", "bookTitle": "평상심이 도다 6", "file": "평상심이_도다_6_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong6_appendix.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 0, "id": "preface", "title": "책머리에 — ‘평상심시도’ 일곱 번째 이야기", "src": "audio/pyeong7_preface.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 1, "id": "ch1", "title": "제1장 · 지기 싫어하는 성품으로 인한 지옥고(地獄苦)의 대물림", "src": "audio/pyeong7_ch1.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 2, "id": "ch2", "title": "제2장 · 두드러기 나는 기도 고비와 내 기준으로 재단하는 눈", "src": "audio/pyeong7_ch2.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 3, "id": "ch3", "title": "제3장 · 기록 창고에 기록하지 않는 보시와 마음을 다스리는 본죽집", "src": "audio/pyeong7_ch3.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 4, "id": "ch4", "title": "제4장 · 아귀보의 업과 복 없는 자에게 모인 재물의 위기", "src": "audio/pyeong7_ch4.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 5, "id": "ch5", "title": "제5장 · 국화 꽃공양의 빛과 제 수준에 맞춰 사는 하심의 도", "src": "audio/pyeong7_ch5.m4a"}, {"vol": "제9권", "bookTitle": "평상심이 도다 7", "file": "평상심이_도다_7_보갑사_법문집.html", "trackIdx": 6, "id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/pyeong7_appendix.m4a"}];
 
       const playAllBtn = document.getElementById('playAllBtn');
       const resumeBox = document.getElementById('resumeBox');
@@ -1878,7 +1942,7 @@
         if (idx >= ALL_TRACKS.length) {
           audio.pause();
           playPauseBtn.textContent = '▶ 듣기';
-          titleEl.innerHTML = '<strong>서재 전체 8권 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
+          titleEl.innerHTML = '<strong>서재 전체 9권 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
           return;
         }
         curIdx = idx;
@@ -1956,7 +2020,7 @@
           playGlobal(curIdx + 1, 0);
         } else {
           playPauseBtn.textContent = '▶ 듣기';
-          titleEl.innerHTML = '<strong>서재 전체 8권 낭독 완료</strong>';
+          titleEl.innerHTML = '<strong>서재 전체 9권 낭독 완료</strong>';
         }
       });
 
