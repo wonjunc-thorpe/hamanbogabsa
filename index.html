@@ -1243,7 +1243,7 @@
           원하는 법문집을 열어 조용히 읽고, 명상 배경음악과 함께 귀로도 들어보세요.
         </p>
         <div class="hero-stats">
-          <span class="stat-pill">소장 법문집 <strong id="bookCount">8</strong>권</span>
+          <span class="stat-pill">소장 법문집 <strong id="bookCount">9</strong>권</span>
           <span class="stat-pill">큰글자 전자책 · 오디오북 · A4 인쇄 지원</span>
         </div>
       </div>
@@ -2258,6 +2258,11 @@ bookCount.textContent = String(books.length);
           clearSleepTimer(true);
           showBar(false);
         }
+        renderBooks();
+        if (installGuideModal) installGuideModal.classList.remove('open');
+        if (sleepModal) sleepModal.classList.remove('open');
+      }
+
       window.addEventListener('pageshow', (e) => {
         if (e.persisted) {
           resetAppStateOnReenter();
