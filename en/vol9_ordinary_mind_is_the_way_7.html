@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ordinary Mind Is the Way 7 — Bogapsa Gwaneum Fasting Day Dharma Anthology</title>
+  <meta name="theme-color" content="#7a3e2d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bogapsa Library" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #efe9de;
+      --bg-paper: #fffdf9;
+      --bg-accent: #f4ede1;
+      --bg-quote: #f7f1e6;
+      --text-main: #26221e;
+      --text-sub: #5c534a;
+      --text-muted: #8a7f73;
+      --accent-primary: #7a3e2d;
+      --accent-gold: #a9844f;
+      --accent-ink: #3c342d;
+      --border-soft: #e3d9c8;
+      --shadow-paper: 0 12px 32px rgba(48, 36, 24, 0.09);
+      --font-serif: 'Noto Serif', 'Georgia', serif;
+      --font-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --base-font-size: 20px;
+    }
+
+    body.theme-dark {
+      --bg-page: #141210;
+      --bg-paper: #211e1b;
+      --bg-accent: #2a2622;
+      --bg-quote: #28231e;
+      --text-main: #e7dfd5;
+      --text-sub: #bfb4a7;
+      --text-muted: #8e8377;
+      --accent-primary: #d4896e;
+      --accent-gold: #cba870;
+      --accent-ink: #d9cfc4;
+      --border-soft: #3a342e;
+      --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-serif);
+      font-size: var(--base-font-size);
+      line-height: 1.9;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 24px;
+    }
+    body.audio-open { padding-bottom: 92px; }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
+      z-index: 1000; transition: width 0.1s linear;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: color-mix(in srgb, var(--bg-paper) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.55rem 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      font-family: var(--font-sans); font-size: 0.84rem;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+    .topbar-left { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; white-space: nowrap; }
+    .topbar-title { font-family: var(--font-serif); font-weight: 700; color: var(--text-main); font-size: 0.94rem; }
+    .topbar-badge {
+      font-size: 0.72rem; color: var(--accent-primary);
+      border: 1px solid var(--border-soft); background: var(--bg-accent);
+      padding: 0.12rem 0.55rem; border-radius: 999px;
+    }
+    .topbar-controls { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .ctrl-btn {
+      background: var(--bg-accent); color: var(--text-main);
+      border: 1px solid var(--border-soft); border-radius: 6px;
+      padding: 0.3rem 0.56rem; font-family: var(--font-sans); font-size: 0.82rem;
+      line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent-gold); color: var(--accent-primary); }
+    .ctrl-btn.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+
+    @media (max-width: 820px) { .topbar-badge { display: none; } }
+
+    .layout {
+      max-width: 1180px; margin: 2.2rem auto 4.5rem; padding: 0 1.25rem;
+      display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 2.2rem; align-items: start;
+    }
+    .sidebar {
+      position: sticky; top: 4.5rem; background: var(--bg-paper);
+      border: 1px solid var(--border-soft); border-radius: 12px;
+      padding: 1.4rem 1.2rem; font-family: var(--font-sans); box-shadow: var(--shadow-paper);
+    }
+    .sidebar-heading {
+      font-family: var(--font-serif); font-size: 1rem; font-weight: 700;
+      color: var(--accent-primary); letter-spacing: 0.08em;
+      padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-soft);
+    }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-list a {
+      display: block; text-decoration: none; color: var(--text-sub);
+      font-size: 0.9rem; line-height: 1.48; padding: 0.35rem 0.55rem;
+      border-radius: 6px; border-left: 2px solid transparent; transition: all 0.2s ease;
+    }
+    .toc-list a:hover, .toc-list a.active {
+      background: var(--bg-accent); color: var(--accent-primary);
+      border-left-color: var(--accent-primary); font-weight: 600;
+    }
+    .toc-chapter-num { display: inline-block; font-size: 0.74rem; color: var(--accent-gold); margin-right: 0.35rem; font-weight: 700; }
+
+    .book-pages { display: flex; flex-direction: column; gap: 2.4rem; }
+    .book-page {
+      background: var(--bg-paper); border: 1px solid var(--border-soft);
+      border-radius: 12px; box-shadow: var(--shadow-paper);
+      padding: 3.8rem 4rem 3.2rem; position: relative;
+      page-break-before: always; break-before: page;
+    }
+    .book-page.cover-page {
+      page-break-before: auto; break-before: auto; padding: 4.2rem 3.2rem; text-align: center;
+      background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 72%);
+      min-height: 760px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .page-footer {
+      margin-top: 3.2rem; padding-top: 1rem; border-top: 1px dashed var(--border-soft);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted);
+    }
+
+    .cover-frame { border: 1px solid color-mix(in srgb, var(--accent-gold) 58%, transparent); padding: 3.6rem 2.4rem; position: relative; }
+    .cover-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, transparent); pointer-events: none; }
+    .cover-ornament { width: 68px; height: 68px; margin: 0 auto 1.6rem; color: var(--accent-gold); opacity: 0.9; }
+    .cover-series { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 1.1rem; font-weight: 600; }
+    .cover-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-bottom: 1.2rem; }
+    .cover-subtitle { font-size: 1.02em; color: var(--text-sub); max-width: 580px; margin: 0 auto 2.3rem; line-height: 1.75; }
+    .cover-divider { width: 64px; height: 1px; background: var(--accent-gold); margin: 0 auto 1.8rem; }
+    .cover-meta { font-family: var(--font-sans); font-size: 0.86em; color: var(--text-muted); line-height: 1.85; }
+    .cover-meta strong { color: var(--text-sub); }
+
+    .chapter-header { margin-bottom: 2.7rem; text-align: center; }
+    .chapter-art-wrap {
+      margin: 0.4rem auto 2.1rem; max-width: 350px; padding: 1.2rem 1.4rem 0.9rem;
+      background: color-mix(in srgb, var(--bg-accent) 70%, transparent);
+      border: 1px solid var(--border-soft); border-radius: 12px;
+    }
+    .chapter-art { width: 100%; height: auto; max-height: 144px; display: block; margin: 0 auto; }
+    .chapter-art-caption { margin-top: 0.55rem; font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+    .chapter-label {
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--accent-gold); margin-bottom: 0.95rem; display: inline-flex; align-items: center; gap: 0.7rem;
+    }
+    .chapter-label::before, .chapter-label::after { content: ""; width: 26px; height: 1px; background: var(--accent-gold); opacity: 0.65; }
+    .chapter-title { font-size: 1.5em; font-weight: 700; color: var(--text-main); line-height: 1.38; margin-bottom: 0.95rem; text-align: center; }
+    .chapter-lead { font-size: 0.94em; color: var(--text-muted); line-height: 1.65; text-align: center; }
+
+    h3.subhead {
+      font-size: 1.15em; font-weight: 700; color: var(--accent-primary);
+      margin: 2.6rem 0 1.15rem; display: flex; align-items: center; gap: 0.55rem;
+    }
+    h3.subhead::before { content: "◆"; font-size: 0.62rem; color: var(--accent-gold); }
+    p { margin-bottom: 1.4rem; text-align: left; }
+
+    blockquote.dharma-quote {
+      margin: 2.2rem 0; padding: 1.4rem 1.75rem; background: var(--bg-quote);
+      border-left: 4px solid var(--accent-primary); border-radius: 0 8px 8px 0;
+      font-size: 1.01em; color: var(--text-main); line-height: 1.82; font-style: italic;
+    }
+    blockquote.dharma-quote p { margin-bottom: 0; }
+
+    .insight-box {
+      margin: 2.4rem 0; padding: 1.55rem 1.75rem; background: var(--bg-accent);
+      border: 1px solid var(--border-soft); border-radius: 10px;
+    }
+    .insight-title { font-family: var(--font-sans); font-size: 0.95em; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.85rem; }
+    .insight-box p { font-size: 0.95em; color: var(--text-sub); margin-bottom: 0.85rem; line-height: 1.82; }
+    .insight-box p:last-child { margin-bottom: 0; }
+
+    .aphorism-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem; }
+    .aphorism-card {
+      padding: 1.15rem 1.4rem; border: 1px solid var(--border-soft); border-radius: 10px;
+      background: var(--bg-paper); display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .aphorism-num {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent-primary); color: #fff; font-family: var(--font-sans);
+      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 0.2rem;
+    }
+    .aphorism-text strong { display: block; font-size: 1.02em; color: var(--text-main); margin-bottom: 0.35rem; }
+    .aphorism-text span { font-size: 0.93em; color: var(--text-sub); line-height: 1.75; }
+
+    .reflection-list { list-style: none; margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .reflection-list li {
+      padding: 0.95rem 1.25rem; background: var(--bg-accent); border-radius: 8px;
+      font-size: 0.95em; color: var(--text-sub); border-left: 3px solid var(--accent-gold);
+    }
+
+    .colophon {
+      margin-top: 2.4rem; padding: 1.4rem 1.6rem; background: var(--bg-accent);
+      border: 1px solid var(--border-soft); border-radius: 10px;
+      font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-muted); line-height: 1.78;
+    }
+    .colophon h4 { font-family: var(--font-serif); font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.45rem; }
+    .colophon p { margin-bottom: 0; }
+    .colophon a { color: var(--accent-primary); text-decoration: underline; }
+
+    .mobile-toc-btn { display: none; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; margin-top: 1rem; }
+      .sidebar { position: static; display: none; margin-bottom: 1rem; }
+      .sidebar.open { display: block; }
+      .mobile-toc-btn { display: inline-block; }
+      .book-page { padding: 2.3rem 1.4rem 2rem; }
+      .book-page.cover-page { padding: 2.4rem 1.3rem; min-height: auto; }
+      .cover-frame { padding: 2.2rem 1.1rem; }
+    }
+
+    .chapter-play-btn {
+      margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.42rem;
+      padding: 0.36rem 0.92rem; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent-gold) 65%, var(--border-soft));
+      background: var(--bg-accent); color: var(--accent-primary);
+      font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .chapter-play-btn:hover, .chapter-play-btn.playing {
+      background: var(--accent-primary); color: #fff; border-color: var(--accent-primary);
+    }
+    .tts-active {
+      background: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important;
+      box-shadow: -5px 0 0 0 var(--accent-primary); border-radius: 6px;
+    }
+
+    .audio-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+      background: color-mix(in srgb, var(--bg-paper) 95%, transparent);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.08);
+      padding: 0.65rem 1.4rem; font-family: var(--font-sans);
+      transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+    .audio-bar.hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    .audio-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; flex-wrap: wrap; }
+    .audio-controls { display: flex; align-items: center; gap: 0.4rem; }
+    .audio-btn {
+      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 8px; padding: 0.38rem 0.72rem; font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.28rem;
+    }
+    .audio-btn.primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); min-width: 86px; justify-content: center; }
+    .audio-status { flex: 1 1 220px; min-width: 180px; display: flex; flex-direction: column; gap: 0.24rem; }
+    .audio-status-text { font-size: 0.8rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .audio-status-text strong { color: var(--accent-primary); }
+    .audio-seek-row { display: flex; align-items: center; gap: 0.55rem; }
+    .audio-time { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+    .audio-seek { flex: 1; height: 5px; accent-color: var(--accent-primary); cursor: pointer; }
+    .audio-settings { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .audio-select {
+      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 7px; padding: 0.34rem 0.5rem; font-family: var(--font-sans); font-size: 0.85rem;
+    }
+
+    @media print {
+      #progress-bar, .topbar, .sidebar, .audio-bar, .chapter-play-btn, #audioBarToggle, .page-footer { display: none !important; }
+      body { background: #fff !important; color: #111 !important; font-size: 13pt; line-height: 1.85; padding-bottom: 0 !important; }
+      .layout { display: block; max-width: 100%; margin: 0; padding: 0; }
+      .book-page { border: none; box-shadow: none; padding: 0.6rem 0 0; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="ctrl-btn" href="index.html" title="Back to English Dharma Library">← Library</a>
+      <button class="ctrl-btn mobile-toc-btn" id="tocToggle">Contents</button>
+      <span class="topbar-title">Ordinary Mind Is the Way 7</span>
+      <span class="topbar-badge">Bogapsa Gwaneum Fasting Day Dharma Talk</span>
+    </div>
+    <div class="topbar-controls">
+      <a class="ctrl-btn" href="../평상심이_도다_7_보갑사_법문집.html" title="한국어 원문 보기">🇰🇷 한국어</a>
+      <button class="ctrl-btn" id="audioBarToggle" title="Open or close audio player">🎧 Listen</button>
+      <button class="ctrl-btn" id="fontDec" title="Decrease font size">A-</button>
+      <button class="ctrl-btn" id="fontInc" title="Increase font size">A+</button>
+      <button class="ctrl-btn" id="themeToggle" title="Toggle Dark/Light mode">Dark</button>
+      <button class="ctrl-btn" onclick="window.print()" title="Print or Save as PDF">Print</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading">CONTENTS</div>
+      <ul class="toc-list">
+        <li><a href="#cover"><span class="toc-chapter-num">Cover</span>Title Page</a></li>
+        <li><a href="#preface"><span class="toc-chapter-num">Pref.</span>Preface</a></li>
+        <li><a href="#ch1"><span class="toc-chapter-num">01</span>The Inheritance of Hellish Suffering from a Competitive Spirit</a></li>
+        <li><a href="#ch2"><span class="toc-chapter-num">02</span>The Prayer Hurdle of Hives and Judging Others by Our Own Yardstick</a></li>
+        <li><a href="#ch3"><span class="toc-chapter-num">03</span>Giving Without a Mental Ledger and the Porridge Shop Owner's Self-Mastery</a></li>
+        <li><a href="#ch4"><span class="toc-chapter-num">04</span>The Karma of Hungry Ghosts and the Peril of Wealth Without Merit</a></li>
+        <li><a href="#ch5"><span class="toc-chapter-num">05</span>The Radiance of Chrysanthemum Offerings and Living Humbly Within One's Measure</a></li>
+        <li><a href="#appendix"><span class="toc-chapter-num">App.</span>Seven Core Dharma Teachings to Hold in Heart</a></li>
+      </ul>
+    </aside>
+
+    <main class="book-pages">
+      <!-- Cover Page -->
+      <section class="book-page cover-page" id="cover">
+        <div class="cover-frame">
+          <svg class="cover-ornament" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" stroke-dasharray="3 4" opacity="0.5" />
+            <circle cx="40" cy="40" r="22" opacity="0.35" />
+            <path d="M40 16C34 27 34 39 40 49C46 39 46 27 40 16Z" />
+            <path d="M40 49C30 43 22 35 20 26C29 28 36 36 40 49Z" />
+            <path d="M40 49C50 43 58 35 60 26C51 28 44 36 40 49Z" />
+            <path d="M22 57H58" opacity="0.88" />
+            <path d="M30 63H50" opacity="0.6" />
+          </svg>
+          <div class="cover-series">Yeohangsan Bogapsa Gwaneum Fasting Day Dharma Anthology · Volume 9</div>
+          <h1 class="cover-title">Ordinary Mind Is the Way 7</h1>
+          <p class="cover-subtitle">
+            Hell and Pure Land are not places we travel to after death, but realms shaped right now by our mind and habits.<br />
+            When we empty calculating generosity and live humbly within our true measure, the gates of merit open.
+          </p>
+          <div class="cover-divider"></div>
+          <div class="cover-meta">
+            <strong>Assembly Date</strong> &nbsp;September 24, 2016 (Lunar August 24, Buddhist Era 2560 — Gwaneum Fasting Day)<br />
+            <strong>Dharma Teacher</strong> &nbsp;Great Dharma Master Myoilsim<br />
+            <strong>Assembly Hall</strong> &nbsp;Yeohangsan Bogapsa Jindong Dharma Center
+          </div>
+        </div>
+      </section>
+
+      <!-- Preface -->
+      <section class="book-page chapter" id="preface">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ordinary Mind in Daily Life">
+              <circle cx="160" cy="64" r="38" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65" />
+              <circle cx="160" cy="64" r="24" stroke="var(--accent-primary)" stroke-width="1.5" fill="var(--bg-paper)" />
+              <path d="M160 44C155 54 155 62 160 70C165 62 165 54 160 44Z" stroke="var(--accent-primary)" stroke-width="1.5" fill="var(--accent-gold)" fill-opacity="0.25" />
+              <path d="M160 70C151 65 145 59 143 51C150 53 156 59 160 70Z" stroke="var(--accent-gold)" stroke-width="1.3" />
+              <path d="M160 70C169 65 175 59 177 51C170 53 164 59 160 70Z" stroke="var(--accent-gold)" stroke-width="1.3" />
+              <path d="M84 114H236" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">Our everyday life of ordinary mind is itself the Way; both heaven and hell are fashioned by our own heart</div>
+          </div>
+          <div class="chapter-label">PREFACE</div>
+          <h2 class="chapter-title">Preface — The Seventh Discourse on “Ordinary Mind Is the Way”</h2>
+          <button class="chapter-play-btn" data-chapter="preface" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Delivered by Great Dharma Master Myoilsim on September 24, 2016 (Lunar August 24, Buddhist Era 2560) during the Gwaneum Fasting Day assembly at the Jindong Dharma Center of Yeohangsan Bogapsa, this discourse is the seventh installment in the <strong>“Ordinary Mind Is the Way”</strong> series. It vividly illuminates how the daily posture of our mind moves between heavenly realms and hellish states, ripening into karmic retribution of either blessing or calamity.
+        </p>
+        <p>
+          Within these pages are real-life teachings on the six realms of rebirth divided by the hours of passing; how a father's fiercely competitive nature returned six years later as living hell for his son; the purification hurdle of three thousand Ksitigarbha recitations when hives erupt like water splashed onto burning firewood; the delusion of keeping a mental “record warehouse” of offerings and the conditional 500,000-won prayer of a laywoman from Daegu that turned into poison; the inner discipline of a porridge shop owner who governed his mind whenever business slowed; the karma of hungry ghosts; the merit of chrysanthemum offerings; and the wisdom of living humbly within one's own true measure.
+        </p>
+        <p>
+          Letting go of the folly of wishing for good fortune without living a virtuous life, may you deeply engrave this wisdom of ordinary mind and refine your thoughts and habits right where you stand.
+        </p>
+
+        <div class="page-footer">
+          <span>Ordinary Mind Is the Way 7 — Bogapsa Dharma Anthology</span>
+          <span>Preface</span>
+        </div>
+      </section>
+
+      <!-- Chapter 1 -->
+      <section class="book-page chapter" id="ch1">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Six Realms and Karmic Inheritance">
+              <circle cx="160" cy="64" r="42" stroke="var(--accent-primary)" stroke-width="1.6" fill="var(--bg-paper)" />
+              <circle cx="160" cy="64" r="28" stroke="var(--accent-gold)" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.75" />
+              <line x1="160" y1="22" x2="160" y2="106" stroke="var(--accent-gold)" stroke-width="1" opacity="0.55" />
+              <line x1="118" y1="64" x2="202" y2="64" stroke="var(--accent-gold)" stroke-width="1" opacity="0.55" />
+              <line x1="130" y1="34" x2="190" y2="94" stroke="var(--accent-gold)" stroke-width="1" opacity="0.55" />
+              <line x1="190" y1="34" x2="130" y2="94" stroke="var(--accent-gold)" stroke-width="1" opacity="0.55" />
+              <circle cx="160" cy="64" r="7" fill="var(--accent-primary)" />
+              <path d="M90 118H230" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">A father's refusal to ever yield to others returns six years later as his son's living hell</div>
+          </div>
+          <div class="chapter-label">CHAPTER 01</div>
+          <h2 class="chapter-title">The Inheritance of Hellish Suffering from a Competitive Spirit</h2>
+          <p class="chapter-lead">The hour of passing and the six realms, a son trapped in obsessive attachment, and a house that cannot be sold</p>
+          <button class="chapter-play-btn" data-chapter="ch1" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          When we say “ordinary mind is the Way,” the Way is not some grand mystery suspended far away in the sky. Our everyday life lived with an ordinary, steady heart is itself the Way. Whenever the Great Dharma Master visits intensive care units across the country to guide those nearing the end of life, one principle is always emphasized: as a person takes their final breath and sheds the physical body, the twenty-four hours of the day turn in <strong>three-hour intervals through the six realms of rebirth—heavenly beings, Pure Land, humans, animals, hungry ghosts, and hell</strong>—determining where the departing spirit enters.
+        </p>
+
+        <h3 class="subhead">The Retribution of a Father Who Said, “Just Work Hard—What Use Is Religion?”</h3>
+        <p>
+          When a parent incurs hellish retribution, that torment does not strike the child immediately; rather, after three years, or five to six years at the latest, it passes down to the child alongside the spiritual judgment of the deceased. There was once a man who lived his entire life refusing to lose or yield to anyone. Six years after he passed away, hellish agony descended upon his son.
+        </p>
+        <p>
+          Orphaned early in childhood, the father had built his life from nothing and lived more fiercely than anyone else. Yet the more diligently he worked and the more worldly knowledge he accumulated, the more he made himself his own religion and his own Way, dismissing the Buddha and saying, “What use is religion? Just live diligently.” Outwardly he appeared hardworking and upright, but the karmic retribution of his harsh, unyielding pride passed directly into his son's suffering.
+        </p>
+
+        <h3 class="subhead">The Snare of Craving Where the Heart Cannot Budge — This Is Living Hell</h3>
+        <p>
+          The son was the head of a household with two children of his own. Despite having a family, he repeatedly entered and ended affairs with countless women, boasting inwardly, “I always handle things cleanly without getting my heart caught.” Then the snare of karma struck. He became hopelessly ensnared by a woman much older than himself who already had a child, caught in a noose from which he could not pull free.
+        </p>
+        <p>
+          Consumed by jealousy over this woman and the rage born of that jealousy, the son quit his job, earned no income, and sat guarding her twenty-four hours a day. Even if she remarked that a male actor on television looked handsome, fury surged within him; if she merely glanced at another man while walking down the street, he seesawed violently between jealousy and anger. In this state, he abandoned his own thriving son and daughter, frozen and unable to move an inch.
+        </p>
+        <p>
+          Pointing directly to this condition, the Great Dharma Master declared: <strong>“This very state is hell.”</strong> When a practitioner refuses to practice willingly, the sheer torment of being trapped and immobilized becomes a merciless discipline of its own.
+        </p>
+
+        <h3 class="subhead">A Mother Who Emptied Her Savings for Her Son Yet Cannot Sell the Family Home</h3>
+        <p>
+          Yet that snare of suffering did not stop with the son; it entangled his mother as well, pulling her into the exact same trap. Whenever her son occasionally visited, bought her raw fish or meat, and acted affectionate, she thought, “After all, no one cares for me like my own child,” and handed over every last cent she had scraped together toiling in vinyl greenhouses.
+        </p>
+        <p>
+          Once her cash ran dry, she tried to sell the house her late husband had left behind so she could give the proceeds to her son. However, because one of her six children was missing and unreachable, the official seals and documents could not be cleared to sell the property. Unable to sell the house and unable to sit still, she blamed her late husband, resented her other children, and could not sleep a wink. Stripped of wealth, peace of mind, and spirit—this is hell experienced while still alive.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Had I been wise and clear-sighted in my ordinary daily mind, I would never have let my son become like this.<br />
+            Even now, clinging blindly out of misplaced attachment to shield my child, I am preparing another path to hell after shedding this body.<br />
+            At least from this moment on, we must sever that chain of karma through sincere prayer.”
+          </p>
+        </blockquote>
+
+        <div class="page-footer">
+          <span>Chapter 01 · The Inheritance of Hellish Suffering from a Competitive Spirit</span>
+          <span>1</span>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="book-page chapter" id="ch2">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Flames of Prayer and Purification">
+              <circle cx="160" cy="68" r="44" fill="var(--accent-gold)" opacity="0.11" />
+              <path d="M160 24C146 44 144 62 160 78C176 62 174 44 160 24Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <path d="M160 44C153 54 153 64 160 72C167 64 167 54 160 44Z" fill="var(--accent-gold)" opacity="0.45" />
+              <path d="M126 94H194M134 104H186" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M98 118H222" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65" />
+            </svg>
+            <div class="chapter-art-caption">Only by enduring the flare-up of heat and hives to the end does deep karma exit the body</div>
+          </div>
+          <div class="chapter-label">CHAPTER 02</div>
+          <h2 class="chapter-title">The Prayer Hurdle of Hives and Judging Others by Our Own Yardstick</h2>
+          <p class="chapter-lead">Three thousand Ksitigarbha recitations, the parable of burning firewood, abandoning a hundred-day prayer, and the habit of grading others</p>
+          <button class="chapter-play-btn" data-chapter="ch2" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          The Great Dharma Master instructed that mother to undertake <strong>three thousand daily recitations of Ksitigarbha Bodhisattva</strong>. Not long after she began, severe <strong>hives</strong> broke out across her entire body. She had taken it lightly at first, thinking, “I normally call upon Avalokiteshvara ten thousand times a day—what big deal could three thousand recitations be?” Yet the moment she earnestly clung to each bead, chanting, “Ksitigarbha Bodhisattva, Ksitigarbha Bodhisattva, please dissolve my karmic obstructions,” her whole body burned like a furnace and erupted in itchy, painful welts.
+        </p>
+
+        <h3 class="subhead">Splashing Water on Blazing Firewood Does Not Extinguish It Instantly</h3>
+        <p>
+          Why do hives and heat rashes break out over the body when we pray sincerely? Because when we forcibly subdue and uproot deep-seated ego and karmic obstructions hardened over many years, fierce resistance rises up from both body and mind.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Try splashing water onto fiercely blazing firewood. The flames do not vanish on the spot.<br />
+            Just as one side seems to die down, flames flare up on another side, radiating intense heat.<br />
+            When hives break out across your body during prayer, that is the very toxin and karma inside you pushing out through the skin.”
+          </p>
+        </blockquote>
+
+        <p>
+          If a practitioner sees a hundred-day prayer through to completion at such a time, a new path opens: “Because your karmic obstructions have erupted outward through your skin like heat blossoms, you are now ready to advance to the next stage of practice.” Sadly, however, that laywoman could not endure the threshold, threw her hands up saying, “Praying does no good,” and abandoned her practice midway.
+        </p>
+
+        <h3 class="subhead">Four Religions Under One Roof — “Offer Gratitude Instead of Grading Others”</h3>
+        <p>
+          Having given up her prayer, the mother next visited a temple her daughter attended, hearing that a monk resided there. Looking at Buddhist households today, it is quite common for sons and daughters under the same roof to follow different faiths—sometimes four different religions within a single family.
+        </p>
+        <p>
+          Yet even if religions differ and temples or churches differ, wherever you go, if you reflect with gratitude—“Ah, because my past transgressions are heavy, they are borrowing the words of the sages to pray and cleanse my karma”—that gratitude immediately becomes merit. Instead, ordinary sentient beings forget gratitude altogether and measure others with their narrow yardstick: “That monk chants well,” or “This person is good because of X, and that person falls short because of Y,” <strong>grading and judging everyone around them</strong>.
+        </p>
+
+        <div class="insight-box">
+          <div class="insight-title">The Folly of Hoping for Blessings Without Living a Blessed Life</div>
+          <p>
+            The Way of ordinary mind is nothing complicated. Living through the exact same hours of the day, if we simply shift our thoughts and heart toward gratitude and humility, that very shift becomes merit. Hoping for good fortune to roll in from outside while never cultivating wholesome thoughts or deeds ourselves is an impossibility.
+          </p>
+        </div>
+
+        <div class="page-footer">
+          <span>Chapter 02 · The Prayer Hurdle of Hives and Judging Others by Our Own Yardstick</span>
+          <span>2</span>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="book-page chapter" id="ch3">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pure Generosity Without a Mental Ledger">
+              <circle cx="160" cy="48" r="24" fill="var(--accent-gold)" opacity="0.16" />
+              <path d="M160 22V28M132 48H138M182 48H188" stroke="var(--accent-gold)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M112 72H208C206 98 188 110 160 110C132 110 114 98 112 72Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <path d="M138 110L134 118H186L182 110" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <path d="M90 120H230" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">Only when we empty our mental record warehouse and conditional bargaining can the Buddhas enter</div>
+          </div>
+          <div class="chapter-label">CHAPTER 03</div>
+          <h2 class="chapter-title">Giving Without a Mental Ledger and the Porridge Shop Owner's Self-Mastery</h2>
+          <p class="chapter-lead">Grudging 30,000 won for rice cakes and paying tenfold in hospital bills, the poison of a conditional 500,000-won offering, and governing the mind in business</p>
+          <button class="chapter-play-btn" data-chapter="ch3" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          The human heart is remarkably subtle. When people have no money, they vow, “Once I have money, I will make generous offerings to the temple and do many good deeds.” Yet the moment money actually arrives, greed lifts its head first. Once one million won is in hand, they strain to turn it into two million; once ten million accumulates, they struggle to grasp even more.
+        </p>
+
+        <h3 class="subhead">How Sparing 30,000 Won for Two Measures of Rice Cake Led to Tenfold Medical Bills</h3>
+        <p>
+          For this reason, the Great Dharma Master quietly opens simple avenues of merit-making for those close by. To one lay practitioner, the Master advised: “Once a month, offer just two measures of steamed rice cake—worth thirty thousand won—before the Buddha.” For several months the disciple did so faithfully, until one day the thought arose that thirty thousand won felt like a waste, and the offering quietly stopped.
+        </p>
+        <p>
+          Does keeping that thirty thousand won mean it stays safely saved in one's bank account? Far from it—karma takes back <strong>ten times what was begrudged</strong>. An ill fortune that could have been averted by that thirty-thousand-won offering turns into an accident, leading to hospitalization and hundreds of thousands of won in medical bills. Paying hospital fees helps doctors sustain their livelihood and is not bad in itself, yet in the end, money meant to build merit before the Buddha went straight to the hospital instead.
+        </p>
+
+        <h3 class="subhead">Generosity With a “Record Warehouse” Is Not True Giving</h3>
+        <p>
+          Even more troubling than grudging an offering is making an offering while meticulously logging every detail in a mental <strong>“record warehouse.”</strong> People quickly forget hospital bills even if they sting slightly, yet whenever they donate to a temple, they stack receipts in their minds: “On such-and-such date, I gave this much.”
+        </p>
+        <p>
+          Just as the current occupant must vacate a house before a new owner can move in, if our mind and consciousness are crammed full of <strong>calculating thoughts</strong>, there is no room left for the grace of the Buddhas and Bodhisattvas to take its seat.
+        </p>
+
+        <h3 class="subhead">How a Laywoman's Conditional 500,000 Won Became “Poison”</h3>
+        <p>
+          A laywoman from Daegu once visited, offering 500,000 won while earnestly pleading for her daughter, who was taking the national teacher certification exam. Yet the Great Dharma Master's heart grew heavy upon receiving that money—because those 500,000 won were not pure generosity, but <strong>conditional money, a poison</strong> demanding, “Make my daughter pass.”
+        </p>
+        <p>
+          She went to other temples as well, sweating profusely through hours of unaccustomed prayers, filling her vessel to the brim with her own self-centered thought: “Since I sweated and prayed this hard, surely my daughter will pass on my merit.” With no space left for the Buddhas to enter, her daughter inevitably failed the first exam. Immediately, the woman who had said “Thank you” turned resentful, severed ties, and begrudged the very money she had offered.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “When you wake at dawn and look quietly within before your thoughts begin racing, the Way already knows everything.<br />
+            Rumors said a certain Bonjuk porridge shop owner was thriving at business, yet in truth he was not merely running a shop—<br />
+            even on slow days, he pressed down impatience and regret, governing his own mind with fierce determination.<br />
+            Conversely, a person obsessed only with pocketing money can never master their mind.”
+          </p>
+        </blockquote>
+
+        <div class="page-footer">
+          <span>Chapter 03 · Giving Without a Mental Ledger and the Porridge Shop Owner's Self-Mastery</span>
+          <span>3</span>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="book-page chapter" id="ch4">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sharing Wealth to Protect Life">
+              <circle cx="160" cy="64" r="42" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.6" />
+              <path d="M160 28V62" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M160 62C140 74 124 88 110 108" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M160 62V108" stroke="var(--accent-gold)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M160 62C180 74 196 88 210 108" stroke="var(--accent-primary)" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="160" cy="62" r="6" fill="var(--bg-paper)" stroke="var(--accent-primary)" stroke-width="1.7" />
+              <path d="M88 118H232" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">When money piles up in the hands of one lacking merit, it invites disaster; share freely to safeguard life</div>
+          </div>
+          <div class="chapter-label">CHAPTER 04</div>
+          <h2 class="chapter-title">The Karma of Hungry Ghosts and the Peril of Wealth Without Merit</h2>
+          <p class="chapter-lead">Three stages of karmic warning through wealth, body, and loved ones; hungry-ghost habits; and the temple cook's 20 million won</p>
+          <button class="chapter-play-btn" data-chapter="ch4" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Even while seated in stillness, the Buddha beholds and manifests across the entire three-thousand-great-thousandfold universe. The worlds generated by our spirit and mind are reflected without a hair's breadth of error. Therefore, when habits harden into second nature and remain uncorrected, that karma prepares three sequential stages of suffering.
+        </p>
+
+        <div class="insight-box">
+          <div class="insight-title">Three Stages of Karmic Admonition When Habits Go Uncorrected</div>
+          <p>
+            <strong>First, material hardship:</strong> Endeavors fail to unfold as intended, wealth becomes blocked, and financial distress strikes.<br />
+            <strong>Second, bodily illness:</strong> If one fails to awaken after suffering material loss, grave sickness strikes the physical body and lays one low.<br />
+            <strong>Third, loss of a cherished life:</strong> If one still refuses to turn back after the rod of illness, karma takes away not oneself first, but <strong>the beloved person upon whom one depends most, saying, “I cannot live without this person,”</strong> inflicting piercing grief.
+          </p>
+        </div>
+
+        <h3 class="subhead">The Perpetually Unsatisfied, Gluttonous Karma of Hungry Ghosts</h3>
+        <p>
+          Those carrying ancestral or past-life karma of the hungry-ghost realm feel perpetually starved and lacking no matter how much money they earn. At times they become obsessed with eating, devouring two or three times more than others until their bodies grow bloated. Likewise, the asura realm of constant strife and rage and the sword-mountain hell of walking upon blades are not merely places we visit after death—they are <strong>worlds we manufacture every single day while alive through our own mind and actions</strong>.
+        </p>
+
+        <h3 class="subhead">“When Money Accumulates in the Hands of Someone Without Merit, It Kills Them”</h3>
+        <p>
+          At the Bogapsa temple grounds, there was a devoted kitchen laywoman who had practiced sincerely for many years. When she had no money, she used to say, “If only I had money, I would sew robes for the Great Monk and offer meals to the assembly.” Yet once small sums of twenty or thirty thousand won gradually grew into a substantial nest egg, thoughts of her struggling children made her reluctant to spend even a single ten-thousand-won bill.
+        </p>
+        <p>
+          Watching her, the Great Dharma Master grew deeply concerned—because <strong>when a large sum of money gathers around someone not supported by commensurate merit, severe illness or loss of life inevitably follows</strong>. Soon afterward, the Master summoned the kitchen laywoman and spoke firmly:
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Release all twenty million won of that money. Share it with your struggling children,<br />
+            buy nourishing food for your own body, and give generously wherever your heart wishes to make offerings.<br />
+            Wealth is ultimately identical to your own lifeforce—only when you know how to release it rather than clutch it tightly can you extend your allotted lifespan.”
+          </p>
+        </blockquote>
+
+        <p>
+          Startled into realization by those words, the laywoman—though her heart ached slightly—summoned her courage and released the money she had hoarded. Once she emptied her clenched wealth to build merit, she bypassed the impending calamity and extended her days of health and life.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 04 · The Karma of Hungry Ghosts and the Peril of Wealth Without Merit</span>
+          <span>4</span>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section class="book-page chapter" id="ch5">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Chrysanthemum Offering and Mirror of Humility">
+              <circle cx="160" cy="62" r="40" fill="var(--accent-gold)" opacity="0.12" />
+              <circle cx="160" cy="54" r="7" fill="var(--accent-gold)" opacity="0.7" />
+              <path d="M160 32V44M160 64V76M138 54H150M170 54H182M144 38L153 47M167 61L176 70M176 38L167 47M153 61L144 70" stroke="var(--accent-primary)" stroke-width="1.7" stroke-linecap="round" />
+              <line x1="160" y1="76" x2="160" y2="112" stroke="var(--accent-primary)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M160 94C148 90 142 84 140 78C149 79 156 84 160 94Z" stroke="var(--accent-gold)" stroke-width="1.4" fill="var(--bg-paper)" />
+              <path d="M104 116H216" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            </svg>
+            <div class="chapter-art-caption">Cherish your spouse and family like precious blossoms, just as you offer flowers to the Buddha</div>
+          </div>
+          <div class="chapter-label">CHAPTER 05</div>
+          <h2 class="chapter-title">The Radiance of Chrysanthemum Offerings and Living Humbly Within One's Measure</h2>
+          <p class="chapter-lead">The chrysanthemum grower's merit and household discord, seeing oneself in the mirror of a spouse's faults, and the blessing of ordinary humility</p>
+          <button class="chapter-play-btn" data-chapter="ch5" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Near Mount Yeohang, a devoted farmer who cultivates chrysanthemums brings the very first blossoms to bloom each year and offers them wholeheartedly before the Buddha. Thanks to that sincere devotion, the chrysanthemum harvest flourished and material abundance entered the household.
+        </p>
+
+        <h3 class="subhead">Cherish Your Wife and Family Like Flowers, Just as You Offer Blossoms to the Buddha</h3>
+        <p>
+          Yet once money flowed in, the husband began going out to dance halls and spending money on other women, stirring daily storms inside the home. Although the merit of offering blossoms to the Buddha brought wealth, failing to correct one's own bad habits invited domestic turmoil.
+        </p>
+        <p>
+          <strong>Had he cherished and honored his wife and family like delicate flowers with the very same devotion he showed when offering blossoms to the Buddha</strong>, his household would have been harmonious, his children blessed, and the entire family happy. The Buddha cultivated eighty forms of merit and has bestowed blessings upon sentient beings for over 2,500 years, yet we ordinary beings excel at one thing while neglecting another—which is why we must examine our lives every time we pray.
+        </p>
+
+        <h3 class="subhead">A Spouse's Faults Are Also a Mirror Reflecting What Lies Within Us</h3>
+        <p>
+          Even when a husband strays outward, a wife who remains steadfast, guards her post, and lives diligently in faithful devotion unquestionably accumulates great merit. At the same time, when a husband acts foolishly, look inward and reflect: “Because traces of desire and attachment still sit inside me as well, this pain has appeared to urge me to sever them.” Rather than searching far afield, simply <strong>look at your own reflection in the mirror</strong> and every root cause becomes clear.
+        </p>
+
+        <h3 class="subhead">If Your Measure Is One Million Won, Live Simply at One Million Won</h3>
+        <p>
+          Above all, we must continually practice <strong>humility (lowering the mind)</strong>. If one's means are at the level of one million won, one should live gratefully at that level; if one is an ordinary person, one should live simply as an ordinary person. When someone who is neither a cabinet minister's spouse nor a president's spouse puts on airs and overspends beyond their station, that excess is never a blessing—it becomes poison and transgression that one ends up drinking oneself.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “No matter how skillfully you perform a thousand or ten thousand prostrations or sit in meditation, if you fail to use your thoughts and heart rightly, it is of no avail.<br />
+            Do not live a life of clinging desperately in times of hardship only to turn your back on your teacher the moment life grows comfortable.<br />
+            Not becoming a laughingstock to others, and living with dignity as a genuine human being respected by all—that is true spiritual practice.”
+          </p>
+        </blockquote>
+
+        <p>
+          As we conclude today's Dharma assembly, I pray that every practitioner lives humbly within their true measure, governs their mind with clarity, enjoys lasting health, and attains Buddhahood.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 05 · The Radiance of Chrysanthemum Offerings and Living Humbly Within One's Measure</span>
+          <span>5</span>
+        </div>
+      </section>
+
+      <!-- Appendix -->
+      <section class="book-page chapter" id="appendix">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Temple Brahma Bell">
+              <circle cx="160" cy="70" r="46" fill="var(--accent-gold)" opacity="0.1" />
+              <path d="M150 28C150 20 170 20 170 28" stroke="var(--accent-gold)" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="160" y1="16" x2="160" y2="23" stroke="var(--accent-gold)" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M134 32C134 28 186 28 186 32L194 98C194 106 126 106 126 98L134 32Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <line x1="133" y1="46" x2="187" y2="46" stroke="var(--accent-gold)" stroke-width="1.1" opacity="0.7" />
+              <circle cx="160" cy="72" r="7" stroke="var(--accent-gold)" stroke-width="1.3" />
+              <line x1="128" y1="90" x2="192" y2="90" stroke="var(--accent-gold)" stroke-width="1.1" opacity="0.7" />
+              <path d="M110 72C105 78 105 88 110 94" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+              <path d="M210 72C215 78 215 88 210 94" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+              <path d="M104 120H216" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+            </svg>
+            <div class="chapter-art-caption">Like the clear resonance of a temple bell awakening a humble, grounded life</div>
+          </div>
+          <div class="chapter-label">APPENDIX</div>
+          <h2 class="chapter-title">Seven Core Dharma Teachings to Hold in Heart</h2>
+          <p class="chapter-lead">Essential lessons from Bogapsa on emptying the calculating mind and cultivating merit within ordinary simplicity</p>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <div class="aphorism-grid">
+          <div class="aphorism-card">
+            <div class="aphorism-num">1</div>
+            <div class="aphorism-text">
+              <strong>Hell and Heaven Are Realms Fashioned Right Now by Your Own Mind</strong>
+              <span>Only when you release competitive pride and paralyzing attachment is the karmic chain of suffering broken.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">2</div>
+            <div class="aphorism-text">
+              <strong>Hives During Prayer Are the Threshold Where Inner Toxins and Karma Surface</strong>
+              <span>Even when heat erupts like water splashed onto burning firewood, do not quit midway—complete your hundred-day vow.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">3</div>
+            <div class="aphorism-text">
+              <strong>Generosity Logged in a Mental “Record Warehouse” Is Not True Giving</strong>
+              <span>Empty out calculations of how much you gave and conditional demands so the grace of the Buddhas has room to enter.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">4</div>
+            <div class="aphorism-text">
+              <strong>When Business Slows, Pressing Down Impatience to Govern Your Mind Is Practice</strong>
+              <span>Rather than chasing profit alone, steady devotion that calms a shaken heart builds lasting fortune in work and life.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">5</div>
+            <div class="aphorism-text">
+              <strong>Wealth Hoarded Without Merit Invites Harm; Share Freely to Safeguard Life</strong>
+              <span>Before material loss or illness strikes as a warning, release clutched wealth in generosity to extend life and merit.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">6</div>
+            <div class="aphorism-text">
+              <strong>Cherish Your Family Like Flowers With the Same Devotion You Offer the Buddha</strong>
+              <span>Outward merit cannot prevent household discord if inner habits remain unchanged; treasure your closest ties first.</span>
+            </div>
+          </div>
+
+          <div class="aphorism-card">
+            <div class="aphorism-num">7</div>
+            <div class="aphorism-text">
+              <strong>Live Simply Within Your True Measure and Always Practice Humility</strong>
+              <span>Imitating others beyond your means brings poison rather than blessing; walk with gratitude, modesty, and integrity.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead" style="margin-top: 2.6rem;">Three Questions for Self-Reflection</h3>
+        <ul class="reflection-list">
+          <li>1. When I pray or make offerings before the Buddha, am I harboring a conditional ledger that demands, “Since I did this much, grant my wish”?</li>
+          <li>2. When looking at family members, neighbors, or fellow practitioners, do I grade them by my own narrow yardstick instead of feeling gratitude?</li>
+          <li>3. Rather than straining beyond my station in comparison with others, what is one humble, grateful action I can practice today within my true measure?</li>
+        </ul>
+
+        <footer class="colophon">
+          <h4>Source &amp; Edition Note</h4>
+          <p>
+            This English edition is adapted from the Gwaneum Fasting Day Dharma talk delivered by Great Dharma Master Myoilsim on September 24, 2016 (Lunar August 24, Buddhist Era 2560) at Yeohangsan Bogapsa Jindong Dharma Center, formatted for comfortable large-print reading and synchronized audio listening.<br />
+            Original Dharma Talk Video: <a href="http://www.youtube.com/watch?v=ACXFFR0Cu1I" target="_blank" rel="noopener noreferrer">Yeohangsan Bogapsa Gwaneum Fasting Day Assembly (Sept 24, 2016) — Ordinary Mind Is the Way</a>
+          </p>
+        </footer>
+
+        <div class="page-footer">
+          <span>Appendix · Seven Core Dharma Teachings to Hold in Heart</span>
+          <span>Appendix</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Audio Player Bar (links to shared ../audio/pyeong7_*.m4a tracks) -->
+  <div class="audio-bar hidden" id="audioBar" role="region" aria-label="Dharma Audiobook Player">
+    <div class="audio-bar-inner">
+      <div class="audio-controls">
+        <button class="audio-btn primary" id="audPlayPause" title="Play or Pause">▶ Listen</button>
+        <button class="audio-btn" id="audPrev" title="Previous Chapter">⏮</button>
+        <button class="audio-btn" id="audNext" title="Next Chapter">⏭</button>
+        <button class="audio-btn" id="audStop" title="Stop">⏹</button>
+        <button class="audio-btn" id="audioBarClose" title="Close Player">✕</button>
+      </div>
+      <div class="audio-status">
+        <div class="audio-status-text" id="audStatusText"><strong>Dharma Audio Ready</strong> · Original Korean 192kbps narration with paragraph sync</div>
+        <div class="audio-seek-row">
+          <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="Seek position" />
+          <span class="audio-time" id="audTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="audio-settings">
+        <select class="audio-select" id="audRate" aria-label="Playback Speed" title="Playback Speed">
+          <option value="0.85">0.85x Slow</option>
+          <option value="0.95">0.95x Calm</option>
+          <option value="1.0" selected>1.0x Normal</option>
+          <option value="1.1">1.1x Faster</option>
+          <option value="1.25">1.25x Fast</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById('progress-bar');
+    const sections = document.querySelectorAll('section.book-page');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+
+    function updateScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+      let currentId = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 140) currentId = sec.getAttribute('id');
+      });
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    let currentSize = 20;
+    function applyFontSize(size) {
+      currentSize = Math.max(15, Math.min(32, size));
+      document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
+      document.body.style.fontSize = currentSize + 'px';
+    }
+    document.getElementById('fontInc').addEventListener('click', () => applyFontSize(currentSize + 2));
+    document.getElementById('fontDec').addEventListener('click', () => applyFontSize(currentSize - 2));
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('theme-dark');
+      themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light' : 'Dark';
+    });
+
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('tocToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    tocLinks.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    (function initAudio() {
+      const TRACKS = [
+        { id: 'preface', title: 'Preface — Ordinary Mind Is the Way 7', src: '../audio/pyeong7_preface.m4a' },
+        { id: 'ch1', title: 'Chapter 01 · Inheritance of Hellish Suffering', src: '../audio/pyeong7_ch1.m4a' },
+        { id: 'ch2', title: 'Chapter 02 · The Prayer Hurdle of Hives', src: '../audio/pyeong7_ch2.m4a' },
+        { id: 'ch3', title: 'Chapter 03 · Giving Without a Mental Ledger', src: '../audio/pyeong7_ch3.m4a' },
+        { id: 'ch4', title: 'Chapter 04 · Karma of Hungry Ghosts & Wealth', src: '../audio/pyeong7_ch4.m4a' },
+        { id: 'ch5', title: 'Chapter 05 · Chrysanthemum Offerings & Humility', src: '../audio/pyeong7_ch5.m4a' },
+        { id: 'appendix', title: 'Appendix · Seven Core Dharma Teachings', src: '../audio/pyeong7_appendix.m4a' }
+      ];
+      const SYNC_TIMINGS = {"preface": [[0.0, 8.42], [8.42, 47.5], [47.5, 102.52], [102.52, 122.07]], "ch1": [[0.0, 6.74], [6.74, 17.55], [17.55, 58.22], [58.22, 64.97], [64.97, 98.2], [98.2, 131.76], [131.76, 143.1], [143.1, 170.08], [170.08, 211.58], [211.58, 231.78], [231.78, 239.67], [239.67, 270.98], [270.98, 308.98], [308.98, 332.39]], "ch2": [[0.0, 8.36], [8.36, 16.5], [16.5, 61.24], [61.24, 66.92], [66.92, 77.96], [77.96, 108.14], [108.14, 130.58], [130.58, 137.84], [137.84, 158.75], [158.75, 199.88], [199.88, 205.35], [205.35, 230.7]], "ch3": [[0.0, 9.26], [9.26, 13.84], [13.84, 45.8], [45.8, 53.49], [53.49, 73.84], [73.84, 116.92], [116.92, 121.72], [121.72, 148.51], [148.51, 165.04], [165.04, 175.59], [175.59, 192.64], [192.64, 230.35], [230.35, 263.59]], "ch4": [[0.0, 7.26], [7.26, 15.22], [15.22, 39.85], [39.85, 43.05], [43.05, 78.07], [78.07, 82.11], [82.11, 120.69], [120.69, 128.75], [128.75, 151.27], [151.27, 174.46], [174.46, 198.11], [198.11, 220.36]], "ch5": [[0.0, 7.81], [7.81, 12.78], [12.78, 29.55], [29.55, 36.76], [36.76, 60.6], [60.6, 94.4], [94.4, 99.51], [99.51, 133.86], [133.86, 139.06], [139.06, 166.83], [166.83, 195.2], [195.2, 207.08]], "appendix": [[0.0, 4.6], [4.6, 13.65], [13.65, 31.46], [31.46, 50.61], [50.61, 67.58], [67.58, 84.64], [84.64, 103.46], [103.46, 121.2], [121.2, 141.63], [141.63, 142.84], [142.84, 154.52], [154.52, 167.54], [167.54, 181.94]]};
+
+      const audioBar = document.getElementById('audioBar');
+      const audioBarToggle = document.getElementById('audioBarToggle');
+      const audioBarClose = document.getElementById('audioBarClose');
+      const playPauseBtn = document.getElementById('audPlayPause');
+      const prevBtn = document.getElementById('audPrev');
+      const nextBtn = document.getElementById('audNext');
+      const stopBtn = document.getElementById('audStop');
+      const seekInput = document.getElementById('audSeek');
+      const timeLabel = document.getElementById('audTime');
+      const rateSelect = document.getElementById('audRate');
+      const statusText = document.getElementById('audStatusText');
+
+      const audio = new Audio();
+      audio.preload = 'metadata';
+      let curIdx = 0, hasLoaded = false, isSeeking = false, activeEl = null;
+
+      function setBar(show) {
+        audioBar.classList.toggle('hidden', !show);
+        document.body.classList.toggle('audio-open', show);
+        audioBarToggle.classList.toggle('active', show);
+      }
+      audioBarToggle.addEventListener('click', () => setBar(audioBar.classList.contains('hidden')));
+      audioBarClose.addEventListener('click', () => setBar(false));
+
+      function fmt(s) {
+        if (!isFinite(s) || s < 0) return '00:00';
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+      }
+
+      TRACKS.forEach((tr, tIdx) => {
+        const sec = document.getElementById(tr.id);
+        tr.segments = [];
+        if (!sec) return;
+        const valid = Array.from(sec.querySelectorAll('.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li'))
+          .filter(n => !n.closest('.colophon') && !n.closest('.page-footer') && (n.textContent || '').trim());
+        const arr = SYNC_TIMINGS[tr.id] || [];
+        valid.forEach((node, i) => {
+          const pair = arr[i] || [0, 0];
+          tr.segments.push({ el: node, startSec: pair[0], endSec: pair[1] });
+          node.style.cursor = 'pointer';
+          node.addEventListener('dblclick', () => {
+            setBar(true);
+            if (hasLoaded && curIdx === tIdx && isFinite(audio.duration)) {
+              audio.currentTime = pair[0];
+              if (audio.paused) audio.play();
+            } else {
+              playTrack(tIdx, pair[0]);
+            }
+          });
+        });
+      });
+
+      function syncHighlight() {
+        const tr = TRACKS[curIdx];
+        if (!tr || !tr.segments.length) return;
+        const cur = audio.currentTime || 0;
+        const found = tr.segments.find(s => cur >= s.startSec && cur < s.endSec) || tr.segments[tr.segments.length - 1];
+        if (found && found.el !== activeEl) {
+          if (activeEl) activeEl.classList.remove('tts-active');
+          activeEl = found.el;
+          activeEl.classList.add('tts-active');
+        }
+      }
+
+      function updateBtns(id, playing) {
+        document.querySelectorAll('.chapter-play-btn').forEach(b => {
+          const on = b.getAttribute('data-chapter') === id && playing;
+          b.classList.toggle('playing', on);
+          b.innerHTML = on ? '<span aria-hidden="true">⏸</span> Pause Chapter' : '<span aria-hidden="true">🎧</span> Listen from This Chapter';
+        });
+      }
+
+      function playTrack(idx, seekSec) {
+        if (idx < 0) idx = 0;
+        if (idx >= TRACKS.length) { stopAll(); return; }
+        curIdx = idx;
+        hasLoaded = true;
+        const tr = TRACKS[curIdx];
+        audio.src = tr.src;
+        audio.load();
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        audio.addEventListener('loadedmetadata', function onMeta() {
+          audio.removeEventListener('loadedmetadata', onMeta);
+          if (typeof seekSec === 'number' && seekSec > 0 && seekSec < audio.duration) audio.currentTime = seekSec;
+        });
+        audio.play().then(() => {
+          playPauseBtn.textContent = '⏸ Pause';
+          statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+          updateBtns(tr.id, true);
+        }).catch(() => {});
+      }
+
+      function stopAll() {
+        audio.pause();
+        audio.currentTime = 0;
+        if (activeEl) { activeEl.classList.remove('tts-active'); activeEl = null; }
+        playPauseBtn.textContent = '▶ Listen';
+        seekInput.value = '0';
+        updateBtns(null, false);
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+          timeLabel.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+          syncHighlight();
+        }
+      });
+      audio.addEventListener('ended', () => {
+        if (curIdx < TRACKS.length - 1) playTrack(curIdx + 1, 0);
+        else stopAll();
+      });
+
+      seekInput.addEventListener('input', () => { isSeeking = true; });
+      seekInput.addEventListener('change', () => {
+        if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
+        isSeeking = false;
+      });
+      playPauseBtn.addEventListener('click', () => {
+        if (!hasLoaded) playTrack(curIdx, 0);
+        else if (audio.paused) { audio.play(); playPauseBtn.textContent = '⏸ Pause'; updateBtns(TRACKS[curIdx].id, true); }
+        else { audio.pause(); playPauseBtn.textContent = '▶ Resume'; updateBtns(TRACKS[curIdx].id, false); }
+      });
+      stopBtn.addEventListener('click', stopAll);
+      prevBtn.addEventListener('click', () => playTrack(Math.max(0, curIdx - 1), 0));
+      nextBtn.addEventListener('click', () => playTrack(Math.min(TRACKS.length - 1, curIdx + 1), 0));
+      rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
+
+      document.querySelectorAll('.chapter-play-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = TRACKS.findIndex(t => t.id === btn.getAttribute('data-chapter'));
+          if (idx === -1) return;
+          setBar(true);
+          if (hasLoaded && curIdx === idx && !audio.paused) { audio.pause(); playPauseBtn.textContent = '▶ Resume'; updateBtns(TRACKS[idx].id, false); }
+          else playTrack(idx, 0);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

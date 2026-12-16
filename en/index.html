@@ -1,595 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bogapsa Dharma Digital Library</title>
+  <title>Bogapsa Dharma Digital Library (English)</title>
   <meta name="theme-color" content="#7a3e2d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bogapsa Library" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="apple-touch-icon" href="../icons/icon-192.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #efe9de;
-      --bg-paper: #fffdf9;
-      --bg-accent: #f4ede1;
-      --bg-card-hover: #fbf6ec;
-      --text-main: #26221e;
-      --text-sub: #5c534a;
-      --text-muted: #8a7f73;
-      --accent-primary: #7a3e2d;
-      --accent-gold: #a9844f;
-      --border-soft: #e3d9c8;
+      --bg-page: #efe9de; --bg-paper: #fffdf9; --bg-accent: #f4ede1;
+      --text-main: #26221e; --text-sub: #5c534a; --text-muted: #8a7f73;
+      --accent-primary: #7a3e2d; --accent-gold: #a9844f; --border-soft: #e3d9c8;
       --shadow-soft: 0 10px 28px rgba(48, 36, 24, 0.08);
-      --shadow-hover: 0 16px 36px rgba(48, 36, 24, 0.13);
       --font-serif: 'Noto Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
     body.theme-dark {
-      --bg-page: #141210;
-      --bg-paper: #211e1b;
-      --bg-accent: #2a2622;
-      --bg-card-hover: #27231f;
-      --text-main: #e7dfd5;
-      --text-sub: #bfb4a7;
-      --text-muted: #8e8377;
-      --accent-primary: #d4896e;
-      --accent-gold: #cba870;
-      --border-soft: #3a342e;
-      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.42);
-      --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.56);
+      --bg-page: #141210; --bg-paper: #211e1b; --bg-accent: #2a2622;
+      --text-main: #e7dfd5; --text-sub: #bfb4a7; --text-muted: #8e8377;
+      --accent-primary: #d4896e; --accent-gold: #cba870; --border-soft: #3a342e;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: var(--font-serif);
-      line-height: 1.72;
-      min-height: 100vh;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
+    body { background: var(--bg-page); color: var(--text-main); font-family: var(--font-serif); line-height: 1.75; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 0.7rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-sans);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-soft);
+      padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-sans);
     }
-
-    .brand { display: flex; align-items: center; gap: 0.65rem; }
-    .brand-icon { width: 24px; height: 24px; color: var(--accent-gold); }
-    .brand-title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
-    .topbar-actions { display: flex; align-items: center; gap: 0.5rem; }
-
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; }
     .btn {
-      background: var(--bg-accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 0.45rem 0.88rem;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
+      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 7px; padding: 0.45rem 0.88rem; font-family: var(--font-sans); font-size: 0.88rem;
+      font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
     }
-
-    .btn:hover { border-color: var(--accent-gold); color: var(--accent-primary); }
-    .btn-primary {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-    .btn-primary:hover { filter: brightness(1.08); color: #fff; border-color: var(--accent-primary); }
-    .btn-disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    .hero { max-width: 1080px; margin: 2.2rem auto 1.8rem; padding: 0 1.25rem; }
+    .btn-primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .hero { max-width: 1080px; margin: 2rem auto 1.8rem; padding: 0 1.25rem; }
     .hero-card {
       background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 74%);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      box-shadow: var(--shadow-soft);
-      padding: 2.8rem 2rem 2.4rem;
-      text-align: center;
+      border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--shadow-soft);
+      padding: 2.6rem 2rem; text-align: center;
     }
-    .hero-frame {
-      border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
-      border-radius: 8px;
-      padding: 2rem 1.5rem;
-    }
-    .hero-ornament { width: 54px; height: 54px; color: var(--accent-gold); margin: 0 auto 1rem; }
-    .hero-kicker {
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      letter-spacing: 0.22em;
-      color: var(--accent-gold);
-      font-weight: 600;
-      margin-bottom: 0.55rem;
-    }
-    .hero-title {
-      font-size: clamp(1.7rem, 4vw, 2.45rem);
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.8rem;
-    }
-    .hero-desc {
-      font-size: 1.04rem;
-      color: var(--text-sub);
-      max-width: 600px;
-      margin: 0 auto 1.4rem;
-      line-height: 1.75;
-    }
-    .hero-stats {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .stat-pill {
-      background: var(--bg-accent);
-      border: 1px solid var(--border-soft);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-    }
-    .stat-pill strong { color: var(--accent-primary); }
-
-    .toolbar {
-      max-width: 1080px;
-      margin: 0 auto 1.6rem;
-      padding: 0 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-      font-family: var(--font-sans);
-    }
-    .search-box { flex: 1 1 280px; position: relative; }
-    .search-input {
-      width: 100%;
-      padding: 0.66rem 1rem 0.66rem 2.35rem;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-paper);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent-gold); }
-    .search-icon {
-      position: absolute;
-      left: 0.85rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      pointer-events: none;
-    }
-
-    .tag-filters { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-    .tag-btn {
-      background: var(--bg-paper);
-      color: var(--text-sub);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 0.32rem 0.76rem;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      font-family: var(--font-sans);
-    }
-    .tag-btn:hover, .tag-btn.active {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-
-    .shelf-section { max-width: 1080px; margin: 0 auto 3.5rem; padding: 0 1.25rem; }
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
+    .hero-kicker { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.22em; color: var(--accent-gold); font-weight: 700; margin-bottom: 0.5rem; }
+    .hero-title { font-size: clamp(1.7rem, 3.8vw, 2.4rem); font-weight: 700; margin-bottom: 0.7rem; }
+    .hero-desc { font-size: 1.02rem; color: var(--text-sub); max-width: 600px; margin: 0 auto 1.2rem; }
+    .shelf { max-width: 1080px; margin: 0 auto 3.5rem; padding: 0 1.25rem; }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
     .book-card {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 14px;
+      box-shadow: var(--shadow-soft); overflow: hidden; display: flex; flex-direction: column;
     }
-    .book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-    .book-card.is-ready {
-      border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-soft));
-    }
-
-    .book-cover-preview {
-      padding: 1.75rem 1.4rem 1.35rem;
-      background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 16%, var(--bg-paper)), var(--bg-accent) 95%);
-      border-bottom: 1px solid var(--border-soft);
-      text-align: center;
-      position: relative;
+    .book-head {
+      padding: 1.6rem 1.4rem 1.3rem; background: var(--bg-accent); border-bottom: 1px solid var(--border-soft);
+      text-align: center; position: relative;
     }
     .vol-badge {
-      position: absolute;
-      top: 0.9rem;
-      left: 1rem;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-primary);
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-      padding: 0.16rem 0.58rem;
-      border-radius: 999px;
+      position: absolute; top: 0.85rem; left: 0.95rem; font-family: var(--font-sans); font-size: 0.72rem;
+      font-weight: 700; color: var(--accent-primary); background: var(--bg-paper);
+      border: 1px solid var(--border-soft); padding: 0.14rem 0.55rem; border-radius: 999px;
     }
-    .date-badge {
-      position: absolute;
-      top: 0.9rem;
-      right: 1rem;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .date-badge { position: absolute; top: 0.85rem; right: 0.95rem; font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-muted); }
+    .new-badge {
+      display: inline-block; margin-top: 0.5rem; font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700;
+      color: #fff; background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
+      padding: 0.2rem 0.7rem; border-radius: 999px;
     }
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      margin-top: 0.55rem;
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.22rem 0.72rem;
-      border-radius: 999px;
-    }
-    .status-badge.ready {
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
-    }
-    .status-badge.soon {
-      color: var(--text-muted);
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-    }
-    .book-motif { width: 52px; height: 52px; margin: 1rem auto 0.7rem; color: var(--accent-primary); }
-    .book-card-title { font-size: 1.42rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.3rem; }
-    .book-card-temple { font-family: var(--font-sans); font-size: 0.78rem; color: var(--accent-gold); font-weight: 500; }
-
-    .book-card-body { padding: 1.3rem 1.45rem 1.45rem; display: flex; flex-direction: column; flex: 1; }
-    .book-card-subtitle { font-size: 0.98rem; color: var(--text-sub); margin-bottom: 1.1rem; line-height: 1.65; }
-    .chapter-pills { display: flex; flex-wrap: wrap; gap: 0.36rem; margin-bottom: 1.25rem; font-family: var(--font-sans); }
-    .chapter-pill {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--bg-accent);
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      padding: 0.14rem 0.48rem;
-    }
-    .book-card-footer {
-      margin-top: auto;
-      padding-top: 1rem;
-      border-top: 1px dashed var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    footer.site-footer {
-      text-align: center;
-      padding: 1.6rem 1rem 2.4rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-soft);
-    }
-
-    @media (max-width: 640px) {
-      .hero-card { padding: 1.8rem 1.1rem; }
-      .hero-frame { padding: 1.4rem 1rem; }
-      .book-grid { grid-template-columns: 1fr; }
-    }
+    .book-title { font-size: 1.38rem; font-weight: 700; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+    .book-temple { font-family: var(--font-sans); font-size: 0.78rem; color: var(--accent-gold); }
+    .book-body { padding: 1.3rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+    .book-sub { font-size: 0.98rem; color: var(--text-sub); margin-bottom: 1.2rem; }
+    .book-foot { margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border-soft); display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    footer { text-align: center; padding: 1.6rem 1rem 2.4rem; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <svg class="brand-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M32 10C26 20 26 32 32 42C38 32 38 20 32 10Z" />
-        <path d="M32 42C22 36 14 28 12 18C20 20 28 28 32 42Z" />
-        <path d="M32 42C42 36 50 28 52 18C44 20 36 28 32 42Z" />
-        <path d="M18 49H46" />
-      </svg>
-      <span class="brand-title">Bogapsa Dharma Library</span>
-    </div>
-    <div class="topbar-actions">
-      <a class="btn" href="../index.html" title="한국어 서재로 이동">🌐 한국어</a>
+    <span class="brand-title">Bogapsa Dharma Digital Library</span>
+    <div style="display:flex; gap:0.5rem;">
+      <a class="btn" href="../index.html">🇰🇷 한국어 서재</a>
       <button class="btn" id="themeToggle" type="button">Dark Mode</button>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-card">
-      <div class="hero-frame">
-        <svg class="hero-ornament" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="40" cy="40" r="34" stroke-dasharray="3 4" opacity="0.45" />
-          <path d="M40 14C33 26 33 40 40 52C47 40 47 26 40 14Z" />
-          <path d="M40 52C28 45 19 36 16 24C26 26 35 35 40 52Z" />
-          <path d="M40 52C52 45 61 36 64 24C54 26 45 35 40 52Z" />
-          <path d="M22 59H58" />
-          <path d="M30 65H50" />
-        </svg>
-        <div class="hero-kicker">YEOHANGSAN BOGAPSA TEMPLE · ENGLISH EDITION</div>
-        <h1 class="hero-title">Bogapsa Dharma Digital Library</h1>
-        <p class="hero-desc">
-          Living Dharma talks delivered on Avalokiteshvara Observance Days at Bogapsa Temple, crafted into large-print digital books. (English audio narration coming soon.)
-        </p>
-        <div class="hero-stats">
-          <span class="stat-pill"><strong>8</strong> English Volumes Available</span>
-          <span class="stat-pill">Large Print · Dark Mode · A4 Print · 🎧 Audio Coming Soon</span>
-        </div>
-      </div>
+      <div class="hero-kicker">BOGAPSA DHARMA DIGITAL LIBRARY</div>
+      <h1 class="hero-title">Yeohangsan Bogapsa Dharma Anthology</h1>
+      <p class="hero-desc">
+        English editions of Great Dharma Master Myoilsim's Gwaneum Fasting Day discourses, arranged for clear large-print reading and audio listening.
+      </p>
     </div>
   </section>
 
-  <section class="toolbar">
-    <div class="search-box">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input class="search-input" id="searchInput" type="search" placeholder="Search by title, theme, or keyword..." aria-label="Search Dharma books" />
-    </div>
-    <div class="tag-filters" id="tagFilters"></div>
-  </section>
-
-  <main class="shelf-section">
+  <main class="shelf">
     <div class="book-grid" id="bookGrid"></div>
   </main>
 
-  <footer class="site-footer">
-    Yeohangsan Bogapsa Dharma Digital Library · Letting go of burdens and turning inward in quiet practice
-  </footer>
+  <footer>Yeohangsan Bogapsa Digital Dharma Library · Volumes 1–9</footer>
 
   <script>
-    const BOOKS = [
-      {
-        vol: 'Vol. 1',
-        title: 'The Danger of Attachment',
-        temple: 'Bogapsa Temple · Avalokiteshvara Day',
-        date: '2023.09.08',
-        file: 'vol1_the_danger_of_attachment.html',
-        youtube: 'http://www.youtube.com/watch?v=48Toy5KsDTc',
-        motif: 'lotus',
-        ready: true,
-        subtitle: 'A single unlet-go attachment shakes the boundary between life and death, while a single quiet mind turning inward creates the greatest merit.',
-        tags: ['Attachment', 'Compassion', 'Merit', 'Vow']
-      },
-      {
-        vol: 'Vol. 2',
-        title: 'The Karma of Binding Oneself',
-        temple: 'Yeohangsan Bogapsa Temple',
-        date: '2023.10.08',
-        file: 'vol2_the_karma_of_binding_oneself.html',
-        youtube: 'http://www.youtube.com/watch?v=0iF52hDBV5U',
-        motif: 'enso',
-        ready: true,
-        subtitle: 'Both good and ill return to the one who creates them. Putting down audacity and returning to humility on the path of practice.',
-        tags: ['Karma', 'Humility', 'Hwadu']
-      },
-      {
-        vol: 'Vol. 3',
-        title: 'Ordinary Mind Is the Way',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.04.01',
-        file: 'vol3_ordinary_mind_is_the_way.html',
-        youtube: 'http://www.youtube.com/watch?v=niS7_KQJamk',
-        motif: 'wheel',
-        ready: true,
-        subtitle: 'More fearsome than birth and death is our own habit. When daily fundamentals are set straight, the Way and happiness open.',
-        tags: ['OrdinaryMind', 'Habit', 'Repentance']
-      },
-      {
-        vol: 'Vol. 4',
-        title: 'Ordinary Mind Is the Way 2',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.04.30',
-        file: 'vol4_ordinary_mind_is_the_way_2.html',
-        youtube: 'http://www.youtube.com/watch?v=VHEddsL0FHQ',
-        motif: 'lotus',
-        ready: true,
-        subtitle: 'Your present action is your past life, and stubborn sensory attachment is the heavenly demon. Subduing habit opens the eye of the Buddha.',
-        tags: ['OrdinaryMind', 'Prayer', 'Avalokiteshvara']
-      },
-      {
-        vol: 'Vol. 5',
-        title: 'Ordinary Mind Is the Way 3',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.05.30',
-        file: 'vol5_ordinary_mind_is_the_way_3.html',
-        youtube: 'http://www.youtube.com/watch?v=b6a5Fct1OAI',
-        motif: 'enso',
-        ready: true,
-        subtitle: 'Clinging to being right becomes poison; binding oneself is worldliness. Dissolving karma through the Bodhicitta hwadu and wholehearted work.',
-        tags: ['OrdinaryMind', 'Bodhicitta', 'Repentance']
-      },
-      {
-        vol: 'Vol. 6',
-        title: 'Ordinary Mind Is the Way 4',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.06.28',
-        file: 'vol6_ordinary_mind_is_the_way_4.html',
-        youtube: 'http://www.youtube.com/watch?v=G3XW1v5LGAg',
-        motif: 'wheel',
-        ready: true,
-        subtitle: 'Good posture with a fragile mind falls in the slightest wind. Leaving warmth behind wherever you pass and tending your own true household.',
-        tags: ['OrdinaryMind', 'TrueNature', 'Vow']
-      },
-      {
-        vol: 'Vol. 7',
-        title: 'Ordinary Mind Is the Way 5',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.07.27',
-        file: 'vol7_ordinary_mind_is_the_way_5.html',
-        youtube: 'http://www.youtube.com/watch?v=4Bax-O_JnOU',
-        motif: 'lotus',
-        ready: true,
-        subtitle: 'Refusing to lose and forced endurance sharpen a blade against oneself; resting the mind and practicing filial piety open the gate of cause and effect.',
-        tags: ['OrdinaryMind', 'Karma', 'FilialPiety', 'Meditation']
-      },
-      {
-        vol: 'Vol. 8',
-        title: 'Ordinary Mind Is the Way 6',
-        temple: 'Bogapsa Jindong Dharma Center',
-        date: '2016.08.26',
-        file: 'vol8_ordinary_mind_is_the_way_6.html',
-        youtube: 'http://www.youtube.com/watch?v=hU3nrZvVBgw',
-        motif: 'enso',
-        ready: true,
-        subtitle: 'Rebuilding the shattered Six Sense Gates with the Buddha\'s words, and breaking the shadow of the false self to awaken the clear True Self.',
-        tags: ['OrdinaryMind', 'SixSenses', 'TrueSelf', 'Karma']
-      }
-    ];
+    const BOOKS = [{"vol": "Volume 1", "title": "The Danger of Attachment", "temple": "Bogapsa Gwaneum Fasting Day Assembly", "date": "2023.09.08", "file": "vol1_the_danger_of_attachment.html", "koFile": "../집착의_무서움_보갑사_법문집-v10.html", "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc", "subtitle": "A single unyielding attachment shakes the boundary between life and death, while a single quiet moment of self-reflection builds the greatest merit."}, {"vol": "Volume 2", "title": "The Karma of Binding Oneself", "temple": "Yeohangsan Bogapsa Gwaneum Fasting Day", "date": "2023.10.08", "file": "vol2_the_karma_of_binding_oneself.html", "koFile": "../자승자박의_업_보갑사_법문집-v8.html", "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U", "subtitle": "Both good and ill are created and received by oneself. Letting go of arrogance and returning to humility is the true path of practice."}, {"vol": "Volume 3", "title": "Ordinary Mind Is the Way", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.01", "file": "vol3_ordinary_mind_is_the_way.html", "koFile": "../평상심이_도다_보갑사_법문집-v3.html", "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk", "subtitle": "More fearsome than life and death are our daily habits. Establishing the basics of daily life and governing habits opens the Way and happiness."}, {"vol": "Volume 4", "title": "Ordinary Mind Is the Way 2", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.30", "file": "vol4_ordinary_mind_is_the_way_2.html", "koFile": "../평상심이_도다_2_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ", "subtitle": "Our present actions become our past karma, and sensory stubbornness is Mara. Subduing habits and purifying daily traces opens the Buddha's eye."}, {"vol": "Volume 5", "title": "Ordinary Mind Is the Way 3", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.05.30", "file": "vol5_ordinary_mind_is_the_way_3.html", "koFile": "../평상심이_도다_3_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI", "subtitle": "Insisting 'I am right' turns into poison; self-binding attachment is worldly bondage. Reflect with bodhicitta and dissolve karma through single-minded prayer."}, {"vol": "Volume 6", "title": "Ordinary Mind Is the Way 4", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.06.28", "file": "vol6_ordinary_mind_is_the_way_4.html", "koFile": "../평상심이_도다_4_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg", "subtitle": "Leaving fragrance wherever we pass and tending our own inner household with single-hearted devotion."}, {"vol": "Volume 7", "title": "Ordinary Mind Is the Way 5", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.07.27", "file": "vol7_ordinary_mind_is_the_way_5.html", "koFile": "../평상심이_도다_5_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU", "subtitle": "A competitive heart and forced endurance bind oneself; resting the mind and cultivating filial piety and merit open the gate of cause and effect."}, {"vol": "Volume 8", "title": "Ordinary Mind Is the Way 6", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.08.26", "file": "vol8_ordinary_mind_is_the_way_6.html", "koFile": "../평상심이_도다_6_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw", "subtitle": "Rebuilding the six sense-gates through the Buddha's words and shattering the false shadow-self to awaken the true self."}, {"vol": "Volume 9", "title": "Ordinary Mind Is the Way 7", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.09.24", "updated": "2026.12.16", "file": "vol9_ordinary_mind_is_the_way_7.html", "koFile": "../평상심이_도다_7_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I", "subtitle": "Hell and Pure Land are shaped right now by our mind and habits. Empty calculating generosity and live humbly within your true measure."}];
+    const grid = document.getElementById('bookGrid');
+    grid.innerHTML = [...BOOKS].reverse().map(b => `
+      <article class="book-card">
+        <div class="book-head">
+          <span class="vol-badge">${b.vol}</span>
+          <span class="date-badge">${b.date}</span>
+          <h2 class="book-title">${b.title}</h2>
+          <div class="book-temple">${b.temple}</div>
+          ${b.updated ? `<div class="new-badge">✨ Newly Added · ${b.updated}</div>` : ''}
+        </div>
+        <div class="book-body">
+          <p class="book-sub">${b.subtitle}</p>
+          <div class="book-foot">
+            <a class="btn btn-primary" href="${b.file}">📖 Read Anthology</a>
+            <a class="btn" href="${b.koFile}">🇰🇷 한국어</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
 
-    const MOTIFS = {
-      lotus: `<svg class="book-motif" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M40 14C33 26 33 40 40 52C47 40 47 26 40 14Z" />
-        <path d="M40 52C28 45 19 36 16 24C26 26 35 35 40 52Z" />
-        <path d="M40 52C52 45 61 36 64 24C54 26 45 35 40 52Z" />
-        <path d="M22 59H58" />
-      </svg>`,
-      enso: `<svg class="book-motif" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M40 12C57 12 68 24 68 40C68 56 56 68 40 68C24 68 12 56 12 40C12 26 21 15 34 12.6" />
-        <path d="M40 24C35 33 35 43 40 52C45 43 45 33 40 24Z" stroke-width="1.4" />
-        <path d="M28 57H52" stroke-width="1.3" />
-      </svg>`,
-      wheel: `<svg class="book-motif" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <circle cx="40" cy="40" r="24" />
-        <circle cx="40" cy="40" r="6" />
-        <line x1="40" y1="16" x2="40" y2="34" />
-        <line x1="40" y1="46" x2="40" y2="64" />
-        <line x1="16" y1="40" x2="34" y2="40" />
-        <line x1="46" y1="40" x2="64" y2="40" />
-      </svg>`
-    };
-
-    let activeTag = 'All';
-    const bookGrid = document.getElementById('bookGrid');
-    const tagFilters = document.getElementById('tagFilters');
-    const searchInput = document.getElementById('searchInput');
-
-    function renderTags() {
-      const set = new Set(['All']);
-      BOOKS.forEach(b => (b.tags || []).forEach(t => set.add(t)));
-      tagFilters.innerHTML = '';
-      set.forEach(tag => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tag-btn' + (tag === activeTag ? ' active' : '');
-        btn.textContent = tag === 'All' ? 'All' : '#' + tag;
-        btn.addEventListener('click', () => {
-          activeTag = tag;
-          renderTags();
-          renderBooks();
-        });
-        tagFilters.appendChild(btn);
-      });
-    }
-
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function renderBooks() {
-      const q = (searchInput.value || '').trim().toLowerCase();
-      const list = BOOKS.filter(b => {
-        const okTag = activeTag === 'All' || (b.tags || []).includes(activeTag);
-        const hay = [b.title, b.subtitle, b.temple, b.date, ...(b.tags || [])].join(' ').toLowerCase();
-        return okTag && (!q || hay.includes(q));
-      });
-      if (!list.length) {
-        bookGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);font-family:var(--font-sans);">No matching Dharma books found.</div>';
-        return;
-      }
-      bookGrid.innerHTML = list.map(b => {
-        const badge = b.ready
-          ? '<div class="status-badge ready">🎧 Audio Coming Soon</div>'
-          : '<div class="status-badge soon">Translation Coming Soon</div>';
-        const openBtn = b.ready
-          ? `<a class="btn btn-primary" href="${esc(b.file)}">📖 Read Book</a>`
-          : `<span class="btn btn-disabled">📖 Coming Soon</span>`;
-        const ytBtn = b.youtube
-          ? `<a class="btn" href="${esc(b.youtube)}" target="_blank" rel="noopener noreferrer">▶ Original Video</a>`
-          : '';
-        return `
-          <article class="book-card${b.ready ? ' is-ready' : ''}">
-            <div class="book-cover-preview">
-              <span class="vol-badge">${esc(b.vol)}</span>
-              <span class="date-badge">${esc(b.date)}</span>
-              ${MOTIFS[b.motif] || MOTIFS.lotus}
-              <h2 class="book-card-title">${esc(b.title)}</h2>
-              <div class="book-card-temple">${esc(b.temple)}</div>
-              ${badge}
-            </div>
-            <div class="book-card-body">
-              <p class="book-card-subtitle">${esc(b.subtitle)}</p>
-              <div class="chapter-pills">${(b.tags || []).map(t => `<span class="chapter-pill">#${esc(t)}</span>`).join('')}</div>
-              <div class="book-card-footer">
-                ${openBtn}
-                ${ytBtn}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    searchInput.addEventListener('input', renderBooks);
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('theme-dark');
       themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light Mode' : 'Dark Mode';
     });
-
-    renderTags();
-    renderBooks();
   </script>
 </body>
 </html>
