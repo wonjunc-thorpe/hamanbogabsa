@@ -2164,7 +2164,7 @@
       if (bgmVolumeInput) bgmVolumeInput.addEventListener('input', () => TempleBGM.updateVolume());
 
       const audio = new Audio();
-      audio.preload = 'metadata';
+      audio.preload = 'auto';
 
       let currentTrackIdx = 0;
       let hasLoadedTrack = false;
@@ -2502,7 +2502,7 @@
         if (audio.paused || audio.ended || !audio.src) return;
         if (_recoveryRetries >= _MAX_RETRIES) return;
         if (_recoveryTimer) clearTimeout(_recoveryTimer);
-        const delayMs = 2000 + _recoveryRetries * 1500;
+        const delayMs = 800 + _recoveryRetries * 900;
         _recoveryTimer = setTimeout(() => {
           if (audio.paused || audio.ended || !audio.src) return;
           if (audio.readyState >= 3 && !audio.error) {

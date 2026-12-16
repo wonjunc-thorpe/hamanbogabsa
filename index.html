@@ -1294,7 +1294,7 @@
     </div>
   </section>
 
-  <main class="shelf-section"><main class="shelf-section">
+  <main class="shelf-section">
     <div class="book-grid" id="bookGrid"></div>
   </main>
 
@@ -1723,7 +1723,6 @@ bookCount.textContent = String(books.length);
 
     // Mobile Bottom Navigation
     const navHome = document.getElementById('navHome');
-    const navSearch = document.getElementById('navSearch');
     const navInstall = document.getElementById('navInstall');
     const navTheme = document.getElementById('navTheme');
 
@@ -1761,7 +1760,7 @@ bookCount.textContent = String(books.length);
       const openBookLink = document.getElementById('libOpenBook');
 
       const audio = new Audio();
-      audio.preload = 'metadata';
+      audio.preload = 'auto';
 
       let curIdx = 0;
       let hasLoaded = false;
@@ -1966,7 +1965,7 @@ bookCount.textContent = String(books.length);
         if (audio.paused || audio.ended || !audio.src) return;
         if (_recoveryRetries >= _MAX_RETRIES) return;
         if (_recoveryTimer) clearTimeout(_recoveryTimer);
-        const delayMs = 2000 + _recoveryRetries * 1500;
+        const delayMs = 800 + _recoveryRetries * 900;
         _recoveryTimer = setTimeout(() => {
           if (audio.paused || audio.ended || !audio.src) return;
           if (audio.readyState >= 3 && !audio.error) {
