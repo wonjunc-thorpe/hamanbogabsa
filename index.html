@@ -1779,15 +1779,11 @@ bookCount.textContent = String(books.length);
         if (!nextTr || !nextTr.src) return;
         preloadingIdx = nextIdx;
         fetch(nextTr.src)
-          .then(r => (r.ok ? r.blob() : null))
-          .then(blob => {
-            if (!blob || preloadingIdx !== nextIdx) return;
-            if (preloadedBlobUrl) {
-              try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
+          .then(r => {
+            if (preloadingIdx === nextIdx) {
+              preloadedIdx = nextIdx;
+              preloadingIdx = -1;
             }
-            preloadedBlobUrl = URL.createObjectURL(blob);
-            preloadedIdx = nextIdx;
-            preloadingIdx = -1;
           })
           .catch(() => {
             if (preloadingIdx === nextIdx) preloadingIdx = -1;
@@ -1861,10 +1857,25 @@ bookCount.textContent = String(books.length);
               artist: tr.vol + ' ' + tr.bookTitle,
               album: '여항산 보갑사 법문 서재'
             });
-            navigator.mediaSession.setActionHandler('play', () => audio.play());
-            navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+            navigator.mediaSession.setActionHandler('play', () => {
+              wantPlaying = true;
+              audio.play().catch(() => {});
+            });
+            navigator.mediaSession.setActionHandler('pause', () => {
+              wantPlaying = false;
+              audio.pause();
+            });
             navigator.mediaSession.setActionHandler('previoustrack', () => playGlobal(Math.max(0, curIdx - 1), 0));
             navigator.mediaSession.setActionHandler('nexttrack', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
+            if (typeof navigator.mediaSession.setActionHandler === 'function') {
+              try {
+                navigator.mediaSession.setActionHandler('seekto', (details) => {
+                  if (details && typeof details.seekTime === 'number' && isFinite(audio.duration)) {
+                    audio.currentTime = Math.max(0, Math.min(audio.duration, details.seekTime));
+                  }
+                });
+              } catch (e) {}
+            }
           } catch (e) {}
         }
       }
@@ -1883,11 +1894,7 @@ bookCount.textContent = String(books.length);
         wantPlaying = true;
         pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
         showBar(true);
-        if (preloadedIdx === idx && preloadedBlobUrl) {
-          audio.src = preloadedBlobUrl;
-        } else {
-          audio.src = tr.src;
-        }
+        audio.src = tr.src;
         audio.load();
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         openBookLink.href = tr.file + '?resume=1';
@@ -1968,10 +1975,21 @@ bookCount.textContent = String(books.length);
         if (curIdx < ALL_TRACKS.length - 1) {
           playGlobal(curIdx + 1, 0);
         } else {
+          wantPlaying = false;
           playPauseBtn.textContent = '▶ 듣기';
           titleEl.innerHTML = '<strong>서재 전체 9권 낭독 완료</strong>';
         }
       });
+
+      // 화면이 꺼진 상태에서도 재생 의도(wantPlaying)가 켜져 있으면 주기적으로 재생 상태 확인
+      setInterval(() => {
+        if (wantPlaying && !audio.ended && audio.paused && audio.src) {
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+          }
+          audio.play().catch(() => {});
+        }
+      }, 2500);
 
       // ===== Network Stall & Error Auto-Recovery =====
       let _recoveryTimer = null;
@@ -2311,6 +2329,23 @@ bookCount.textContent = String(books.length);
               audio.play().catch(() => {});
             }
           }
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        saveGlobalResume(true);
+        if (wantPlaying && !audio.ended) {
+          setTimeout(() => {
+            if (wantPlaying && !audio.ended && audio.paused) {
+              audio.play().catch(() => {});
+            }
+          }, 200);
+        }
+      });
+
+      window.addEventListener('resume', () => {
+        if (wantPlaying && !audio.ended && audio.paused) {
+          audio.play().catch(() => {});
         }
       });
 
