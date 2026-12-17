@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v29';
+const CACHE_NAME = 'bogapsa-app-v30';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,29 +29,37 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS.map((u) => encodeURI(u))))
+      .then((cache) =>
+        Promise.allSettled(
+          CORE_ASSETS.map((u) =>
+            fetch(encodeURI(u), { cache: 'no-cache' })
+              .then((resp) => (resp && resp.ok ? cache.put(encodeURI(u), resp) : null))
+              .catch(() => null)
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.pathname.endsWith('.wav') || url.pathname.endsWith('.mp3') || url.pathname.endsWith('.m4a')) {
+  const pathLower = url.pathname.toLowerCase();
+  if (pathLower.endsWith('.wav') || pathLower.endsWith('.mp3') || pathLower.endsWith('.m4a')) {
     return;
   }
-  // Network-first for HTML/JSON so GitHub Pages updates appear immediately on mobile
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json')) {
+  if (event.request.mode === 'navigate' || pathLower.endsWith('.html') || pathLower.endsWith('.json')) {
     event.respondWith(
-      fetch(event.request).then((resp) => {
+      fetch(event.request, { cache: 'no-cache' }).then((resp) => {
         if (resp && resp.status === 200) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
