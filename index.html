@@ -1759,14 +1759,19 @@ bookCount.textContent = String(books.length);
       const rateSelect = document.getElementById('libRate');
       const openBookLink = document.getElementById('libOpenBook');
 
-      const audio = new Audio();
+      const audio = document.createElement('audio');
       audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
 
       let curIdx = 0;
       let hasLoaded = false;
       let isSeeking = false;
       let pendingSeek = null;
       let lastSaveTs = 0;
+      let _lastPosStateTs = 0;
       let wantPlaying = false;
       let preloadedIdx = -1;
       let preloadedBlobUrl = null;
@@ -1855,7 +1860,8 @@ bookCount.textContent = String(books.length);
             navigator.mediaSession.metadata = new MediaMetadata({
               title: tr.title,
               artist: tr.vol + ' ' + tr.bookTitle,
-              album: '여항산 보갑사 법문 서재'
+              album: '여항산 보갑사 법문 서재',
+              artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
             });
             navigator.mediaSession.setActionHandler('play', () => {
               wantPlaying = true;
@@ -1895,7 +1901,6 @@ bookCount.textContent = String(books.length);
         pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
         showBar(true);
         audio.src = tr.src;
-        audio.load();
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         openBookLink.href = tr.file + '?resume=1';
         titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
@@ -1908,7 +1913,7 @@ bookCount.textContent = String(books.length);
         if (p && typeof p.then === 'function') {
           p.then(() => {
             playPauseBtn.textContent = '⏸ 일시정지';
-            if (curIdx < ALL_TRACKS.length - 1) preloadNextGlobal(curIdx + 1);
+            // 동시 대역폭 경합 방지를 위해 트랙 시작 시 선다운로드 생략
           }).catch(() => {
             if (wantPlaying) {
               audio.addEventListener('canplay', function retryOnce() {
@@ -1934,7 +1939,9 @@ bookCount.textContent = String(books.length);
           seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
           timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
           saveGlobalResume(false);
-          if ('mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          const _nowMs = Date.now();
+          if (_nowMs - _lastPosStateTs >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+            _lastPosStateTs = _nowMs;
             try {
               navigator.mediaSession.setPositionState({
                 duration: audio.duration,
@@ -1943,27 +1950,23 @@ bookCount.textContent = String(books.length);
               });
             } catch (e) {}
           }
-          if (curIdx < ALL_TRACKS.length - 1 && (audio.duration - audio.currentTime) <= 25) {
-            preloadNextGlobal(curIdx + 1);
-          }
+
         }
       });
 
       audio.addEventListener('pause', () => {
-        if (wantPlaying && !audio.ended) {
-          setTimeout(() => {
-            if (wantPlaying && !audio.ended && audio.paused) {
-              audio.play().catch(() => {});
-            }
-          }, 350);
-          return;
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
         }
-        if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
         playPauseBtn.textContent = '▶ 이어듣기';
         saveGlobalResume(true);
       });
 
       audio.addEventListener('play', () => {
+        wantPlaying = true;
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+        }
         playPauseBtn.textContent = '⏸ 일시정지';
       });
 
@@ -1981,64 +1984,46 @@ bookCount.textContent = String(books.length);
         }
       });
 
-      // 화면이 꺼진 상태에서도 재생 의도(wantPlaying)가 켜져 있으면 주기적으로 재생 상태 확인
-      setInterval(() => {
-        if (wantPlaying && !audio.ended && audio.paused && audio.src) {
-          if ('mediaSession' in navigator) {
-            try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
-          }
-          audio.play().catch(() => {});
-        }
-      }, 2500);
-
-      // ===== Network Stall & Error Auto-Recovery =====
+      // ===== Safe Error-Only Recovery (버퍼링 waiting/stalled 시 audio.load()로 스트림을 끊지 않음) =====
       let _recoveryTimer = null;
       let _recoveryRetries = 0;
       const _MAX_RETRIES = 3;
 
-      function _scheduleRecovery(reason) {
-        if (audio.paused || audio.ended || !audio.src) return;
+      function _scheduleErrorRecovery() {
+        if (!wantPlaying || audio.ended || !audio.src) return;
         if (_recoveryRetries >= _MAX_RETRIES) return;
         if (_recoveryTimer) clearTimeout(_recoveryTimer);
-        const delayMs = 800 + _recoveryRetries * 900;
+        const delayMs = 2000 + _recoveryRetries * 2000;
         _recoveryTimer = setTimeout(() => {
-          if (audio.paused || audio.ended || !audio.src) return;
-          if (audio.readyState >= 3 && !audio.error) {
+          if (!wantPlaying || audio.ended || !audio.src) return;
+          if (!audio.error && !audio.paused) {
             _recoveryRetries = 0;
             return;
           }
           _recoveryRetries++;
           const resumePos = isFinite(audio.currentTime) ? audio.currentTime : 0;
-          const curSrc = audio.src;
+          const tr = ALL_TRACKS[curIdx];
+          if (!tr) return;
           const curRate = audio.playbackRate || 1.0;
           try {
-            audio.src = curSrc;
-            audio.load();
-            const onReady = () => {
-              audio.removeEventListener('canplay', onReady);
-              if (resumePos > 0.5 && isFinite(audio.duration) && resumePos < audio.duration - 1) {
-                try { audio.currentTime = resumePos; } catch (e) {}
-              }
-              audio.playbackRate = curRate;
-              audio.play().catch(() => {});
-            };
-            audio.addEventListener('canplay', onReady, { once: true });
+            pendingSeek = resumePos > 0.5 ? resumePos : null;
+            audio.src = tr.src;
+            audio.playbackRate = curRate;
+            audio.play().catch(() => {});
           } catch (e) {}
         }, delayMs);
       }
 
-      audio.addEventListener('stalled', () => _scheduleRecovery('stalled'));
-      audio.addEventListener('waiting', () => _scheduleRecovery('waiting'));
       audio.addEventListener('error', () => {
-        if (audio.src && !audio.ended) _scheduleRecovery('error');
+        if (audio.src && !audio.ended) _scheduleErrorRecovery();
       });
       audio.addEventListener('playing', () => {
         _recoveryRetries = 0;
         if (_recoveryTimer) { clearTimeout(_recoveryTimer); _recoveryTimer = null; }
       });
       window.addEventListener('online', () => {
-        if (!audio.paused && !audio.ended && audio.readyState < 3) {
-          _scheduleRecovery('online');
+        if (wantPlaying && !audio.ended && (audio.error || (audio.paused && audio.readyState < 2))) {
+          _scheduleErrorRecovery();
         }
       });
 
@@ -2073,6 +2058,7 @@ bookCount.textContent = String(books.length);
         if (!hasLoaded) {
           playGlobal(curIdx, 0);
         } else if (audio.paused) {
+          wantPlaying = true;
           audio.play().catch(() => {});
         } else {
           wantPlaying = false;
@@ -2083,6 +2069,7 @@ bookCount.textContent = String(books.length);
       prevBtn.addEventListener('click', () => playGlobal(Math.max(0, curIdx - 1), 0));
       nextBtn.addEventListener('click', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
       stopBtn.addEventListener('click', () => {
+        wantPlaying = false;
         saveGlobalResume(true);
         audio.pause();
         audio.currentTime = 0;
@@ -2090,6 +2077,7 @@ bookCount.textContent = String(books.length);
         playPauseBtn.textContent = '▶ 듣기';
       });
       closeBtn.addEventListener('click', () => {
+        wantPlaying = false;
         saveGlobalResume(true);
         audio.pause();
         showBar(false);
@@ -2181,7 +2169,7 @@ bookCount.textContent = String(books.length);
       }
 
       function triggerSleepStop() {
-        saveGlobalResume(true); audio.pause(); playPauseBtn.textContent = '▶ 이어듣기';
+        wantPlaying = false; saveGlobalResume(true); audio.pause(); playPauseBtn.textContent = '▶ 이어듣기';
         clearSleepTimer(true);
       }
 
@@ -2307,45 +2295,12 @@ bookCount.textContent = String(books.length);
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
-          if (wantPlaying && !audio.ended) {
-            if ('mediaSession' in navigator) {
-              try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
-            }
-            if (audio.paused) {
-              setTimeout(() => {
-                if (wantPlaying && !audio.ended && audio.paused) {
-                  audio.play().catch(() => {});
-                }
-              }, 250);
-            }
-          }
-        } else if (document.visibilityState === 'visible') {
+        if (document.visibilityState === 'visible') {
           if (audio.paused && !wantPlaying) {
             resetAppStateOnReenter();
           } else {
             refreshResumeCard();
-            if (wantPlaying && !audio.ended && audio.paused) {
-              audio.play().catch(() => {});
-            }
           }
-        }
-      });
-
-      window.addEventListener('pagehide', () => {
-        saveGlobalResume(true);
-        if (wantPlaying && !audio.ended) {
-          setTimeout(() => {
-            if (wantPlaying && !audio.ended && audio.paused) {
-              audio.play().catch(() => {});
-            }
-          }, 200);
-        }
-      });
-
-      window.addEventListener('resume', () => {
-        if (wantPlaying && !audio.ended && audio.paused) {
-          audio.play().catch(() => {});
         }
       });
 
