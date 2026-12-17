@@ -1,0 +1,68 @@
+name: Auto-Merge Chapter Audio
+
+on:
+  push:
+    paths:
+      - 'audio/**'
+      - '!audio/merged/**'
+      - 'en/audio/**'
+      - '!en/audio/merged/**'
+      - 'scripts/merge_audio.py'
+      - '.github/workflows/merge-audio.yml'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: 'Force re-merge all volumes (even unchanged ones)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: merge-audio
+  cancel-in-progress: false
+
+jobs:
+  merge-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Merge split audio tracks into single per-volume M4A files
+        run: |
+          if [ "${{ github.event.inputs.force_rebuild }}" = "true" ]; then
+            python3 scripts/merge_audio.py --force
+          else
+            python3 scripts/merge_audio.py
+          fi
+
+      - name: Commit and push merged audio & chapter manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d "audio/merged" ]; then
+            git add -A audio/merged
+          fi
+          if [ -d "en/audio/merged" ]; then
+            git add -A en/audio/merged
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No merged audio changes to commit."
+            exit 0
+          fi
+
+          git commit -m "Auto-merge volume audio files and update chapters.json [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
