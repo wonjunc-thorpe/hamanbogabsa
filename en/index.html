@@ -27,63 +27,65 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg-page); color: var(--text-main); font-family: var(--font-serif); line-height: 1.75; }
-    .topbar {
-      position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
-      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-soft);
-      padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-sans);
-    }
+    body.lib-audio-open { padding-bottom: 122px; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg-paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-soft); padding: 0.7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-family: var(--font-sans); }
     .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; }
-    .btn {
-      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
-      border-radius: 7px; padding: 0.45rem 0.88rem; font-family: var(--font-sans); font-size: 0.88rem;
-      font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem;
-    }
+    .btn { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.44rem 0.84rem; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.32rem; }
+    .btn:hover { border-color: var(--accent-gold); color: var(--accent-primary); }
     .btn-primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
-    .hero { max-width: 1080px; margin: 2rem auto 1.8rem; padding: 0 1.25rem; }
-    .hero-card {
-      background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 74%);
-      border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--shadow-soft);
-      padding: 2.6rem 2rem; text-align: center;
-    }
+    .btn-primary:hover { filter: brightness(1.08); color: #fff; }
+    .hero { max-width: 1080px; margin: 1.8rem auto 1.4rem; padding: 0 1.25rem; }
+    .hero-card { background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 74%); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--shadow-soft); padding: 2.4rem 1.8rem; text-align: center; }
     .hero-kicker { font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.22em; color: var(--accent-gold); font-weight: 700; margin-bottom: 0.5rem; }
-    .hero-title { font-size: clamp(1.7rem, 3.8vw, 2.4rem); font-weight: 700; margin-bottom: 0.7rem; }
-    .hero-desc { font-size: 1.02rem; color: var(--text-sub); max-width: 600px; margin: 0 auto 1.2rem; }
+    .hero-title { font-size: clamp(1.7rem, 3.8vw, 2.35rem); font-weight: 700; margin-bottom: 0.65rem; }
+    .hero-desc { font-size: 1rem; color: var(--text-sub); max-width: 620px; margin: 0 auto; }
+    .audio-hub, .share-banner { max-width: 1080px; margin: 0 auto 1.3rem; padding: 0 1.25rem; font-family: var(--font-sans); }
+    .audio-hub-card { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper)); border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, var(--border-soft)); border-radius: 14px; padding: 1.15rem 1.3rem; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 0.85rem; }
+    .share-banner-inner { background: var(--bg-paper); border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, var(--border-soft)); border-radius: 12px; padding: 0.9rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; box-shadow: var(--shadow-soft); }
+    .hub-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .hub-info { font-size: 0.94rem; color: var(--text-main); line-height: 1.5; }
+    .hub-info strong { color: var(--accent-primary); }
+    .hub-info small { display: block; font-size: 0.82rem; color: var(--text-sub); margin-top: 0.14rem; }
+    .hub-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .resume-row { display: none; padding-top: 0.8rem; border-top: 1px dashed var(--border-soft); }
+    .resume-row.visible { display: flex; }
     .shelf { max-width: 1080px; margin: 0 auto 3.5rem; padding: 0 1.25rem; }
     .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .book-card {
-      background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 14px;
-      box-shadow: var(--shadow-soft); overflow: hidden; display: flex; flex-direction: column;
-    }
-    .book-head {
-      padding: 1.6rem 1.4rem 1.3rem; background: var(--bg-accent); border-bottom: 1px solid var(--border-soft);
-      text-align: center; position: relative;
-    }
-    .vol-badge {
-      position: absolute; top: 0.85rem; left: 0.95rem; font-family: var(--font-sans); font-size: 0.72rem;
-      font-weight: 700; color: var(--accent-primary); background: var(--bg-paper);
-      border: 1px solid var(--border-soft); padding: 0.14rem 0.55rem; border-radius: 999px;
-    }
+    .book-card { background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: var(--shadow-soft); overflow: hidden; display: flex; flex-direction: column; }
+    .book-card.has-audio { border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-soft)); }
+    .book-head { padding: 1.6rem 1.4rem 1.3rem; background: var(--bg-accent); border-bottom: 1px solid var(--border-soft); text-align: center; position: relative; }
+    .vol-badge { position: absolute; top: 0.85rem; left: 0.95rem; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; color: var(--accent-primary); background: var(--bg-paper); border: 1px solid var(--border-soft); padding: 0.14rem 0.55rem; border-radius: 999px; }
     .date-badge { position: absolute; top: 0.85rem; right: 0.95rem; font-family: var(--font-sans); font-size: 0.72rem; color: var(--text-muted); }
-    .new-badge {
-      display: inline-block; margin-top: 0.5rem; font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700;
-      color: #fff; background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold));
-      padding: 0.2rem 0.7rem; border-radius: 999px;
-    }
-    .book-title { font-size: 1.38rem; font-weight: 700; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+    .pill-badge { display: inline-block; margin-top: 0.5rem; font-family: var(--font-sans); font-size: 0.74rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent-primary), var(--accent-gold)); padding: 0.2rem 0.72rem; border-radius: 999px; }
+    .book-title { font-size: 1.35rem; font-weight: 700; margin-top: 1.2rem; margin-bottom: 0.3rem; }
     .book-temple { font-family: var(--font-sans); font-size: 0.78rem; color: var(--accent-gold); }
     .book-body { padding: 1.3rem 1.4rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
-    .book-sub { font-size: 0.98rem; color: var(--text-sub); margin-bottom: 1.2rem; }
-    .book-foot { margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border-soft); display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .book-sub { font-size: 0.96rem; color: var(--text-sub); margin-bottom: 1.2rem; }
+    .book-foot { margin-top: auto; padding-top: 0.9rem; border-top: 1px dashed var(--border-soft); display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .lib-audio-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: color-mix(in srgb, var(--bg-paper) 96%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.12); padding: 0.68rem 1.25rem; font-family: var(--font-sans); transition: transform 0.25s ease, opacity 0.22s ease; }
+    .lib-audio-bar.hidden { transform: translateY(115%); opacity: 0; pointer-events: none; }
+    .lib-audio-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+    .lib-audio-controls { display: flex; align-items: center; gap: 0.35rem; }
+    .lib-audio-status { flex: 1 1 240px; min-width: 190px; display: flex; flex-direction: column; gap: 0.22rem; }
+    .lib-audio-title { font-size: 0.82rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lib-audio-title strong { color: var(--accent-primary); }
+    .lib-seek-row { display: flex; align-items: center; gap: 0.5rem; }
+    .lib-seek { flex: 1; height: 5px; accent-color: var(--accent-primary); cursor: pointer; }
+    .lib-time { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 80px; text-align: right; }
+    .lib-rate { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.34rem 0.48rem; font-family: var(--font-sans); font-size: 0.82rem; }
+    .share-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); z-index: 1400; background: color-mix(in srgb, var(--text-main) 94%, transparent); color: var(--bg-paper); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 500; padding: 0.7rem 1.2rem; border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+    .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.lib-audio-open .share-toast { bottom: 108px; }
     footer { text-align: center; padding: 1.6rem 1rem 2.4rem; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); }
   </style>
 </head>
-<body>
+<body class="notranslate">
   <header class="topbar">
     <span class="brand-title">Bogapsa Dharma Digital Library</span>
-    <div style="display:flex; gap:0.5rem;">
+    <div style="display:flex; gap:0.45rem; align-items:center;">
+      <button class="btn" id="topShareBtn" type="button" title="Share English Library">📤 Share</button>
       <a class="btn" href="../index.html">🇰🇷 한국어 서재</a>
-      <button class="btn" id="themeToggle" type="button">Dark Mode</button>
+      <button class="btn" id="themeToggle" type="button">Dark</button>
     </div>
   </header>
 
@@ -91,9 +93,44 @@
     <div class="hero-card">
       <div class="hero-kicker">BOGAPSA DHARMA DIGITAL LIBRARY</div>
       <h1 class="hero-title">Yeohangsan Bogapsa Dharma Anthology</h1>
-      <p class="hero-desc">
-        English editions of Great Dharma Master Myoilsim's Gwaneum Fasting Day discourses, arranged for clear large-print reading and audio listening.
-      </p>
+      <p class="hero-desc">English editions of Bogapsa Temple Gwaneum Fasting Day discourses, arranged for clear large-print reading and English audiobook listening.</p>
+    </div>
+  </section>
+
+  <section class="audio-hub" aria-label="English Audiobook Continuous Player">
+    <div class="audio-hub-card">
+      <div class="hub-row">
+        <div class="hub-info">
+          <strong>🎧 English Audiobook Player — Volume 1: The Danger of Attachment (7 Tracks · 23:14)</strong>
+          <small>Listen continuously from Preface through Appendix with full English voice narration.</small>
+        </div>
+        <div class="hub-actions">
+          <button class="btn btn-primary" id="playAllEnBtn" type="button">🔊 Play English Audiobook</button>
+        </div>
+      </div>
+      <div class="hub-row resume-row" id="resumeRow">
+        <div class="hub-info">
+          <strong>⏯ Continue Where You Left Off</strong>
+          <small id="resumeDesc">Loading last playback position...</small>
+        </div>
+        <div class="hub-actions">
+          <button class="btn btn-primary" id="resumePlayBtn" type="button">▶ Resume Audio</button>
+          <a class="btn" id="resumeBookBtn" href="vol1_the_danger_of_attachment.html?resume=1">📖 Read &amp; Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-banner" aria-label="Share English Library">
+    <div class="share-banner-inner">
+      <div class="hub-info">
+        <strong>💌 Share Bogapsa English Dharma Library</strong>
+        <small>Send this library link to friends and family to read and listen together.</small>
+      </div>
+      <div class="hub-actions">
+        <button class="btn btn-primary" id="shareLibBtn" type="button">📤 Share Library</button>
+        <button class="btn" id="copyLibBtn" type="button">📋 Copy Link</button>
+      </div>
     </div>
   </section>
 
@@ -101,25 +138,68 @@
     <div class="book-grid" id="bookGrid"></div>
   </main>
 
-  <footer>Yeohangsan Bogapsa Digital Dharma Library · Volumes 1–9</footer>
+  <div class="lib-audio-bar hidden" id="libAudioBar" role="region" aria-label="English Audiobook Player">
+    <div class="lib-audio-inner">
+      <div class="lib-audio-controls">
+        <button class="btn btn-primary" id="libPlayPause" type="button" style="padding:0.36rem 0.78rem; font-size:0.84rem;">▶ Listen</button>
+        <button class="btn" id="libPrev" type="button" title="Previous Track" style="padding:0.36rem 0.56rem;">⏮</button>
+        <button class="btn" id="libNext" type="button" title="Next Track" style="padding:0.36rem 0.56rem;">⏭</button>
+        <button class="btn" id="libStop" type="button" title="Stop" style="padding:0.36rem 0.56rem;">⏹</button>
+        <button class="btn" id="libClose" type="button" title="Close" style="padding:0.36rem 0.52rem;">✕</button>
+      </div>
+      <div class="lib-audio-status">
+        <div class="lib-audio-title" id="libAudioTitle"><strong>English Audiobook Ready</strong></div>
+        <div class="lib-seek-row">
+          <input class="lib-seek" id="libSeek" type="range" min="0" max="1000" value="0" aria-label="Seek Position" />
+          <span class="lib-time" id="libTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="hub-actions">
+        <select class="lib-rate" id="libRate" aria-label="Playback Speed">
+          <option value="0.85">0.85x</option>
+          <option value="0.95">0.95x</option>
+          <option value="1.0" selected>1.0x</option>
+          <option value="1.1">1.1x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+        <a class="btn" id="libOpenBook" href="vol1_the_danger_of_attachment.html?resume=1" style="padding:0.34rem 0.68rem; font-size:0.82rem;">📖 Open Book</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+  <footer>Yeohangsan Bogapsa Digital Dharma Library · Volumes 1–9 (English Edition)</footer>
 
   <script>
-    const BOOKS = [{"vol": "Volume 1", "title": "The Danger of Attachment", "temple": "Bogapsa Gwaneum Fasting Day Assembly", "date": "2023.09.08", "file": "vol1_the_danger_of_attachment.html", "koFile": "../집착의_무서움_보갑사_법문집-v10.html", "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc", "subtitle": "A single unyielding attachment shakes the boundary between life and death, while a single quiet moment of self-reflection builds the greatest merit."}, {"vol": "Volume 2", "title": "The Karma of Binding Oneself", "temple": "Yeohangsan Bogapsa Gwaneum Fasting Day", "date": "2023.10.08", "file": "vol2_the_karma_of_binding_oneself.html", "koFile": "../자승자박의_업_보갑사_법문집-v8.html", "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U", "subtitle": "Both good and ill are created and received by oneself. Letting go of arrogance and returning to humility is the true path of practice."}, {"vol": "Volume 3", "title": "Ordinary Mind Is the Way", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.01", "file": "vol3_ordinary_mind_is_the_way.html", "koFile": "../평상심이_도다_보갑사_법문집-v3.html", "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk", "subtitle": "More fearsome than life and death are our daily habits. Establishing the basics of daily life and governing habits opens the Way and happiness."}, {"vol": "Volume 4", "title": "Ordinary Mind Is the Way 2", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.30", "file": "vol4_ordinary_mind_is_the_way_2.html", "koFile": "../평상심이_도다_2_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ", "subtitle": "Our present actions become our past karma, and sensory stubbornness is Mara. Subduing habits and purifying daily traces opens the Buddha's eye."}, {"vol": "Volume 5", "title": "Ordinary Mind Is the Way 3", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.05.30", "file": "vol5_ordinary_mind_is_the_way_3.html", "koFile": "../평상심이_도다_3_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI", "subtitle": "Insisting 'I am right' turns into poison; self-binding attachment is worldly bondage. Reflect with bodhicitta and dissolve karma through single-minded prayer."}, {"vol": "Volume 6", "title": "Ordinary Mind Is the Way 4", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.06.28", "file": "vol6_ordinary_mind_is_the_way_4.html", "koFile": "../평상심이_도다_4_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg", "subtitle": "Leaving fragrance wherever we pass and tending our own inner household with single-hearted devotion."}, {"vol": "Volume 7", "title": "Ordinary Mind Is the Way 5", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.07.27", "file": "vol7_ordinary_mind_is_the_way_5.html", "koFile": "../평상심이_도다_5_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU", "subtitle": "A competitive heart and forced endurance bind oneself; resting the mind and cultivating filial piety and merit open the gate of cause and effect."}, {"vol": "Volume 8", "title": "Ordinary Mind Is the Way 6", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.08.26", "file": "vol8_ordinary_mind_is_the_way_6.html", "koFile": "../평상심이_도다_6_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw", "subtitle": "Rebuilding the six sense-gates through the Buddha's words and shattering the false shadow-self to awaken the true self."}, {"vol": "Volume 9", "title": "Ordinary Mind Is the Way 7", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.09.24", "updated": "2026.12.16", "file": "vol9_ordinary_mind_is_the_way_7.html", "koFile": "../평상심이_도다_7_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I", "subtitle": "Hell and Pure Land are shaped right now by our mind and habits. Empty calculating generosity and live humbly within your true measure."}];
+    const BOOKS = [
+      {"vol": "Volume 1", "title": "The Danger of Attachment", "temple": "Bogapsa Gwaneum Fasting Day Assembly", "date": "2023.09.08", "hasEnglishAudio": true, "file": "vol1_the_danger_of_attachment.html", "koFile": "../집착의_무서움_보갑사_법문집-v10.html", "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc", "subtitle": "A single unyielding attachment shakes the boundary between life and death, while a single quiet moment of self-reflection builds the greatest merit."},
+      {"vol": "Volume 2", "title": "The Karma of Binding Oneself", "temple": "Yeohangsan Bogapsa Gwaneum Fasting Day", "date": "2023.10.08", "file": "vol2_the_karma_of_binding_oneself.html", "koFile": "../자승자박의_업_보갑사_법문집-v8.html", "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U", "subtitle": "Both good and ill are created and received by oneself. Letting go of arrogance and returning to humility is the true path of practice."},
+      {"vol": "Volume 3", "title": "Ordinary Mind Is the Way", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.01", "file": "vol3_ordinary_mind_is_the_way.html", "koFile": "../평상심이_도다_보갑사_법문집-v3.html", "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk", "subtitle": "More fearsome than life and death are our daily habits. Establishing the basics of daily life and governing habits opens the Way and happiness."},
+      {"vol": "Volume 4", "title": "Ordinary Mind Is the Way 2", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.30", "file": "vol4_ordinary_mind_is_the_way_2.html", "koFile": "../평상심이_도다_2_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ", "subtitle": "Our present actions become our past karma, and sensory stubbornness is Mara. Subduing habits and purifying daily traces opens the Buddha's eye."},
+      {"vol": "Volume 5", "title": "Ordinary Mind Is the Way 3", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.05.30", "file": "vol5_ordinary_mind_is_the_way_3.html", "koFile": "../평상심이_도다_3_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI", "subtitle": "Insisting 'I am right' turns into poison; self-binding attachment is worldly bondage. Reflect with bodhicitta and dissolve karma through single-minded prayer."},
+      {"vol": "Volume 6", "title": "Ordinary Mind Is the Way 4", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.06.28", "file": "vol6_ordinary_mind_is_the_way_4.html", "koFile": "../평상심이_도다_4_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg", "subtitle": "Leaving fragrance wherever we pass and tending our own inner household with single-hearted devotion."},
+      {"vol": "Volume 7", "title": "Ordinary Mind Is the Way 5", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.07.27", "file": "vol7_ordinary_mind_is_the_way_5.html", "koFile": "../평상심이_도다_5_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU", "subtitle": "A competitive heart and forced endurance bind oneself; resting the mind and cultivating filial piety and merit open the gate of cause and effect."},
+      {"vol": "Volume 8", "title": "Ordinary Mind Is the Way 6", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.08.26", "file": "vol8_ordinary_mind_is_the_way_6.html", "koFile": "../평상심이_도다_6_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw", "subtitle": "Rebuilding the six sense-gates through the Buddha's words and shattering the false shadow-self to awaken the true self."},
+      {"vol": "Volume 9", "title": "Ordinary Mind Is the Way 7", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.09.24", "updated": "2026.12.16", "file": "vol9_ordinary_mind_is_the_way_7.html", "koFile": "../평상심이_도다_7_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I", "subtitle": "Hell and Pure Land are shaped right now by our mind and habits. Empty calculating generosity and live humbly within your true measure."}
+    ];
+
     const grid = document.getElementById('bookGrid');
     grid.innerHTML = [...BOOKS].reverse().map(b => `
-      <article class="book-card">
+      <article class="book-card${b.hasEnglishAudio ? ' has-audio' : ''}">
         <div class="book-head">
           <span class="vol-badge">${b.vol}</span>
           <span class="date-badge">${b.date}</span>
           <h2 class="book-title">${b.title}</h2>
           <div class="book-temple">${b.temple}</div>
-          ${b.updated ? `<div class="new-badge">✨ Newly Added · ${b.updated}</div>` : ''}
+          ${b.hasEnglishAudio ? `<div class="pill-badge">🎧 English Audiobook · 23:14</div>` : (b.updated ? `<div class="pill-badge">✨ Newly Added · ${b.updated}</div>` : '')}
         </div>
         <div class="book-body">
           <p class="book-sub">${b.subtitle}</p>
           <div class="book-foot">
             <a class="btn btn-primary" href="${b.file}">📖 Read Anthology</a>
+            ${b.hasEnglishAudio ? `<button class="btn play-book-audio-btn" type="button" data-vol="${b.vol}">🎧 Listen</button>` : ''}
             <a class="btn" href="${b.koFile}">🇰🇷 한국어</a>
+            <button class="btn share-book-btn" type="button" data-file="${b.file}" data-vol="${b.vol}" data-title="${b.title}">🔗 Share</button>
           </div>
         </div>
       </article>
@@ -128,8 +208,186 @@
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('theme-dark');
-      themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light Mode' : 'Dark Mode';
+      themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light' : 'Dark';
     });
+
+    (function initShare() {
+      const toastEl = document.getElementById('shareToast');
+      let tmr = null;
+      function showToast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); if (tmr) clearTimeout(tmr); tmr = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+      function getUrl(rel) { try { return new URL(rel || './', location.href).href; } catch (e) { return location.href; } }
+      async function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) {} }
+        try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+      }
+      async function shareOrCopy(title, text, url, msg) {
+        if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+        if (await copyText(url)) showToast(msg || 'Link copied to clipboard.');
+        else window.prompt('Copy this link to share:', url);
+      }
+      const shareLib = () => shareOrCopy('Bogapsa Dharma Digital Library (English)', 'Read and listen to English editions of Bogapsa Temple Dharma Talks.', getUrl('./'), 'Library link copied to clipboard.');
+      document.getElementById('topShareBtn').addEventListener('click', shareLib);
+      document.getElementById('shareLibBtn').addEventListener('click', shareLib);
+      document.getElementById('copyLibBtn').addEventListener('click', async () => { const url = getUrl('./'); if (await copyText(url)) showToast('Library link copied to clipboard.'); else window.prompt('Copy this link:', url); });
+      grid.addEventListener('click', e => {
+        const sBtn = e.target.closest('.share-book-btn');
+        if (!sBtn) return;
+        const f = sBtn.getAttribute('data-file'), v = sBtn.getAttribute('data-vol'), t = sBtn.getAttribute('data-title');
+        shareOrCopy(`Bogapsa ${v} — ${t}`, `Read and listen to ${v}: ${t}`, getUrl(f), `Link for "${t}" copied to clipboard.`);
+      });
+    })();
+
+    (function initEnLibraryAudio() {
+      const ALL_TRACKS = [{"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 0, "id": "preface", "title": "Preface — Teachings Drawn from Living Experience", "sources": ["audio/en_vol1_preface.wav", "audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 1, "id": "ch1", "title": "Chapter 01 · The Mischief of a Lingering Spirit", "sources": ["audio/en_vol1_ch1.wav", "audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 2, "id": "ch2", "title": "Chapter 02 · Illness Born of Hatred and Resentment", "sources": ["audio/en_vol1_ch2.wav", "audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 3, "id": "ch3", "title": "Chapter 03 · Virtue That Burns Itself to Give Light", "sources": ["audio/en_vol1_ch3.wav", "audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 4, "id": "ch4", "title": "Chapter 04 · The Highest Merit: Sitting Quietly", "sources": ["audio/en_vol1_ch4.wav", "audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 5, "id": "ch5", "title": "Chapter 05 · Leaving the Body in Peace", "sources": ["audio/en_vol1_ch5.wav", "audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 6, "id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings", "sources": ["audio/en_vol1_appendix.wav", "audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav"]}];
+      const playAllBtn = document.getElementById('playAllEnBtn');
+      const resumeRow = document.getElementById('resumeRow');
+      const resumeDesc = document.getElementById('resumeDesc');
+      const resumePlayBtn = document.getElementById('resumePlayBtn');
+      const resumeBookBtn = document.getElementById('resumeBookBtn');
+      const bar = document.getElementById('libAudioBar');
+      const playPauseBtn = document.getElementById('libPlayPause');
+      const prevBtn = document.getElementById('libPrev');
+      const nextBtn = document.getElementById('libNext');
+      const stopBtn = document.getElementById('libStop');
+      const closeBtn = document.getElementById('libClose');
+      const titleEl = document.getElementById('libAudioTitle');
+      const seekInput = document.getElementById('libSeek');
+      const timeEl = document.getElementById('libTime');
+      const rateSelect = document.getElementById('libRate');
+      const openBookLink = document.getElementById('libOpenBook');
+
+      const audio = document.createElement('audio');
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
+
+      let curIdx = 0, curSlot = 0, preferredSlot = 0, hasLoaded = false, isSeeking = false, pendingSeek = null, wantPlaying = false, lastSave = 0, lastPos = 0;
+
+      function fmt(sec) { if (!isFinite(sec) || sec < 0) return '00:00'; return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); }
+      function showBar(show) { bar.classList.toggle('hidden', !show); document.body.classList.toggle('lib-audio-open', show); }
+      function saveResume(force) {
+        const now = Date.now();
+        if (!force && now - lastSave < 2000) return;
+        const tr = ALL_TRACKS[curIdx];
+        if (!tr) return;
+        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        lastSave = now;
+        const payload = { vol: tr.vol, bookTitle: tr.bookTitle, file: tr.file, trackIdx: tr.trackIdx, trackTitle: tr.title, time: t, savedAt: now };
+        try {
+          localStorage.setItem('bogapsa_en_last_audio', JSON.stringify(payload));
+          localStorage.setItem('bogapsa_en_resume_' + tr.file, JSON.stringify(payload));
+        } catch (e) {}
+        refreshResume();
+      }
+      function getSaved() { try { const raw = localStorage.getItem('bogapsa_en_last_audio'); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+      function refreshResume() {
+        const s = getSaved();
+        if (!s) { resumeRow.classList.remove('visible'); return; }
+        const idx = ALL_TRACKS.findIndex(t => t.file === s.file && t.trackIdx === s.trackIdx);
+        if (idx === -1) { resumeRow.classList.remove('visible'); return; }
+        resumeRow.classList.add('visible');
+        resumeDesc.textContent = `${s.vol} "${s.bookTitle}" · ${s.trackTitle} (${fmt(s.time || 0)})`;
+        resumeBookBtn.href = s.file + '?resume=1';
+      }
+      function updateMediaSession(tr, state) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          if (tr) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: tr.title, artist: tr.vol + ' · ' + tr.bookTitle, album: 'Bogapsa Dharma Digital Library',
+              artwork: [{ src: '../icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            });
+          }
+          if (state) navigator.mediaSession.playbackState = state;
+          navigator.mediaSession.setActionHandler('play', () => { wantPlaying = true; audio.play().catch(() => {}); });
+          navigator.mediaSession.setActionHandler('pause', () => { wantPlaying = false; audio.pause(); });
+          navigator.mediaSession.setActionHandler('previoustrack', () => playGlobal(Math.max(0, curIdx - 1), 0));
+          navigator.mediaSession.setActionHandler('nexttrack', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
+        } catch (e) {}
+      }
+      function playGlobal(idx, startSec) {
+        if (idx < 0) idx = 0;
+        if (idx >= ALL_TRACKS.length) { wantPlaying = false; audio.pause(); playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong> · Press Listen to replay'; return; }
+        curIdx = idx; curSlot = preferredSlot; hasLoaded = true; wantPlaying = true;
+        pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
+        const tr = ALL_TRACKS[curIdx];
+        showBar(true);
+        audio.src = encodeURI(tr.sources[curSlot] || tr.sources[0]);
+        audio.load();
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        openBookLink.href = tr.file + '?resume=1';
+        titleEl.innerHTML = `<strong>${tr.vol} · ${tr.bookTitle}</strong> — ${tr.title} (${curIdx + 1}/${ALL_TRACKS.length})`;
+        updateMediaSession(tr, 'playing');
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => { playPauseBtn.textContent = '⏸ Pause'; }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            playPauseBtn.textContent = '▶ Listen';
+            titleEl.innerHTML = `<strong>Tap ▶ Listen once more</strong> — ${tr.title}`;
+          });
+        }
+      }
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeek !== null && isFinite(audio.duration) && audio.duration > 0) { audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, pendingSeek)); pendingSeek = null; }
+        timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+      });
+      audio.addEventListener('playing', () => { preferredSlot = curSlot; playPauseBtn.textContent = '⏸ Pause'; updateMediaSession(ALL_TRACKS[curIdx], 'playing'); });
+      audio.addEventListener('pause', () => { playPauseBtn.textContent = '▶ Resume'; updateMediaSession(ALL_TRACKS[curIdx], 'paused'); saveResume(true); });
+      audio.addEventListener('error', () => {
+        const tr = ALL_TRACKS[curIdx];
+        if (!tr || !wantPlaying || audio.ended) return;
+        if (curSlot + 1 < tr.sources.length) {
+          curSlot++;
+          audio.src = encodeURI(tr.sources[curSlot]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {
+            playPauseBtn.textContent = '▶ Listen';
+            titleEl.innerHTML = `<strong>Ready</strong> · Tap ▶ Listen to play ${tr.title}`;
+          });
+        } else {
+          titleEl.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/en_vol1_*.wav</code>';
+          playPauseBtn.textContent = '▶ Listen';
+        }
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+          timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+          saveResume(false);
+          const now = Date.now();
+          if (now - lastPos >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+            lastPos = now;
+            try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+          }
+        }
+      });
+      audio.addEventListener('ended', () => {
+        if (curIdx < ALL_TRACKS.length - 1) playGlobal(curIdx + 1, 0);
+        else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong>'; }
+      });
+      seekInput.addEventListener('input', () => { isSeeking = true; });
+      seekInput.addEventListener('change', () => { if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration; isSeeking = false; });
+      playAllBtn.addEventListener('click', () => playGlobal(0, 0));
+      resumePlayBtn.addEventListener('click', () => { const s = getSaved(); const idx = s ? ALL_TRACKS.findIndex(t => t.file === s.file && t.trackIdx === s.trackIdx) : -1; if (idx !== -1) playGlobal(idx, s.time || 0); else playGlobal(0, 0); });
+      playPauseBtn.addEventListener('click', () => { if (!hasLoaded) playGlobal(curIdx, 0); else if (audio.paused) { wantPlaying = true; audio.play().catch(() => {}); } else { wantPlaying = false; audio.pause(); } });
+      prevBtn.addEventListener('click', () => playGlobal(Math.max(0, curIdx - 1), 0));
+      nextBtn.addEventListener('click', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
+      stopBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); audio.currentTime = 0; seekInput.value = '0'; playPauseBtn.textContent = '▶ Listen'; });
+      closeBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); showBar(false); });
+      rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
+      grid.addEventListener('click', e => { const pBtn = e.target.closest('.play-book-audio-btn'); if (pBtn) playGlobal(0, 0); });
+      window.addEventListener('beforeunload', () => saveResume(true));
+      refreshResume();
+    })();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.update().catch(() => {}));
+      }).catch(() => {});
+    }
   </script>
 </body>
 </html>
