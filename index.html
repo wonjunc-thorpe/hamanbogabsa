@@ -1987,26 +1987,59 @@ bookCount.textContent = String(books.length);
       let lastSaveTs = 0;
       let _lastPosStateTs = 0;
       let wantPlaying = false;
-      let preloadedIdx = -1;
-      let preloadedBlobUrl = null;
-      let preloadingIdx = -1;
 
-      function preloadNextGlobal(nextIdx) {
-        if (nextIdx < 0 || nextIdx >= ALL_TRACKS.length) return;
-        if (preloadedIdx === nextIdx || preloadingIdx === nextIdx) return;
-        const nextTr = ALL_TRACKS[nextIdx];
-        if (!nextTr || !nextTr.src) return;
-        preloadingIdx = nextIdx;
-        fetch(nextTr.src)
-          .then(r => {
-            if (preloadingIdx === nextIdx) {
-              preloadedIdx = nextIdx;
-              preloadingIdx = -1;
-            }
-          })
-          .catch(() => {
-            if (preloadingIdx === nextIdx) preloadingIdx = -1;
-          });
+      // ===== 권별 단일 합본 오디오(audio/merged/chapters.json) 자동 연동 =====
+      let mergedManifest = null;
+      let activeMergedPrefix = null;
+      let activeMergedBook = null;
+
+      fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (data && data.books) mergedManifest = data.books; })
+        .catch(() => {});
+
+      function getTrackPrefix(tr) {
+        if (!tr || !tr.src) return null;
+        const m = tr.src.match(/(?:^|\/)([^\/]+)_(?:preface|ch\d+|appendix)\.(?:m4a|mp3|wav)$/i);
+        return m ? m[1] : null;
+      }
+
+      function getMergedChapter(tr) {
+        const prefix = getTrackPrefix(tr);
+        if (!prefix || !mergedManifest || !mergedManifest[prefix]) return null;
+        const book = mergedManifest[prefix];
+        if (!book.file || !Array.isArray(book.chapters)) return null;
+        const ch = book.chapters.find(c => c.id === tr.id);
+        return ch ? { prefix, book, ch } : null;
+      }
+
+      function findGlobalIdxInMerged(prefix, absSec) {
+        if (!mergedManifest || !mergedManifest[prefix]) return curIdx;
+        const chapters = mergedManifest[prefix].chapters || [];
+        let matchedId = null;
+        for (let i = 0; i < chapters.length; i++) {
+          if (absSec >= chapters[i].start - 0.05) matchedId = chapters[i].id;
+        }
+        if (!matchedId) return curIdx;
+        const found = ALL_TRACKS.findIndex(t => getTrackPrefix(t) === prefix && t.id === matchedId);
+        return found !== -1 ? found : curIdx;
+      }
+
+      function getLocalTimeAndDur() {
+        const tr = ALL_TRACKS[curIdx];
+        if (activeMergedBook && tr) {
+          const ch = (activeMergedBook.chapters || []).find(c => c.id === tr.id);
+          if (ch) {
+            const localTime = Math.max(0, (audio.currentTime || 0) - ch.start);
+            const localDur = ch.duration || Math.max(1, ch.end - ch.start);
+            return { localTime, localDur, ch };
+          }
+        }
+        return {
+          localTime: isFinite(audio.currentTime) ? audio.currentTime : 0,
+          localDur: isFinite(audio.duration) ? audio.duration : 0,
+          ch: null
+        };
       }
 
       function fmt(sec) {
@@ -2023,10 +2056,12 @@ bookCount.textContent = String(books.length);
 
       function saveGlobalResume(force) {
         const now = Date.now();
-        if (!force && now - lastSaveTs < 2000) return;
+        const minGap = document.hidden ? 5000 : 2000;
+        if (!force && now - lastSaveTs < minGap) return;
         const tr = ALL_TRACKS[curIdx];
         if (!tr) return;
-        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        const { localTime } = getLocalTimeAndDur();
+        const t = Math.floor(localTime);
         lastSaveTs = now;
         const payload = {
           vol: tr.vol,
@@ -2041,7 +2076,7 @@ bookCount.textContent = String(books.length);
           localStorage.setItem('bogapsa_last_audio', JSON.stringify(payload));
           localStorage.setItem('bogapsa_resume_' + tr.file, JSON.stringify(payload));
         } catch (e) {}
-        refreshResumeCard();
+        if (!document.hidden) refreshResumeCard();
       }
 
       function getSavedGlobal() {
@@ -2103,6 +2138,7 @@ bookCount.textContent = String(books.length);
       function playGlobal(idx, startSec) {
         if (idx < 0) idx = 0;
         if (idx >= ALL_TRACKS.length) {
+          wantPlaying = false;
           audio.pause();
           playPauseBtn.textContent = '▶ 듣기';
           titleEl.innerHTML = '<strong>서재 전체 9권 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
@@ -2112,9 +2148,33 @@ bookCount.textContent = String(books.length);
         const tr = ALL_TRACKS[curIdx];
         hasLoaded = true;
         wantPlaying = true;
-        pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
         showBar(true);
-        audio.src = tr.src;
+
+        const mergedInfo = getMergedChapter(tr);
+        const offsetSec = (typeof startSec === 'number' && startSec > 0) ? startSec : 0;
+
+        if (mergedInfo) {
+          const targetAbs = mergedInfo.ch.start + offsetSec;
+          if (activeMergedPrefix === mergedInfo.prefix && audio.dataset.mergedSrc === mergedInfo.book.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeek = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, targetAbs));
+          } else {
+            activeMergedPrefix = mergedInfo.prefix;
+            activeMergedBook = mergedInfo.book;
+            pendingSeek = targetAbs;
+            audio.dataset.mergedSrc = mergedInfo.book.file;
+            audio.src = encodeURI(mergedInfo.book.file);
+            audio.load();
+          }
+        } else {
+          activeMergedPrefix = null;
+          activeMergedBook = null;
+          pendingSeek = offsetSec > 0 ? offsetSec : null;
+          audio.dataset.mergedSrc = '';
+          audio.src = tr.src;
+          audio.load();
+        }
+
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         openBookLink.href = tr.file + '?resume=1';
         titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
@@ -2127,7 +2187,6 @@ bookCount.textContent = String(books.length);
         if (p && typeof p.then === 'function') {
           p.then(() => {
             playPauseBtn.textContent = '⏸ 일시정지';
-            // 동시 대역폭 경합 방지를 위해 트랙 시작 시 선다운로드 생략
           }).catch(() => {
             if (wantPlaying) {
               audio.addEventListener('canplay', function retryOnce() {
@@ -2145,26 +2204,55 @@ bookCount.textContent = String(books.length);
           audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, pendingSeek));
           pendingSeek = null;
         }
-        timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+        if (!document.hidden) {
+          const { localTime, localDur } = getLocalTimeAndDur();
+          timeEl.textContent = fmt(localTime) + ' / ' + fmt(localDur);
+        }
       });
 
       audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
-          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-          timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
-          saveGlobalResume(false);
-          const _nowMs = Date.now();
-          if (_nowMs - _lastPosStateTs >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
-            _lastPosStateTs = _nowMs;
-            try {
-              navigator.mediaSession.setPositionState({
-                duration: audio.duration,
-                playbackRate: audio.playbackRate || 1.0,
-                position: Math.min(audio.currentTime, audio.duration)
-              });
-            } catch (e) {}
-          }
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
 
+        if (activeMergedPrefix && activeMergedBook) {
+          const newIdx = findGlobalIdxInMerged(activeMergedPrefix, audio.currentTime);
+          if (newIdx !== curIdx) {
+            if (typeof sleepMode !== 'undefined' && sleepMode === 'chapter' && newIdx > curIdx) {
+              triggerSleepStop();
+              return;
+            }
+            curIdx = newIdx;
+            const tr = ALL_TRACKS[curIdx];
+            if (tr) {
+              updateMediaSession(tr);
+              if (!document.hidden) {
+                openBookLink.href = tr.file + '?resume=1';
+                titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
+              }
+            }
+          }
+        }
+
+        if (!document.hidden) {
+          const { localTime, localDur } = getLocalTimeAndDur();
+          if (localDur > 0) {
+            seekInput.value = String(Math.round((localTime / localDur) * 1000));
+            timeEl.textContent = fmt(localTime) + ' / ' + fmt(localDur);
+          }
+        }
+
+        saveGlobalResume(false);
+
+        const _nowMs = Date.now();
+        const posGap = document.hidden ? 5000 : 1000;
+        if (_nowMs - _lastPosStateTs >= posGap && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          _lastPosStateTs = _nowMs;
+          try {
+            navigator.mediaSession.setPositionState({
+              duration: audio.duration,
+              playbackRate: audio.playbackRate || 1.0,
+              position: Math.min(audio.currentTime, audio.duration)
+            });
+          } catch (e) {}
         }
       });
 
@@ -2189,6 +2277,23 @@ bookCount.textContent = String(books.length);
           triggerSleepStop();
           return;
         }
+        if (activeMergedPrefix) {
+          let nextVolIdx = -1;
+          for (let i = curIdx + 1; i < ALL_TRACKS.length; i++) {
+            if (getTrackPrefix(ALL_TRACKS[i]) !== activeMergedPrefix) {
+              nextVolIdx = i;
+              break;
+            }
+          }
+          if (nextVolIdx !== -1) {
+            playGlobal(nextVolIdx, 0);
+          } else {
+            wantPlaying = false;
+            playPauseBtn.textContent = '▶ 듣기';
+            titleEl.innerHTML = '<strong>서재 전체 9권 낭독 완료</strong>';
+          }
+          return;
+        }
         if (curIdx < ALL_TRACKS.length - 1) {
           playGlobal(curIdx + 1, 0);
         } else {
@@ -2198,13 +2303,27 @@ bookCount.textContent = String(books.length);
         }
       });
 
-      // ===== Safe Error-Only Recovery (버퍼링 waiting/stalled 시 audio.load()로 스트림을 끊지 않음) =====
       let _recoveryTimer = null;
       let _recoveryRetries = 0;
       const _MAX_RETRIES = 3;
 
       function _scheduleErrorRecovery() {
         if (!wantPlaying || audio.ended || !audio.src) return;
+        if (activeMergedPrefix && (!isFinite(audio.duration) || audio.currentTime < 0.5)) {
+          if (mergedManifest) delete mergedManifest[activeMergedPrefix];
+          activeMergedPrefix = null;
+          activeMergedBook = null;
+          audio.dataset.mergedSrc = '';
+          const tr = ALL_TRACKS[curIdx];
+          if (tr) {
+            pendingSeek = null;
+            audio.src = tr.src;
+            audio.load();
+            audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+            audio.play().catch(() => {});
+          }
+          return;
+        }
         if (_recoveryRetries >= _MAX_RETRIES) return;
         if (_recoveryTimer) clearTimeout(_recoveryTimer);
         const delayMs = 2000 + _recoveryRetries * 2000;
@@ -2216,12 +2335,13 @@ bookCount.textContent = String(books.length);
           }
           _recoveryRetries++;
           const resumePos = isFinite(audio.currentTime) ? audio.currentTime : 0;
-          const tr = ALL_TRACKS[curIdx];
-          if (!tr) return;
+          const srcToUse = (activeMergedBook && activeMergedBook.file) ? encodeURI(activeMergedBook.file) : (ALL_TRACKS[curIdx] && ALL_TRACKS[curIdx].src);
+          if (!srcToUse) return;
           const curRate = audio.playbackRate || 1.0;
           try {
             pendingSeek = resumePos > 0.5 ? resumePos : null;
-            audio.src = tr.src;
+            audio.src = srcToUse;
+            audio.load();
             audio.playbackRate = curRate;
             audio.play().catch(() => {});
           } catch (e) {}
@@ -2243,14 +2363,21 @@ bookCount.textContent = String(books.length);
 
       seekInput.addEventListener('input', () => {
         isSeeking = true;
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          timeEl.textContent = fmt((Number(seekInput.value) / 1000) * audio.duration) + ' / ' + fmt(audio.duration);
+        const { localDur } = getLocalTimeAndDur();
+        if (localDur > 0) {
+          timeEl.textContent = fmt((Number(seekInput.value) / 1000) * localDur) + ' / ' + fmt(localDur);
         }
       });
 
       seekInput.addEventListener('change', () => {
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
+        const { localDur, ch } = getLocalTimeAndDur();
+        if (localDur > 0) {
+          const targetLocal = (Number(seekInput.value) / 1000) * localDur;
+          if (ch && isFinite(audio.duration)) {
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, ch.start + targetLocal));
+          } else {
+            audio.currentTime = targetLocal;
+          }
           saveGlobalResume(true);
         }
         isSeeking = false;
@@ -2286,7 +2413,8 @@ bookCount.textContent = String(books.length);
         wantPlaying = false;
         saveGlobalResume(true);
         audio.pause();
-        audio.currentTime = 0;
+        const { ch } = getLocalTimeAndDur();
+        audio.currentTime = ch ? ch.start : 0;
         seekInput.value = '0';
         playPauseBtn.textContent = '▶ 듣기';
       });
@@ -2300,8 +2428,7 @@ bookCount.textContent = String(books.length);
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
       });
 
-
-      // ===== 슬립 타이머 (종료 시 음량 페이드 아웃 / 챕터 끝까지 / 맞춤형 타이머) =====
+      // ===== 슬립 타이머 =====
       const sleepBtn = document.getElementById('libSleepBtn');
       const sleepModal = document.getElementById('sleepModal');
       const sleepCloseBtn = document.getElementById('sleepCloseBtn');
@@ -2314,7 +2441,7 @@ bookCount.textContent = String(books.length);
       const sleepCustomInput = document.getElementById('sleepCustomInput');
       const sleepCustomApplyBtn = document.getElementById('sleepCustomApplyBtn');
 
-      let sleepMode = 'off'; // 'off' | '15' | '30' | '45' | 'chapter' | 'custom'
+      let sleepMode = 'off';
       let sleepEndAt = 0;
       let sleepTickId = null;
       let sleepCustomMin = 20;
@@ -2331,30 +2458,25 @@ bookCount.textContent = String(books.length);
       function fmtRemKo(sec) {
         if (!isFinite(sec) || sec <= 0) return '0분 0초';
         const s = Math.ceil(sec);
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return m + '분 ' + r + '초';
+        return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
       }
 
       function fmtBadge(sec) {
         const s = Math.max(0, Math.ceil(sec));
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function getChapterRem() {
+        const { localTime, localDur } = getLocalTimeAndDur();
+        if (localDur <= 0) return -1;
+        return Math.max(0, (localDur - localTime) / (audio.playbackRate || 1.0));
       }
 
       function updateSleepUI() {
-        sleepOptions.forEach(opt => {
-          opt.classList.toggle('selected', opt.getAttribute('data-sleep') === sleepMode);
-        });
+        sleepOptions.forEach(opt => opt.classList.toggle('selected', opt.getAttribute('data-sleep') === sleepMode));
         if (sleepChapterRem) {
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            const rate = audio.playbackRate || 1.0;
-            const rem = Math.max(0, (audio.duration - audio.currentTime) / rate);
-            sleepChapterRem.textContent = fmtRemKo(rem);
-          } else {
-            sleepChapterRem.textContent = '재생 중 남은 시간 표시';
-          }
+          const rem = getChapterRem();
+          sleepChapterRem.textContent = rem >= 0 ? fmtRemKo(rem) : '재생 중 남은 시간 표시';
         }
         if (sleepBtn) {
           if (sleepMode === 'off') {
@@ -2374,114 +2496,66 @@ bookCount.textContent = String(books.length);
       function clearSleepTimer(restoreVol) {
         sleepMode = 'off';
         sleepEndAt = 0;
-        if (sleepTickId) {
-          clearInterval(sleepTickId);
-          sleepTickId = null;
-        }
+        if (sleepTickId) { clearInterval(sleepTickId); sleepTickId = null; }
         if (restoreVol) audio.volume = 1.0;
         updateSleepUI();
       }
 
       function triggerSleepStop() {
-        wantPlaying = false; saveGlobalResume(true); audio.pause(); playPauseBtn.textContent = '▶ 이어듣기';
+        wantPlaying = false;
+        saveGlobalResume(true);
+        audio.pause();
+        playPauseBtn.textContent = '▶ 이어듣기';
         clearSleepTimer(true);
       }
 
       function setSleepMode(mode) {
-        if (sleepTickId) {
-          clearInterval(sleepTickId);
-          sleepTickId = null;
-        }
+        if (sleepTickId) { clearInterval(sleepTickId); sleepTickId = null; }
         audio.volume = 1.0;
         sleepMode = mode;
-        if (mode === 'off') {
-          sleepEndAt = 0;
-          updateSleepUI();
-          return;
-        }
-        if (mode === 'chapter') {
-          sleepEndAt = 0;
-        } else {
-          const mins = mode === 'custom' ? sleepCustomMin : parseInt(mode, 10);
-          sleepEndAt = Date.now() + mins * 60 * 1000;
-        }
+        if (mode === 'off') { sleepEndAt = 0; updateSleepUI(); return; }
+        sleepEndAt = mode === 'chapter' ? 0 : Date.now() + (mode === 'custom' ? sleepCustomMin : parseInt(mode, 10)) * 60 * 1000;
         updateSleepUI();
         sleepTickId = setInterval(() => {
           if (sleepMode === 'off') return;
           const fadeOn = sleepFadeToggle ? sleepFadeToggle.checked : true;
           if (sleepMode === 'chapter') {
-            updateSleepUI();
-            if (!audio.paused && isFinite(audio.duration) && audio.duration > 0) {
-              const rate = audio.playbackRate || 1.0;
-              const rem = (audio.duration - audio.currentTime) / rate;
-              if (fadeOn && rem <= 8 && rem > 0) {
-                audio.volume = Math.max(0.05, Math.min(1.0, rem / 8));
+            if (!document.hidden) updateSleepUI();
+            if (!audio.paused) {
+              const rem = getChapterRem();
+              if (rem >= 0 && rem <= 0.35 && activeMergedPrefix) {
+                triggerSleepStop();
+                return;
               }
+              if (fadeOn && rem <= 8 && rem > 0) audio.volume = Math.max(0.05, Math.min(1.0, rem / 8));
             }
             return;
           }
           const rem = (sleepEndAt - Date.now()) / 1000;
-          if (rem <= 0) {
-            triggerSleepStop();
-            return;
-          }
-          if (fadeOn && rem <= 10 && !audio.paused) {
-            audio.volume = Math.max(0.05, Math.min(1.0, rem / 10));
-          }
-          updateSleepUI();
+          if (rem <= 0) { triggerSleepStop(); return; }
+          if (fadeOn && rem <= 10 && !audio.paused) audio.volume = Math.max(0.05, Math.min(1.0, rem / 10));
+          if (!document.hidden) updateSleepUI();
         }, 500);
       }
 
-      if (sleepBtn && sleepModal) {
-        sleepBtn.addEventListener('click', () => {
-          updateSleepUI();
-          sleepModal.classList.add('open');
-        });
-      }
-      if (sleepCloseBtn && sleepModal) {
-        sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
-      }
-      if (sleepModal) {
-        sleepModal.addEventListener('click', (e) => {
-          if (e.target === sleepModal) sleepModal.classList.remove('open');
-        });
-      }
-      if (sleepFadeToggle) {
-        sleepFadeToggle.addEventListener('change', () => {
-          try { localStorage.setItem('bogapsa_sleep_fade', sleepFadeToggle.checked ? '1' : '0'); } catch (e) {}
-          if (!sleepFadeToggle.checked) audio.volume = 1.0;
-        });
-      }
-      sleepOptions.forEach(opt => {
-        opt.addEventListener('click', () => {
-          setSleepMode(opt.getAttribute('data-sleep'));
+      if (sleepBtn && sleepModal) sleepBtn.addEventListener('click', () => { updateSleepUI(); sleepModal.classList.add('open'); });
+      if (sleepCloseBtn && sleepModal) sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
+      if (sleepModal) sleepModal.addEventListener('click', (e) => { if (e.target === sleepModal) sleepModal.classList.remove('open'); });
+      if (sleepFadeToggle) sleepFadeToggle.addEventListener('change', () => { try { localStorage.setItem('bogapsa_sleep_fade', sleepFadeToggle.checked ? '1' : '0'); } catch (e) {} if (!sleepFadeToggle.checked) audio.volume = 1.0; });
+      sleepOptions.forEach(opt => opt.addEventListener('click', () => { setSleepMode(opt.getAttribute('data-sleep')); if (sleepModal) sleepModal.classList.remove('open'); }));
+      if (sleepCustomEditBtn && sleepCustomEditor) sleepCustomEditBtn.addEventListener('click', () => { sleepCustomEditor.classList.toggle('open'); if (sleepCustomEditor.classList.contains('open') && sleepCustomInput) { sleepCustomInput.focus(); sleepCustomInput.select(); } });
+      if (sleepCustomApplyBtn && sleepCustomInput) sleepCustomApplyBtn.addEventListener('click', () => {
+        const v = parseInt(sleepCustomInput.value, 10);
+        if (!isNaN(v) && v >= 1 && v <= 180) {
+          sleepCustomMin = v;
+          try { localStorage.setItem('bogapsa_sleep_custom_min', String(v)); } catch (e) {}
+          if (sleepCustomLabel) sleepCustomLabel.textContent = v + '분';
+          sleepCustomEditor.classList.remove('open');
+          setSleepMode('custom');
           if (sleepModal) sleepModal.classList.remove('open');
-        });
+        }
       });
-      if (sleepCustomEditBtn && sleepCustomEditor) {
-        sleepCustomEditBtn.addEventListener('click', () => {
-          sleepCustomEditor.classList.toggle('open');
-          if (sleepCustomEditor.classList.contains('open') && sleepCustomInput) {
-            sleepCustomInput.focus();
-            sleepCustomInput.select();
-          }
-        });
-      }
-      if (sleepCustomApplyBtn && sleepCustomInput) {
-        sleepCustomApplyBtn.addEventListener('click', () => {
-          const v = parseInt(sleepCustomInput.value, 10);
-          if (!isNaN(v) && v >= 1 && v <= 180) {
-            sleepCustomMin = v;
-            try { localStorage.setItem('bogapsa_sleep_custom_min', String(v)); } catch (e) {}
-            if (sleepCustomLabel) sleepCustomLabel.textContent = v + '분';
-            sleepCustomEditor.classList.remove('open');
-            setSleepMode('custom');
-            if (sleepModal) sleepModal.classList.remove('open');
-          }
-        });
-      }
 
-      // 앱을 나갔다가 다시 들어왔을 때 이어듣기 기록 외의 화면/플레이어 상태 초기화
       function resetAppStateOnReenter() {
         refreshResumeCard();
         if (audio.paused) {
@@ -2509,17 +2583,24 @@ bookCount.textContent = String(books.length);
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
+        if (document.visibilityState === 'hidden') {
+          saveGlobalResume(true);
+        } else if (document.visibilityState === 'visible') {
           if (audio.paused && !wantPlaying) {
             resetAppStateOnReenter();
           } else {
             refreshResumeCard();
+            const tr = ALL_TRACKS[curIdx];
+            if (tr && !audio.paused) {
+              openBookLink.href = tr.file + '?resume=1';
+              titleEl.innerHTML = '<strong>' + tr.vol + ' ' + tr.bookTitle + '</strong> · ' + tr.title + ' (' + (curIdx + 1) + '/' + ALL_TRACKS.length + ')';
+            }
           }
         }
       });
 
       window.addEventListener('beforeunload', () => saveGlobalResume(true));
-      refreshResumeCard();
+            refreshResumeCard();
     })();
 
   </script>
