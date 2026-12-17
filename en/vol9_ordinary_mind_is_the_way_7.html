@@ -892,34 +892,38 @@
       const rateSelect = document.getElementById('audRate');
       const statusText = document.getElementById('audStatusText');
 
-      const audio = new Audio();
+      const audio = document.createElement('audio');
       audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
       let _recTimer = null, _recTries = 0;
-      function _recoverStall() {
-        if (audio.paused || audio.ended || !audio.src || _recTries >= 3) return;
+      function _recoverError() {
+        if (audio.ended || !audio.src || _recTries >= 3) return;
         if (_recTimer) clearTimeout(_recTimer);
         _recTimer = setTimeout(() => {
-          if (audio.paused || audio.ended || !audio.src) return;
-          if (audio.readyState >= 3 && !audio.error) { _recTries = 0; return; }
+          if (audio.ended || !audio.src) return;
+          if (!audio.error && !audio.paused) { _recTries = 0; return; }
           _recTries++;
           const pos = isFinite(audio.currentTime) ? audio.currentTime : 0;
-          const curSrc = audio.src;
+          const tr = TRACKS[curIdx];
+          if (!tr) return;
           const curRate = audio.playbackRate || 1.0;
-          audio.src = curSrc;
-          audio.load();
-          audio.addEventListener('canplay', function onCanPlay() {
-            audio.removeEventListener('canplay', onCanPlay);
-            if (pos > 0.5 && isFinite(audio.duration) && pos < audio.duration - 1) {
-              try { audio.currentTime = pos; } catch (e) {}
-            }
-            audio.playbackRate = curRate;
-            audio.play().catch(() => {});
-          }, { once: true });
-        }, 800 + _recTries * 900);
+          audio.src = tr.src;
+          audio.playbackRate = curRate;
+          if (pos > 0.5) {
+            audio.addEventListener('loadedmetadata', function restorePos() {
+              audio.removeEventListener('loadedmetadata', restorePos);
+              if (isFinite(audio.duration) && pos < audio.duration - 1) {
+                try { audio.currentTime = pos; } catch (e) {}
+              }
+            }, { once: true });
+          }
+          audio.play().catch(() => {});
+        }, 2000 + _recTries * 2000);
       }
-      audio.addEventListener('stalled', _recoverStall);
-      audio.addEventListener('waiting', _recoverStall);
-      audio.addEventListener('error', () => { if (audio.src && !audio.ended) _recoverStall(); });
+      audio.addEventListener('error', () => { if (audio.src && !audio.ended) _recoverError(); });
       audio.addEventListener('playing', () => { _recTries = 0; if (_recTimer) { clearTimeout(_recTimer); _recTimer = null; } });
 
       let curIdx = 0, hasLoaded = false, isSeeking = false, activeEl = null;
@@ -987,7 +991,6 @@
         hasLoaded = true;
         const tr = TRACKS[curIdx];
         audio.src = tr.src;
-        audio.load();
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         audio.addEventListener('loadedmetadata', function onMeta() {
           audio.removeEventListener('loadedmetadata', onMeta);
