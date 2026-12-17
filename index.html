@@ -1927,6 +1927,15 @@ bookCount.textContent = String(books.length);
           seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
           timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
           saveGlobalResume(false);
+          if ('mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+            try {
+              navigator.mediaSession.setPositionState({
+                duration: audio.duration,
+                playbackRate: audio.playbackRate || 1.0,
+                position: Math.min(audio.currentTime, audio.duration)
+              });
+            } catch (e) {}
+          }
           if (curIdx < ALL_TRACKS.length - 1 && (audio.duration - audio.currentTime) <= 25) {
             preloadNextGlobal(curIdx + 1);
           }
@@ -1934,7 +1943,15 @@ bookCount.textContent = String(books.length);
       });
 
       audio.addEventListener('pause', () => {
-        if ('mediaSession' in navigator && !wantPlaying) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
+        if (wantPlaying && !audio.ended) {
+          setTimeout(() => {
+            if (wantPlaying && !audio.ended && audio.paused) {
+              audio.play().catch(() => {});
+            }
+          }, 350);
+          return;
+        }
+        if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
         playPauseBtn.textContent = '▶ 이어듣기';
         saveGlobalResume(true);
       });
@@ -2272,11 +2289,27 @@ bookCount.textContent = String(books.length);
       });
 
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          if (audio.paused) {
+        if (document.visibilityState === 'hidden') {
+          if (wantPlaying && !audio.ended) {
+            if ('mediaSession' in navigator) {
+              try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+            }
+            if (audio.paused) {
+              setTimeout(() => {
+                if (wantPlaying && !audio.ended && audio.paused) {
+                  audio.play().catch(() => {});
+                }
+              }, 250);
+            }
+          }
+        } else if (document.visibilityState === 'visible') {
+          if (audio.paused && !wantPlaying) {
             resetAppStateOnReenter();
           } else {
             refreshResumeCard();
+            if (wantPlaying && !audio.ended && audio.paused) {
+              audio.play().catch(() => {});
+            }
           }
         }
       });
