@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T23:23:40Z",
+  "books": {
+    "jaseung": {
+      "file": "audio/merged/jaseung_full.m4a",
+      "duration": 1706.496,
+      "trackCount": 7,
+      "sourceHash": "e9f99643b7fdbf3154a346ea",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 128.64,
+          "duration": 128.64
+        },
+        {
+          "id": "ch1",
+          "start": 128.64,
+          "end": 476.075,
+          "duration": 347.435
+        },
+        {
+          "id": "ch2",
+          "start": 476.075,
+          "end": 782.677,
+          "duration": 306.603
+        },
+        {
+          "id": "ch3",
+          "start": 782.677,
+          "end": 1058.645,
+          "duration": 275.968
+        },
+        {
+          "id": "ch4",
+          "start": 1058.645,
+          "end": 1272.405,
+          "duration": 213.76
+        },
+        {
+          "id": "ch5",
+          "start": 1272.405,
+          "end": 1538.176,
+          "duration": 265.771
+        },
+        {
+          "id": "appendix",
+          "start": 1538.176,
+          "end": 1706.496,
+          "duration": 168.32
+        }
+      ]
+    },
+    "jipchak": {
+      "file": "audio/merged/jipchak_full.m4a",
+      "duration": 1644.544,
+      "trackCount": 7,
+      "sourceHash": "fdb1f4af6bc1ca658976da3f",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 114.645,
+          "duration": 114.645
+        },
+        {
+          "id": "ch1",
+          "start": 114.645,
+          "end": 434.005,
+          "duration": 319.36
+        },
+        {
+          "id": "ch2",
+          "start": 434.005,
+          "end": 699.52,
+          "duration": 265.515
+        },
+        {
+          "id": "ch3",
+          "start": 699.52,
+          "end": 933.12,
+          "duration": 233.6
+        },
+        {
+          "id": "ch4",
+          "start": 933.12,
+          "end": 1247.616,
+          "duration": 314.496
+        },
+        {
+          "id": "ch5",
+          "start": 1247.616,
+          "end": 1459.968,
+          "duration": 212.352
+        },
+        {
+          "id": "appendix",
+          "start": 1459.968,
+          "end": 1644.544,
+          "duration": 184.576
+        }
+      ]
+    },
+    "pyeong1": {
+      "file": "audio/merged/pyeong1_full.m4a",
+      "duration": 1192.363,
+      "trackCount": 6,
+      "sourceHash": "5f2aab8697a3b6e70038d609",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 108.501,
+          "duration": 108.501
+        },
+        {
+          "id": "ch1",
+          "start": 108.501,
+          "end": 316.544,
+          "duration": 208.043
+        },
+        {
+          "id": "ch2",
+          "start": 316.544,
+          "end": 533.333,
+          "duration": 216.789
+        },
+        {
+          "id": "ch3",
+          "start": 533.333,
+          "end": 753.707,
+          "duration": 220.373
+        },
+        {
+          "id": "ch4",
+          "start": 753.707,
+          "end": 962.133,
+          "duration": 208.427
+        },
+        {
+          "id": "ch5",
+          "start": 962.133,
+          "end": 1192.363,
+          "duration": 230.229
+        }
+      ]
+    },
+    "pyeong2": {
+      "file": "audio/merged/pyeong2_full.m4a",
+      "duration": 1522.688,
+      "trackCount": 7,
+      "sourceHash": "c774470ee1ffb180477015e0",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 107.307,
+          "duration": 107.307
+        },
+        {
+          "id": "ch1",
+          "start": 107.307,
+          "end": 355.968,
+          "duration": 248.661
+        },
+        {
+          "id": "ch2",
+          "start": 355.968,
+          "end": 604.203,
+          "duration": 248.235
+        },
+        {
+          "id": "ch3",
+          "start": 604.203,
+          "end": 852.181,
+          "duration": 247.979
+        },
+        {
+          "id": "ch4",
+          "start": 852.181,
+          "end": 1056.256,
+          "duration": 204.075
+        },
+        {
+          "id": "ch5",
+          "start": 1056.256,
+          "end": 1345.749,
+          "duration": 289.493
+        },
+        {
+          "id": "appendix",
+          "start": 1345.749,
+          "end": 1522.688,
+          "duration": 176.939
+        }
+      ]
+    },
+    "pyeong3": {
+      "file": "audio/merged/pyeong3_full.m4a",
+      "duration": 1542.741,
+      "trackCount": 7,
+      "sourceHash": "ea8145e1bf6fb7ca5871b03b",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 129.835,
+          "duration": 129.835
+        },
+        {
+          "id": "ch1",
+          "start": 129.835,
+          "end": 436.096,
+          "duration": 306.261
+        },
+        {
+          "id": "ch2",
+          "start": 436.096,
+          "end": 631.467,
+          "duration": 195.371
+        },
+        {
+          "id": "ch3",
+          "start": 631.467,
+          "end": 842.027,
+          "duration": 210.56
+        },
+        {
+          "id": "ch4",
+          "start": 842.027,
+          "end": 1073.792,
+          "duration": 231.765
+        },
+        {
+          "id": "ch5",
+          "start": 1073.792,
+          "end": 1355.52,
+          "duration": 281.728
+        },
+        {
+          "id": "appendix",
+          "start": 1355.52,
+          "end": 1542.741,
+          "duration": 187.221
+        }
+      ]
+    },
+    "pyeong4": {
+      "file": "audio/merged/pyeong4_full.m4a",
+      "duration": 1411.029,
+      "trackCount": 7,
+      "sourceHash": "033a95330debd5da9cbe94c7",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 116.352,
+          "duration": 116.352
+        },
+        {
+          "id": "ch1",
+          "start": 116.352,
+          "end": 334.933,
+          "duration": 218.581
+        },
+        {
+          "id": "ch2",
+          "start": 334.933,
+          "end": 575.275,
+          "duration": 240.341
+        },
+        {
+          "id": "ch3",
+          "start": 575.275,
+          "end": 807.211,
+          "duration": 231.936
+        },
+        {
+          "id": "ch4",
+          "start": 807.211,
+          "end": 1027.285,
+          "duration": 220.075
+        },
+        {
+          "id": "ch5",
+          "start": 1027.285,
+          "end": 1229.525,
+          "duration": 202.24
+        },
+        {
+          "id": "appendix",
+          "start": 1229.525,
+          "end": 1411.029,
+          "duration": 181.504
+        }
+      ]
+    },
+    "pyeong5": {
+      "file": "audio/merged/pyeong5_full.m4a",
+      "duration": 2079.232,
+      "trackCount": 7,
+      "sourceHash": "8b794351ee343aff9b835535",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 145.877,
+          "duration": 145.877
+        },
+        {
+          "id": "ch1",
+          "start": 145.877,
+          "end": 516.181,
+          "duration": 370.304
+        },
+        {
+          "id": "ch2",
+          "start": 516.181,
+          "end": 1030.315,
+          "duration": 514.133
+        },
+        {
+          "id": "ch3",
+          "start": 1030.315,
+          "end": 1342.379,
+          "duration": 312.064
+        },
+        {
+          "id": "ch4",
+          "start": 1342.379,
+          "end": 1537.237,
+          "duration": 194.859
+        },
+        {
+          "id": "ch5",
+          "start": 1537.237,
+          "end": 1885.141,
+          "duration": 347.904
+        },
+        {
+          "id": "appendix",
+          "start": 1885.141,
+          "end": 2079.232,
+          "duration": 194.091
+        }
+      ]
+    },
+    "pyeong6": {
+      "file": "audio/merged/pyeong6_full.m4a",
+      "duration": 1954.261,
+      "trackCount": 7,
+      "sourceHash": "b4a51c378e8c92cf016df6a1",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 113.323,
+          "duration": 113.323
+        },
+        {
+          "id": "ch1",
+          "start": 113.323,
+          "end": 443.861,
+          "duration": 330.539
+        },
+        {
+          "id": "ch2",
+          "start": 443.861,
+          "end": 800.128,
+          "duration": 356.267
+        },
+        {
+          "id": "ch3",
+          "start": 800.128,
+          "end": 1131.179,
+          "duration": 331.051
+        },
+        {
+          "id": "ch4",
+          "start": 1131.179,
+          "end": 1495.808,
+          "duration": 364.629
+        },
+        {
+          "id": "ch5",
+          "start": 1495.808,
+          "end": 1759.403,
+          "duration": 263.595
+        },
+        {
+          "id": "appendix",
+          "start": 1759.403,
+          "end": 1954.261,
+          "duration": 194.859
+        }
+      ]
+    },
+    "pyeong7": {
+      "file": "audio/merged/pyeong7_full.m4a",
+      "duration": 1558.315,
+      "trackCount": 7,
+      "sourceHash": "b95bdff59f563bdcfc1f5e6f",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 122.112,
+          "duration": 122.112
+        },
+        {
+          "id": "ch1",
+          "start": 122.112,
+          "end": 454.528,
+          "duration": 332.416
+        },
+        {
+          "id": "ch2",
+          "start": 454.528,
+          "end": 685.269,
+          "duration": 230.741
+        },
+        {
+          "id": "ch3",
+          "start": 685.269,
+          "end": 948.864,
+          "duration": 263.595
+        },
+        {
+          "id": "ch4",
+          "start": 948.864,
+          "end": 1169.237,
+          "duration": 220.373
+        },
+        {
+          "id": "ch5",
+          "start": 1169.237,
+          "end": 1376.341,
+          "duration": 207.104
+        },
+        {
+          "id": "appendix",
+          "start": 1376.341,
+          "end": 1558.315,
+          "duration": 181.973
+        }
+      ]
+    }
+  }
+}
