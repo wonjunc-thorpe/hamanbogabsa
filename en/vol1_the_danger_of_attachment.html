@@ -677,14 +677,60 @@
 
       let curIdx = 0, curSourceSlot = 0, preferredSourceSlot = 0, hasLoaded = false, isSeeking = false, wantPlaying = false, activeEl = null, pendingSeekSec = null, lastSaveTs = 0, lastPosStateTs = 0;
 
+      // ===== Auto-merged single-file English audiobook support =====
+      const BOOK_PREFIX = 'en_vol1';
+      let mergedBook = null;
+      let mergedChapterMap = {};
+      let isMergedMode = false;
+
+      fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          const b = data && data.books && data.books[BOOK_PREFIX];
+          if (b && b.file && Array.isArray(b.chapters) && b.chapters.length) {
+            const cmap = {};
+            b.chapters.forEach(c => { cmap[c.id] = c; });
+            mergedBook = b;
+            mergedChapterMap = cmap;
+          }
+        })
+        .catch(() => {});
+
+      function getChapterRange(idx) {
+        const tr = TRACKS[idx];
+        return (tr && mergedBook) ? (mergedChapterMap[tr.id] || null) : null;
+      }
+      function findMergedIdx(absSec) {
+        let matched = curIdx;
+        for (let i = 0; i < TRACKS.length; i++) {
+          const ch = getChapterRange(i);
+          if (ch && absSec >= ch.start - 0.05) matched = i;
+        }
+        return matched;
+      }
+      function getLocalTime() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return Math.max(0, (audio.currentTime || 0) - ch.start);
+        }
+        return isFinite(audio.currentTime) ? audio.currentTime : 0;
+      }
+      function getLocalDur() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return ch.duration || Math.max(1, ch.end - ch.start);
+        }
+        return isFinite(audio.duration) ? audio.duration : 0;
+      }
+
       function fmt(s) { if (!isFinite(s) || s < 0) return '00:00'; return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
 
       function saveResume(force) {
         const now = Date.now();
-        if (!force && now - lastSaveTs < 2000) return;
+        if (!force && now - lastSaveTs < (document.hidden ? 5000 : 2000)) return;
         const tr = TRACKS[curIdx];
         if (!tr) return;
-        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        const t = Math.floor(getLocalTime());
         if (t <= 0 && curIdx === 0 && !hasLoaded) return;
         lastSaveTs = now;
         const payload = { vol: BOOK_META.vol, bookTitle: BOOK_META.bookTitle, file: BOOK_META.file, trackIdx: curIdx, trackTitle: tr.title, time: t, savedAt: now };
@@ -726,10 +772,7 @@
           node.title = 'Double-click to listen from this paragraph';
           node.addEventListener('dblclick', () => {
             setBar(true);
-            if (hasLoaded && curIdx === tIdx && isFinite(audio.duration) && audio.duration > 0) {
-              audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pair[0]));
-              if (audio.paused) resumeAudio();
-            } else { playTrack(tIdx, pair[0]); }
+            playTrack(tIdx, pair[0]);
           });
         });
       });
@@ -737,7 +780,7 @@
       function syncHighlight() {
         const tr = TRACKS[curIdx];
         if (!tr || !tr.segments.length) return;
-        const cur = audio.currentTime || 0;
+        const cur = getLocalTime();
         const found = tr.segments.find(s => cur >= s.startSec && cur < s.endSec) || tr.segments[tr.segments.length - 1];
         if (found && found.el !== activeEl) {
           if (activeEl) activeEl.classList.remove('tts-active');
@@ -766,11 +809,30 @@
           return;
         }
         curIdx = idx; curSourceSlot = preferredSourceSlot; hasLoaded = true; wantPlaying = true;
-        pendingSeekSec = (typeof seekSec === 'number' && seekSec > 0) ? seekSec : null;
         const tr = TRACKS[curIdx];
-        const srcUrl = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
-        audio.src = srcUrl;
-        audio.load();
+        const ch = getChapterRange(curIdx);
+        const offset = (typeof seekSec === 'number' && seekSec > 0) ? seekSec : 0;
+
+        if (mergedBook && ch) {
+          isMergedMode = true;
+          const targetAbs = ch.start + offset;
+          if (audio.dataset.mergedSrc === mergedBook.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeekSec = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetAbs));
+          } else {
+            pendingSeekSec = targetAbs;
+            audio.dataset.mergedSrc = mergedBook.file;
+            audio.src = encodeURI(mergedBook.file);
+            audio.load();
+          }
+        } else {
+          isMergedMode = false;
+          audio.dataset.mergedSrc = '';
+          pendingSeekSec = offset > 0 ? offset : null;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+        }
+
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         statusText.innerHTML = '<strong>' + tr.title + '</strong> · Loading...';
         updateMediaSession(tr, 'playing');
@@ -780,7 +842,7 @@
             playPauseBtn.textContent = '⏸ Pause';
             statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
             updateBtns(tr.id, true);
-            try { if (TempleBGM.isEnabled()) TempleBGM.start(); } catch (e) {}
+            try { if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start(); } catch (e) {}
           }).catch((err) => {
             if (err && err.name === 'AbortError') return;
             playPauseBtn.textContent = '▶ Listen';
@@ -803,16 +865,18 @@
         audio.play().then(() => {
           playPauseBtn.textContent = '⏸ Pause';
           updateBtns(TRACKS[curIdx].id, true);
-          if (TempleBGM.isEnabled()) TempleBGM.start();
+          if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start();
         }).catch(() => {});
       }
 
       function stopAll() {
-        wantPlaying = false; audio.pause(); audio.currentTime = 0; TempleBGM.stop();
+        wantPlaying = false; audio.pause(); TempleBGM.stop();
+        const ch = isMergedMode ? getChapterRange(curIdx) : null;
+        audio.currentTime = ch ? ch.start : 0;
         updateMediaSession(null, 'none');
         if (activeEl) { activeEl.classList.remove('tts-active'); activeEl = null; }
         playPauseBtn.textContent = '▶ Listen'; seekInput.value = '0';
-        timeLabel.textContent = '00:00 / ' + fmt(audio.duration || 0);
+        timeLabel.textContent = '00:00 / ' + fmt(getLocalDur());
         updateBtns(null, false);
         statusText.innerHTML = '<strong>English Audiobook Ready</strong> · Full narration (7 tracks · 23:14) with paragraph sync';
       }
@@ -822,10 +886,10 @@
           audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
           pendingSeekSec = null;
         }
-        timeLabel.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+        if (!document.hidden) timeLabel.textContent = fmt(getLocalTime()) + ' / ' + fmt(getLocalDur());
       });
       audio.addEventListener('playing', () => {
-        preferredSourceSlot = curSourceSlot;
+        if (!isMergedMode) preferredSourceSlot = curSourceSlot;
         const tr = TRACKS[curIdx];
         if (tr) {
           playPauseBtn.textContent = '⏸ Pause';
@@ -836,6 +900,15 @@
       audio.addEventListener('error', () => {
         const tr = TRACKS[curIdx];
         if (!tr || !wantPlaying || audio.ended) return;
+        if (isMergedMode) {
+          mergedBook = null; mergedChapterMap = {}; isMergedMode = false; audio.dataset.mergedSrc = '';
+          curSourceSlot = preferredSourceSlot;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {});
+          return;
+        }
         if (curSourceSlot + 1 < tr.sources.length) {
           curSourceSlot++;
           audio.src = encodeURI(tr.sources[curSourceSlot]);
@@ -846,31 +919,60 @@
             statusText.innerHTML = '<strong>Ready</strong> · Tap ▶ Listen to play ' + tr.title;
           });
         } else {
-          statusText.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/en_vol1_*.wav</code>';
+          statusText.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/</code>';
           playPauseBtn.textContent = '▶ Listen';
         }
       });
       audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
-          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-          timeLabel.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
-          if (!document.hidden) syncHighlight();
-          saveResume(false);
-          const now = Date.now();
-          if (now - lastPosStateTs >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
-            lastPosStateTs = now;
-            try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+        if (isMergedMode) {
+          const nextIdx = findMergedIdx(audio.currentTime);
+          if (nextIdx !== curIdx) {
+            if (sleepMode === 'chapter' && nextIdx > curIdx) { pauseAudio(); setSleepMode('off'); return; }
+            curIdx = nextIdx;
+            const tr = TRACKS[curIdx];
+            if (tr) {
+              updateMediaSession(tr, 'playing');
+              if (!document.hidden) {
+                statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+                updateBtns(tr.id, true);
+              }
+            }
           }
+        }
+        if (!document.hidden) {
+          const lt = getLocalTime(), ld = getLocalDur();
+          if (ld > 0) {
+            seekInput.value = String(Math.round((lt / ld) * 1000));
+            timeLabel.textContent = fmt(lt) + ' / ' + fmt(ld);
+          }
+          syncHighlight();
+        }
+        saveResume(false);
+        const now = Date.now();
+        if (now - lastPosStateTs >= (document.hidden ? 5000 : 1000) && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          lastPosStateTs = now;
+          try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
         }
       });
       audio.addEventListener('ended', () => {
         if (sleepMode === 'chapter') { pauseAudio(); setSleepMode('off'); return; }
+        if (isMergedMode) { stopAll(); statusText.innerHTML = '<strong>Audiobook Complete</strong>'; return; }
         if (curIdx < TRACKS.length - 1) playTrack(curIdx + 1, 0);
         else stopAll();
       });
 
-      seekInput.addEventListener('input', () => { isSeeking = true; if (isFinite(audio.duration) && audio.duration > 0) timeLabel.textContent = fmt((Number(seekInput.value) / 1000) * audio.duration) + ' / ' + fmt(audio.duration); });
-      seekInput.addEventListener('change', () => { if (isFinite(audio.duration) && audio.duration > 0) { audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration; syncHighlight(); } isSeeking = false; });
+      seekInput.addEventListener('input', () => { isSeeking = true; const ld = getLocalDur(); if (ld > 0) timeLabel.textContent = fmt((Number(seekInput.value) / 1000) * ld) + ' / ' + fmt(ld); });
+      seekInput.addEventListener('change', () => {
+        const ld = getLocalDur();
+        if (ld > 0) {
+          const lt = (Number(seekInput.value) / 1000) * ld;
+          const ch = isMergedMode ? getChapterRange(curIdx) : null;
+          audio.currentTime = ch ? Math.min(audio.duration - 0.1, ch.start + lt) : lt;
+          syncHighlight();
+        }
+        isSeeking = false;
+      });
       playPauseBtn.addEventListener('click', () => { if (!hasLoaded) playTrack(curIdx, 0); else if (audio.paused) resumeAudio(); else pauseAudio(); });
       stopBtn.addEventListener('click', stopAll);
       prevBtn.addEventListener('click', () => playTrack(Math.max(0, curIdx - 1), 0));
@@ -903,7 +1005,7 @@
         sleepTick = setInterval(() => {
           const rem = Math.ceil((sleepEndAt - Date.now()) / 1000);
           if (rem <= 0) { pauseAudio(); setSleepMode('off'); }
-          else { if (rem <= 8 && !audio.paused) audio.volume = Math.max(0.08, rem / 8); sleepBtn.textContent = '🌙 ' + fmt(rem); }
+          else { if (rem <= 8 && !audio.paused) audio.volume = Math.max(0.08, rem / 8); if (!document.hidden) sleepBtn.textContent = '🌙 ' + fmt(rem); }
         }, 500);
       }
       sleepBtn.addEventListener('click', () => sleepModal.classList.add('open'));
@@ -921,7 +1023,17 @@
           }
         }
       } catch (e) {}
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !audio.paused) syncHighlight(); });
+
+      // Pause Web Audio BGM when screen turns off to avoid Android audio session interruption
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          TempleBGM.stop();
+          saveResume(true);
+        } else if (document.visibilityState === 'visible' && !audio.paused) {
+          syncHighlight();
+          if (TempleBGM.isEnabled()) TempleBGM.start();
+        }
+      });
       window.addEventListener('beforeunload', () => { saveResume(true); audio.pause(); TempleBGM.stop(); });
     })();
 

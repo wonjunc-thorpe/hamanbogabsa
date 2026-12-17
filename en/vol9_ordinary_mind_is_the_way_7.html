@@ -984,13 +984,44 @@
         });
       }
 
+      let _mergedV9 = null, _mergedV9Map = {}, _isMergedV9 = false;
+      fetch('../audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => {
+          const b = d && d.books && d.books['pyeong7'];
+          if (b && b.file && Array.isArray(b.chapters)) {
+            _mergedV9 = b;
+            b.chapters.forEach(c => { _mergedV9Map[c.id] = c; });
+          }
+        }).catch(() => {});
+
       function playTrack(idx, seekSec) {
         if (idx < 0) idx = 0;
         if (idx >= TRACKS.length) { stopAll(); return; }
         curIdx = idx;
         hasLoaded = true;
         const tr = TRACKS[curIdx];
-        audio.src = tr.src;
+        const ch = _mergedV9 && _mergedV9Map[tr.id];
+        if (_mergedV9 && ch) {
+          _isMergedV9 = true;
+          const mSrc = '../' + _mergedV9.file;
+          const absTarget = ch.start + (typeof seekSec === 'number' && seekSec > 0 ? seekSec : 0);
+          if (audio.dataset.mergedSrc === mSrc && audio.readyState >= 1 && isFinite(audio.duration)) {
+            audio.currentTime = Math.min(audio.duration - 0.1, absTarget);
+            audio.play().catch(() => {});
+            playPauseBtn.textContent = '⏸ Pause';
+            statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+            updateBtns(tr.id, true);
+            return;
+          }
+          audio.dataset.mergedSrc = mSrc;
+          audio.src = encodeURI(mSrc);
+          seekSec = absTarget;
+        } else {
+          _isMergedV9 = false;
+          audio.dataset.mergedSrc = '';
+          audio.src = tr.src;
+        }
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         audio.addEventListener('loadedmetadata', function onMeta() {
           audio.removeEventListener('loadedmetadata', onMeta);

@@ -265,21 +265,52 @@
 
       let curIdx = 0, curSlot = 0, preferredSlot = 0, hasLoaded = false, isSeeking = false, pendingSeek = null, wantPlaying = false, lastSave = 0, lastPos = 0;
 
+      // ===== Auto-merged English audiobook support =====
+      let mergedManifest = null;
+      let activeMergedPrefix = null;
+      let activeMergedBook = null;
+
+      fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => { if (data && data.books) mergedManifest = data.books; })
+        .catch(() => {});
+
+      function getPrefix(tr) {
+        const src0 = tr && tr.sources && tr.sources[0] ? tr.sources[0] : '';
+        const m = src0.match(/(?:^|\/)([^\/]+)_(?:preface|ch\d+|appendix)\.(?:m4a|mp3|wav)$/i);
+        return m ? m[1] : null;
+      }
+      function getMergedInfo(tr) {
+        const prefix = getPrefix(tr);
+        if (!prefix || !mergedManifest || !mergedManifest[prefix]) return null;
+        const book = mergedManifest[prefix];
+        const ch = (book.chapters || []).find(c => c.id === tr.id);
+        return ch ? { prefix, book, ch } : null;
+      }
+      function getLocalTimeAndDur() {
+        const tr = ALL_TRACKS[curIdx];
+        if (activeMergedBook && tr) {
+          const ch = (activeMergedBook.chapters || []).find(c => c.id === tr.id);
+          if (ch) return { localTime: Math.max(0, (audio.currentTime || 0) - ch.start), localDur: ch.duration || Math.max(1, ch.end - ch.start), ch };
+        }
+        return { localTime: isFinite(audio.currentTime) ? audio.currentTime : 0, localDur: isFinite(audio.duration) ? audio.duration : 0, ch: null };
+      }
+
       function fmt(sec) { if (!isFinite(sec) || sec < 0) return '00:00'; return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); }
       function showBar(show) { bar.classList.toggle('hidden', !show); document.body.classList.toggle('lib-audio-open', show); }
       function saveResume(force) {
         const now = Date.now();
-        if (!force && now - lastSave < 2000) return;
+        if (!force && now - lastSave < (document.hidden ? 5000 : 2000)) return;
         const tr = ALL_TRACKS[curIdx];
         if (!tr) return;
-        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        const t = Math.floor(getLocalTimeAndDur().localTime);
         lastSave = now;
         const payload = { vol: tr.vol, bookTitle: tr.bookTitle, file: tr.file, trackIdx: tr.trackIdx, trackTitle: tr.title, time: t, savedAt: now };
         try {
           localStorage.setItem('bogapsa_en_last_audio', JSON.stringify(payload));
           localStorage.setItem('bogapsa_en_resume_' + tr.file, JSON.stringify(payload));
         } catch (e) {}
-        refreshResume();
+        if (!document.hidden) refreshResume();
       }
       function getSaved() { try { const raw = localStorage.getItem('bogapsa_en_last_audio'); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
       function refreshResume() {
@@ -311,11 +342,33 @@
         if (idx < 0) idx = 0;
         if (idx >= ALL_TRACKS.length) { wantPlaying = false; audio.pause(); playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong> · Press Listen to replay'; return; }
         curIdx = idx; curSlot = preferredSlot; hasLoaded = true; wantPlaying = true;
-        pendingSeek = (typeof startSec === 'number' && startSec > 0) ? startSec : null;
         const tr = ALL_TRACKS[curIdx];
+        const offset = (typeof startSec === 'number' && startSec > 0) ? startSec : 0;
         showBar(true);
-        audio.src = encodeURI(tr.sources[curSlot] || tr.sources[0]);
-        audio.load();
+
+        const mi = getMergedInfo(tr);
+        if (mi) {
+          const targetAbs = mi.ch.start + offset;
+          if (activeMergedPrefix === mi.prefix && audio.dataset.mergedSrc === mi.book.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeek = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, targetAbs));
+          } else {
+            activeMergedPrefix = mi.prefix;
+            activeMergedBook = mi.book;
+            pendingSeek = targetAbs;
+            audio.dataset.mergedSrc = mi.book.file;
+            audio.src = encodeURI(mi.book.file);
+            audio.load();
+          }
+        } else {
+          activeMergedPrefix = null;
+          activeMergedBook = null;
+          audio.dataset.mergedSrc = '';
+          pendingSeek = offset > 0 ? offset : null;
+          audio.src = encodeURI(tr.sources[curSlot] || tr.sources[0]);
+          audio.load();
+        }
+
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         openBookLink.href = tr.file + '?resume=1';
         titleEl.innerHTML = `<strong>${tr.vol} · ${tr.bookTitle}</strong> — ${tr.title} (${curIdx + 1}/${ALL_TRACKS.length})`;
@@ -331,54 +384,96 @@
       }
       audio.addEventListener('loadedmetadata', () => {
         if (pendingSeek !== null && isFinite(audio.duration) && audio.duration > 0) { audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, pendingSeek)); pendingSeek = null; }
-        timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+        if (!document.hidden) { const { localTime, localDur } = getLocalTimeAndDur(); timeEl.textContent = fmt(localTime) + ' / ' + fmt(localDur); }
       });
-      audio.addEventListener('playing', () => { preferredSlot = curSlot; playPauseBtn.textContent = '⏸ Pause'; updateMediaSession(ALL_TRACKS[curIdx], 'playing'); });
+      audio.addEventListener('playing', () => { if (!activeMergedPrefix) preferredSlot = curSlot; playPauseBtn.textContent = '⏸ Pause'; updateMediaSession(ALL_TRACKS[curIdx], 'playing'); });
       audio.addEventListener('pause', () => { playPauseBtn.textContent = '▶ Resume'; updateMediaSession(ALL_TRACKS[curIdx], 'paused'); saveResume(true); });
       audio.addEventListener('error', () => {
         const tr = ALL_TRACKS[curIdx];
         if (!tr || !wantPlaying || audio.ended) return;
-        if (curSlot + 1 < tr.sources.length) {
-          curSlot++;
-          audio.src = encodeURI(tr.sources[curSlot]);
+        if (activeMergedPrefix) {
+          if (mergedManifest) delete mergedManifest[activeMergedPrefix];
+          activeMergedPrefix = null; activeMergedBook = null; audio.dataset.mergedSrc = '';
+          curSlot = preferredSlot;
+          audio.src = encodeURI(tr.sources[curSlot] || tr.sources[0]);
           audio.load();
           audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
-          audio.play().catch(() => {
-            playPauseBtn.textContent = '▶ Listen';
-            titleEl.innerHTML = `<strong>Ready</strong> · Tap ▶ Listen to play ${tr.title}`;
-          });
+          audio.play().catch(() => {});
+          return;
+        }
+        if (curSlot + 1 < tr.sources.length) {
+          curSlot++; audio.src = encodeURI(tr.sources[curSlot]); audio.load(); audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => { playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = `<strong>Ready</strong> · Tap ▶ Listen to play ${tr.title}`; });
         } else {
-          titleEl.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/en_vol1_*.wav</code>';
+          titleEl.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/</code>';
           playPauseBtn.textContent = '▶ Listen';
         }
       });
       audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
-          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-          timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
-          saveResume(false);
-          const now = Date.now();
-          if (now - lastPos >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
-            lastPos = now;
-            try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+        if (activeMergedPrefix && activeMergedBook) {
+          const chs = activeMergedBook.chapters || [];
+          let mid = null;
+          for (let i = 0; i < chs.length; i++) { if (audio.currentTime >= chs[i].start - 0.05) mid = chs[i].id; }
+          if (mid) {
+            const nextIdx = ALL_TRACKS.findIndex(t => getPrefix(t) === activeMergedPrefix && t.id === mid);
+            if (nextIdx !== -1 && nextIdx !== curIdx) {
+              curIdx = nextIdx;
+              const tr = ALL_TRACKS[curIdx];
+              updateMediaSession(tr, 'playing');
+              if (!document.hidden) {
+                openBookLink.href = tr.file + '?resume=1';
+                titleEl.innerHTML = `<strong>${tr.vol} · ${tr.bookTitle}</strong> — ${tr.title} (${curIdx + 1}/${ALL_TRACKS.length})`;
+              }
+            }
           }
+        }
+        if (!document.hidden) {
+          const { localTime, localDur } = getLocalTimeAndDur();
+          if (localDur > 0) {
+            seekInput.value = String(Math.round((localTime / localDur) * 1000));
+            timeEl.textContent = fmt(localTime) + ' / ' + fmt(localDur);
+          }
+        }
+        saveResume(false);
+        const now = Date.now();
+        if (now - lastPos >= (document.hidden ? 5000 : 1000) && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          lastPos = now;
+          try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
         }
       });
       audio.addEventListener('ended', () => {
+        if (activeMergedPrefix) {
+          let nextVol = -1;
+          for (let i = curIdx + 1; i < ALL_TRACKS.length; i++) {
+            if (getPrefix(ALL_TRACKS[i]) !== activeMergedPrefix) { nextVol = i; break; }
+          }
+          if (nextVol !== -1) playGlobal(nextVol, 0);
+          else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong>'; }
+          return;
+        }
         if (curIdx < ALL_TRACKS.length - 1) playGlobal(curIdx + 1, 0);
         else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong>'; }
       });
       seekInput.addEventListener('input', () => { isSeeking = true; });
-      seekInput.addEventListener('change', () => { if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration; isSeeking = false; });
+      seekInput.addEventListener('change', () => {
+        const { localDur, ch } = getLocalTimeAndDur();
+        if (localDur > 0) {
+          const targetLocal = (Number(seekInput.value) / 1000) * localDur;
+          audio.currentTime = ch ? Math.min(audio.duration - 0.1, ch.start + targetLocal) : targetLocal;
+        }
+        isSeeking = false;
+      });
       playAllBtn.addEventListener('click', () => playGlobal(0, 0));
       resumePlayBtn.addEventListener('click', () => { const s = getSaved(); const idx = s ? ALL_TRACKS.findIndex(t => t.file === s.file && t.trackIdx === s.trackIdx) : -1; if (idx !== -1) playGlobal(idx, s.time || 0); else playGlobal(0, 0); });
       playPauseBtn.addEventListener('click', () => { if (!hasLoaded) playGlobal(curIdx, 0); else if (audio.paused) { wantPlaying = true; audio.play().catch(() => {}); } else { wantPlaying = false; audio.pause(); } });
       prevBtn.addEventListener('click', () => playGlobal(Math.max(0, curIdx - 1), 0));
       nextBtn.addEventListener('click', () => playGlobal(Math.min(ALL_TRACKS.length - 1, curIdx + 1), 0));
-      stopBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); audio.currentTime = 0; seekInput.value = '0'; playPauseBtn.textContent = '▶ Listen'; });
+      stopBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); const { ch } = getLocalTimeAndDur(); audio.currentTime = ch ? ch.start : 0; seekInput.value = '0'; playPauseBtn.textContent = '▶ Listen'; });
       closeBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); showBar(false); });
       rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
       grid.addEventListener('click', e => { const pBtn = e.target.closest('.play-book-audio-btn'); if (pBtn) playGlobal(0, 0); });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveResume(true); else refreshResume(); });
       window.addEventListener('beforeunload', () => saveResume(true));
       refreshResume();
     })();
