@@ -1,7 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T23:23:40Z",
+  "updatedAt": "2026-12-18T12:08:22Z",
   "books": {
+    "bok": {
+      "file": "audio/merged/bok_full.m4a",
+      "duration": 296.65,
+      "trackCount": 2,
+      "sourceHash": "bc56f5140e5e42feafc256b9",
+      "chapters": [
+        {
+          "id": "ch2",
+          "start": 0.0,
+          "end": 174.99,
+          "duration": 174.99
+        },
+        {
+          "id": "ch3",
+          "start": 174.99,
+          "end": 296.65,
+          "duration": 121.66
+        }
+      ]
+    },
     "jaseung": {
       "file": "audio/merged/jaseung_full.m4a",
       "duration": 1706.496,
