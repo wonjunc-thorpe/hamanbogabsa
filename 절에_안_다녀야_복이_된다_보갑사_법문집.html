@@ -1602,7 +1602,7 @@
           <div class="chapter-label">APPENDIX</div>
           <h2 class="chapter-title">마음속에 새기는 오늘의 법어 7선</h2>
           <p class="chapter-lead">절에 안 다녀야 복이 된다 — 핵심 가르침 정리</p>
-          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button" disabled style="opacity:0.55; cursor:default;" title="부록 음성 파일은 추후 추가될 예정입니다"><span aria-hidden="true">⏳</span> 부록 음성 준비 중</button>
         </div>
 
         <div class="aphorism-grid">
@@ -1683,7 +1683,7 @@
         <button class="audio-btn" id="audioBarClose" title="플레이어 닫기">✕</button>
       </div>
       <div class="audio-status">
-        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 책머리에부터 부록까지 고음질 192kbps 성우 음성으로 듣습니다</div>
+        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 책머리에부터 제5장까지 성우 음성(13분 38초)으로 듣습니다 · 부록 추후 추가</div>
         <div class="audio-seek-row">
           <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="재생 위치 이동" />
           <span class="audio-time" id="audTime">00:00 / 00:00</span>
@@ -1840,14 +1840,37 @@
     // ===== Voice Audiobook Player (Silence-Aligned Text Sync + Temple BGM) =====
     (function initVoiceAudiobook() {
       const TRACKS = [
-        {"id": "preface", "title": "책머리에 — 절에 가는 뜻과 평상심의 바른 도리", "src": "audio/bok_preface.m4a"},
-        {"id": "ch1", "title": "제1장 · 초발심과 영가(靈駕)의 인연, 새벽 종송의 공덕", "src": "audio/bok_ch1.m4a"},
-        {"id": "ch2", "title": "제2장 · 시주 단지에 갇힌 중생심과 기도의 삼매", "src": "audio/bok_ch2.m4a"},
-        {"id": "ch3", "title": "제3장 · 절에 다닌다고 다 복이 되는 것은 아니다 — 아들과 가정의 도리", "src": "audio/bok_ch3.m4a"},
-        {"id": "ch4", "title": "제4장 · 중립을 지키는 평상심과 주식·다단계의 경계", "src": "audio/bok_ch4.m4a"},
-        {"id": "ch5", "title": "제5장 · 나를 낮추는 하심과 초발심으로 돌아가는 길", "src": "audio/bok_ch5.m4a"},
-        {"id": "appendix", "title": "부록 · 마음에 새기는 오늘의 법어 7선", "src": "audio/bok_appendix.m4a"}
-      ];
+        {
+                "id": "preface",
+                "title": "책머리에 — 절에 가는 뜻과 평상심의 바른 도리",
+                "src": "audio/bok_preface.wav"
+        },
+        {
+                "id": "ch1",
+                "title": "제1장 · 초발심과 영가(靈駕)의 인연, 새벽 종송의 공덕",
+                "src": "audio/bok_ch1.wav"
+        },
+        {
+                "id": "ch2",
+                "title": "제2장 · 시주 단지에 갇힌 중생심과 기도의 삼매",
+                "src": "audio/bok_ch2.wav"
+        },
+        {
+                "id": "ch3",
+                "title": "제3장 · 절에 다닌다고 다 복이 되는 것은 아니다 — 아들과 가정의 도리",
+                "src": "audio/bok_ch3.wav"
+        },
+        {
+                "id": "ch4",
+                "title": "제4장 · 중립을 지키는 평상심과 주식·다단계의 경계",
+                "src": "audio/bok_ch4.wav"
+        },
+        {
+                "id": "ch5",
+                "title": "제5장 · 나를 낮추는 하심과 초발심으로 돌아가는 길",
+                "src": "audio/bok_ch5.wav"
+        }
+];
 
       const SYNC_TIMINGS = {"preface": [[0.0, 24.82], [24.82, 49.78], [49.78, 74.28], [74.28, 88.66]], "ch1": [[0.0, 7.61], [7.61, 7.61], [7.61, 24.47], [24.47, 53.16], [53.16, 60.19], [60.19, 91.92], [91.92, 121.21], [121.21, 126.34], [126.34, 161.45], [161.45, 194.68], [194.68, 216.78]], "ch2": [[0.0, 7.53], [7.53, 7.53], [7.53, 45.43], [45.43, 51.14], [51.14, 78.28], [78.28, 114.27], [114.27, 119.36], [119.36, 140.58], [140.58, 174.99]], "ch3": [[0.0, 9.65], [9.65, 9.65], [9.65, 33.41], [33.41, 45.02], [45.02, 74.67], [74.67, 101.31], [101.31, 121.66]], "ch4": [[0.0, 8.22], [8.22, 8.22], [8.22, 13.87], [13.87, 48.48], [48.48, 74.07], [74.07, 90.65]], "ch5": [[0.0, 7.55], [7.55, 7.55], [7.55, 46.57], [46.57, 52.12], [52.12, 92.98], [92.98, 98.87], [98.87, 125.7]]};
 
@@ -2019,39 +2042,63 @@
       let lastSaveTs = 0;
       let _lastPosStateTs = 0;
       let wantPlaying = false;
-      let preloadedIdx = -1;
-      let preloadedBlobUrl = null;
-      let preloadingIdx = -1;
 
-      function clearPreload() {
-        if (preloadedBlobUrl) {
-          try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
-          preloadedBlobUrl = null;
-        }
-        preloadedIdx = -1;
-        preloadingIdx = -1;
+      // ===== 단일 합본 오디오(audio/merged/chapters.json) 자동 연동 =====
+      const BOOK_PREFIX = (() => {
+        const firstSrc = (TRACKS[0] && TRACKS[0].src) ? TRACKS[0].src : '';
+        const m = firstSrc.match(/(?:^|\/)([^\/]+)_(?:preface|ch\d+|appendix)\.(?:m4a|mp3|wav)$/i);
+        return m ? m[1] : null;
+      })();
+      let mergedBook = null;
+      let mergedChapterMap = {};
+      let isMergedMode = false;
+
+      if (BOOK_PREFIX) {
+        fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(data => {
+            const b = data && data.books && data.books[BOOK_PREFIX];
+            if (b && b.file && Array.isArray(b.chapters) && b.chapters.length) {
+              const cmap = {};
+              b.chapters.forEach(c => { cmap[c.id] = c; });
+              mergedBook = b;
+              mergedChapterMap = cmap;
+            }
+          })
+          .catch(() => {});
       }
 
-      function preloadNextTrack(nextIdx) {
-        if (nextIdx < 0 || nextIdx >= TRACKS.length) return;
-        if (preloadedIdx === nextIdx || preloadingIdx === nextIdx) return;
-        const nextTr = TRACKS[nextIdx];
-        if (!nextTr || !nextTr.src) return;
-        preloadingIdx = nextIdx;
-        fetch(nextTr.src)
-          .then(r => (r.ok ? r.blob() : null))
-          .then(blob => {
-            if (!blob || preloadingIdx !== nextIdx) return;
-            if (preloadedBlobUrl) {
-              try { URL.revokeObjectURL(preloadedBlobUrl); } catch (e) {}
-            }
-            preloadedBlobUrl = URL.createObjectURL(blob);
-            preloadedIdx = nextIdx;
-            preloadingIdx = -1;
-          })
-          .catch(() => {
-            if (preloadingIdx === nextIdx) preloadingIdx = -1;
-          });
+      function getChapterRange(idx) {
+        const tr = TRACKS[idx];
+        if (!tr || !mergedBook) return null;
+        return mergedChapterMap[tr.id] || null;
+      }
+
+      function findMergedTrackIdx(absSec) {
+        let matched = currentTrackIdx;
+        for (let i = 0; i < TRACKS.length; i++) {
+          const ch = getChapterRange(i);
+          if (ch && absSec >= ch.start - 0.05) {
+            matched = i;
+          }
+        }
+        return matched;
+      }
+
+      function getChapterLocalTime() {
+        if (isMergedMode) {
+          const ch = getChapterRange(currentTrackIdx);
+          if (ch) return Math.max(0, (audio.currentTime || 0) - ch.start);
+        }
+        return isFinite(audio.currentTime) ? audio.currentTime : 0;
+      }
+
+      function getChapterDuration() {
+        if (isMergedMode) {
+          const ch = getChapterRange(currentTrackIdx);
+          if (ch) return ch.duration || Math.max(1, ch.end - ch.start);
+        }
+        return isFinite(audio.duration) ? audio.duration : 0;
       }
 
       function updateBookMediaSession(track, state) {
@@ -2082,10 +2129,11 @@
 
       function saveResumeState(force) {
         const now = Date.now();
-        if (!force && now - lastSaveTs < 2000) return;
+        const minGap = document.hidden ? 5000 : 2000;
+        if (!force && now - lastSaveTs < minGap) return;
         const track = TRACKS[currentTrackIdx];
         if (!track) return;
-        const t = isFinite(audio.currentTime) ? Math.floor(audio.currentTime) : 0;
+        const t = Math.floor(getChapterLocalTime());
         if (t <= 0 && currentTrackIdx === 0 && !hasLoadedTrack) return;
         lastSaveTs = now;
         const payload = {
@@ -2114,7 +2162,6 @@
         } catch (e) {}
         return null;
       }
-
 
       function formatTime(sec) {
         if (!isFinite(sec) || sec < 0) return '00:00';
@@ -2148,19 +2195,12 @@
           const chId = btn.getAttribute('data-chapter');
           const isThis = chId === activeId && isPlayingNow;
           btn.classList.toggle('playing', isThis);
-          if (false && btn.closest('#preface')) {
-            btn.innerHTML = isThis
-              ? '<span aria-hidden="true">⏸</span> 제1장 일시정지'
-              : '<span aria-hidden="true">🎧</span> 제1장부터 성우 음성 듣기';
-          } else {
-            btn.innerHTML = isThis
-              ? '<span aria-hidden="true">⏸</span> 이 장 일시정지'
-              : '<span aria-hidden="true">🎧</span> 이 장부터 듣기';
-          }
+          btn.innerHTML = isThis
+            ? '<span aria-hidden="true">⏸</span> 이 장 일시정지'
+            : '<span aria-hidden="true">🎧</span> 이 장부터 듣기';
         });
       }
 
-      // Build silence-aligned text sync segments
       TRACKS.forEach((track, trackIdx) => {
         const sec = document.getElementById(track.id);
         track.segments = [];
@@ -2188,7 +2228,7 @@
       function syncTextToCurrentTime() {
         const track = TRACKS[currentTrackIdx];
         if (!track || !track.segments.length) return;
-        const cur = audio.currentTime || 0;
+        const cur = getChapterLocalTime();
         let found = track.segments[track.segments.length - 1];
         for (let i = 0; i < track.segments.length; i++) {
           const seg = track.segments[i];
@@ -2201,7 +2241,21 @@
       }
 
       function jumpToTrackTime(trackIdx, targetSec, targetEl) {
-        if (hasLoadedTrack && currentTrackIdx === trackIdx && isFinite(audio.duration) && audio.duration > 0) {
+        if (isMergedMode && hasLoadedTrack && audio.dataset.mergedSrc === (mergedBook && mergedBook.file) && isFinite(audio.duration) && audio.duration > 0) {
+          const ch = getChapterRange(trackIdx);
+          if (ch) {
+            currentTrackIdx = trackIdx;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, ch.start + targetSec));
+            const tr = TRACKS[currentTrackIdx];
+            statusText.innerHTML = '<strong>' + tr.title + '</strong> · 합본 연속 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+            updateChapterButtons(tr.id, true);
+            updateBookMediaSession(tr, 'playing');
+            highlightAndScrollTo(targetEl);
+            if (audio.paused) resumeAudio();
+            return;
+          }
+        }
+        if (!isMergedMode && hasLoadedTrack && currentTrackIdx === trackIdx && isFinite(audio.duration) && audio.duration > 0) {
           audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetSec));
           highlightAndScrollTo(targetEl);
           if (audio.paused) resumeAudio();
@@ -2223,7 +2277,30 @@
         const track = TRACKS[currentTrackIdx];
         hasLoadedTrack = true;
         wantPlaying = true;
-        audio.src = track.src;
+
+        const ch = getChapterRange(currentTrackIdx);
+        const canUseMerged = !!(mergedBook && ch);
+        isMergedMode = canUseMerged;
+
+        const localOffset = (typeof pendingSeekSec === 'number' && pendingSeekSec > 0) ? pendingSeekSec : 0;
+
+        if (canUseMerged) {
+          const targetAbs = ch.start + localOffset;
+          if (audio.dataset.mergedSrc === mergedBook.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeekSec = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetAbs));
+          } else {
+            pendingSeekSec = targetAbs;
+            audio.dataset.mergedSrc = mergedBook.file;
+            audio.src = encodeURI(mergedBook.file);
+            audio.load();
+          }
+        } else {
+          audio.dataset.mergedSrc = '';
+          audio.src = track.src;
+          audio.load();
+        }
+
         audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
         statusText.innerHTML = '<strong>' + track.title + '</strong> · 불러오는 중...';
         updateBookMediaSession(track, 'playing');
@@ -2232,29 +2309,26 @@
           highlightAndScrollTo(track.segments[0].el);
         }
 
-        const startPlayback = () => {
-          const p = audio.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              playPauseBtn.textContent = '⏸ 일시정지';
-              statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 음성 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
-              updateChapterButtons(track.id, true);
-              updateBookMediaSession(track, 'playing');
-              if (TempleBGM.isEnabled()) TempleBGM.start();
-              // 동시 대역폭 경합 방지를 위해 트랙 시작 시 선다운로드 생략
-            }).catch(() => {
-              if (wantPlaying) {
-                audio.addEventListener('canplay', function retryOnce() {
-                  audio.removeEventListener('canplay', retryOnce);
-                  if (wantPlaying && audio.paused) audio.play().catch(() => {});
-                }, { once: true });
-              }
-              statusText.innerHTML = '<strong>재생 대기</strong> · ▶ 듣기 버튼을 눌러주세요';
-              playPauseBtn.textContent = '▶ 듣기';
-            });
-          }
-        };
-        startPlayback();
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            playPauseBtn.textContent = '⏸ 일시정지';
+            const modeLabel = isMergedMode ? '합본 연속 재생 중' : '성우 음성 재생 중';
+            statusText.innerHTML = '<strong>' + track.title + '</strong> · ' + modeLabel + ' (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+            updateChapterButtons(track.id, true);
+            updateBookMediaSession(track, 'playing');
+            if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start();
+          }).catch(() => {
+            if (wantPlaying) {
+              audio.addEventListener('canplay', function retryOnce() {
+                audio.removeEventListener('canplay', retryOnce);
+                if (wantPlaying && audio.paused) audio.play().catch(() => {});
+              }, { once: true });
+            }
+            statusText.innerHTML = '<strong>재생 대기</strong> · ▶ 듣기 버튼을 눌러주세요';
+            playPauseBtn.textContent = '▶ 듣기';
+          });
+        }
       }
 
       function pauseAudio() {
@@ -2283,10 +2357,11 @@
           playPauseBtn.textContent = '⏸ 일시정지';
           const track = TRACKS[currentTrackIdx];
           if (track) {
-            statusText.innerHTML = '<strong>' + track.title + '</strong> · 성우 음성 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+            const modeLabel = isMergedMode ? '합본 연속 재생 중' : '성우 음성 재생 중';
+            statusText.innerHTML = '<strong>' + track.title + '</strong> · ' + modeLabel + ' (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
             updateChapterButtons(track.id, true);
           }
-          if (TempleBGM.isEnabled()) TempleBGM.start();
+          if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start();
         }).catch(() => {});
       }
 
@@ -2294,14 +2369,19 @@
         wantPlaying = false;
         audio.pause();
         updateBookMediaSession(null, 'none');
-        audio.currentTime = 0;
+        if (isMergedMode) {
+          const ch = getChapterRange(currentTrackIdx);
+          if (ch) { try { audio.currentTime = ch.start; } catch (e) {} }
+        } else {
+          audio.currentTime = 0;
+        }
         TempleBGM.stop();
         clearHighlight();
         playPauseBtn.textContent = '▶ 듣기';
         seekInput.value = '0';
-        timeLabel.textContent = '00:00 / ' + formatTime(audio.duration || 0);
+        timeLabel.textContent = '00:00 / ' + formatTime(getChapterDuration());
         updateChapterButtons(null, false);
-        statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 책머리에부터 부록까지 고음질 192kbps 성우 음성으로 듣습니다';
+        statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 책머리에부터 제5장까지 끊김 없이 연속으로 듣습니다';
       }
 
       audio.addEventListener('loadedmetadata', () => {
@@ -2309,33 +2389,67 @@
           audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
           pendingSeekSec = null;
         }
-        timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+        if (!document.hidden) {
+          timeLabel.textContent = formatTime(getChapterLocalTime()) + ' / ' + formatTime(getChapterDuration());
+        }
       });
 
       audio.addEventListener('timeupdate', () => {
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
-          seekInput.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-          timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
-          if (!document.hidden) syncTextToCurrentTime();
-          saveResumeState(false);
-          const _nowMs = Date.now();
-          if (_nowMs - _lastPosStateTs >= 1000 && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
-            _lastPosStateTs = _nowMs;
-            try {
-              navigator.mediaSession.setPositionState({
-                duration: audio.duration,
-                playbackRate: audio.playbackRate || 1.0,
-                position: Math.min(audio.currentTime, audio.duration)
-              });
-            } catch (e) {}
-          }
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
 
+        if (isMergedMode) {
+          const newIdx = findMergedTrackIdx(audio.currentTime);
+          if (newIdx !== currentTrackIdx) {
+            if (typeof sleepMode !== 'undefined' && sleepMode === 'chapter' && newIdx > currentTrackIdx) {
+              triggerSleepStop();
+              return;
+            }
+            currentTrackIdx = newIdx;
+            const tr = TRACKS[currentTrackIdx];
+            if (tr) {
+              updateBookMediaSession(tr, 'playing');
+              if (!document.hidden) {
+                statusText.innerHTML = '<strong>' + tr.title + '</strong> · 합본 연속 재생 중 (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+                updateChapterButtons(tr.id, true);
+              }
+            }
+          }
+        }
+
+        if (!document.hidden) {
+          const localTime = getChapterLocalTime();
+          const localDur = getChapterDuration();
+          if (localDur > 0) {
+            seekInput.value = String(Math.round((localTime / localDur) * 1000));
+            timeLabel.textContent = formatTime(localTime) + ' / ' + formatTime(localDur);
+          }
+          syncTextToCurrentTime();
+        }
+
+        saveResumeState(false);
+
+        const _nowMs = Date.now();
+        const posGap = document.hidden ? 5000 : 1000;
+        if (_nowMs - _lastPosStateTs >= posGap && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          _lastPosStateTs = _nowMs;
+          try {
+            navigator.mediaSession.setPositionState({
+              duration: audio.duration,
+              playbackRate: audio.playbackRate || 1.0,
+              position: Math.min(audio.currentTime, audio.duration)
+            });
+          } catch (e) {}
         }
       });
 
       audio.addEventListener('ended', () => {
         if (typeof sleepMode !== 'undefined' && sleepMode === 'chapter') {
           triggerSleepStop();
+          return;
+        }
+        if (isMergedMode) {
+          stopAll();
+          statusText.innerHTML = '<strong>전체 낭독 완료</strong> · 처음부터 다시 들으려면 재생을 누르세요';
           return;
         }
         if (currentTrackIdx < TRACKS.length - 1) {
@@ -2346,13 +2460,28 @@
         }
       });
 
-      // ===== Safe Error-Only Recovery (버퍼링 waiting/stalled 시 audio.load()로 스트림을 끊지 않음) =====
+      // ===== Safe Error-Only Recovery (합본 오류 시 분할 트랙으로 자동 폴백) =====
       let _recoveryTimer = null;
       let _recoveryRetries = 0;
       const _MAX_RETRIES = 3;
 
       function _scheduleErrorRecovery() {
         if (!wantPlaying || audio.ended || !audio.src) return;
+        if (isMergedMode && (!isFinite(audio.duration) || audio.currentTime < 0.5)) {
+          mergedBook = null;
+          mergedChapterMap = {};
+          isMergedMode = false;
+          audio.dataset.mergedSrc = '';
+          const track = TRACKS[currentTrackIdx];
+          if (track) {
+            pendingSeekSec = null;
+            audio.src = track.src;
+            audio.load();
+            audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+            audio.play().catch(() => {});
+          }
+          return;
+        }
         if (_recoveryRetries >= _MAX_RETRIES) return;
         if (_recoveryTimer) clearTimeout(_recoveryTimer);
         const delayMs = 2000 + _recoveryRetries * 2000;
@@ -2364,12 +2493,16 @@
           }
           _recoveryRetries++;
           const resumePos = isFinite(audio.currentTime) ? audio.currentTime : 0;
-          const track = TRACKS[currentTrackIdx];
-          if (!track) return;
+          let srcToUse = (isMergedMode && mergedBook) ? encodeURI(mergedBook.file) : (TRACKS[currentTrackIdx] && TRACKS[currentTrackIdx].src);
+          if (!isMergedMode && srcToUse && _recoveryRetries === 1) {
+            srcToUse = srcToUse.endsWith('.wav') ? srcToUse.replace(/\.wav$/i, '.m4a') : srcToUse.replace(/\.m4a$/i, '.wav');
+          }
+          if (!srcToUse) return;
           const curRate = audio.playbackRate || 1.0;
           try {
             pendingSeekSec = resumePos > 0.5 ? resumePos : null;
-            audio.src = track.src;
+            audio.src = srcToUse;
+            audio.load();
             audio.playbackRate = curRate;
             audio.play().catch(() => {});
           } catch (e) {}
@@ -2391,15 +2524,25 @@
 
       seekInput.addEventListener('input', () => {
         isSeeking = true;
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          const t = (Number(seekInput.value) / 1000) * audio.duration;
-          timeLabel.textContent = formatTime(t) + ' / ' + formatTime(audio.duration);
+        const dur = getChapterDuration();
+        if (dur > 0) {
+          const t = (Number(seekInput.value) / 1000) * dur;
+          timeLabel.textContent = formatTime(t) + ' / ' + formatTime(dur);
         }
       });
 
       seekInput.addEventListener('change', () => {
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = (Number(seekInput.value) / 1000) * audio.duration;
+        const dur = getChapterDuration();
+        if (dur > 0) {
+          const localTarget = (Number(seekInput.value) / 1000) * dur;
+          if (isMergedMode) {
+            const ch = getChapterRange(currentTrackIdx);
+            if (ch && isFinite(audio.duration)) {
+              audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, ch.start + localTarget));
+            }
+          } else {
+            audio.currentTime = localTarget;
+          }
           syncTextToCurrentTime();
         }
         isSeeking = false;
@@ -2434,9 +2577,7 @@
         });
       });
 
-
-
-      // ===== 슬립 타이머 (종료 시 음량 페이드 아웃 / 챕터 끝까지 / 맞춤형 타이머) =====
+      // ===== 슬립 타이머 =====
       const sleepBtn = document.getElementById('audSleepBtn');
       const sleepModal = document.getElementById('sleepModal');
       const sleepCloseBtn = document.getElementById('sleepCloseBtn');
@@ -2449,7 +2590,7 @@
       const sleepCustomInput = document.getElementById('sleepCustomInput');
       const sleepCustomApplyBtn = document.getElementById('sleepCustomApplyBtn');
 
-      let sleepMode = 'off'; // 'off' | '15' | '30' | '45' | 'chapter' | 'custom'
+      let sleepMode = 'off';
       let sleepEndAt = 0;
       let sleepTickId = null;
       let sleepCustomMin = 20;
@@ -2466,16 +2607,19 @@
       function fmtRemKo(sec) {
         if (!isFinite(sec) || sec <= 0) return '0분 0초';
         const s = Math.ceil(sec);
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return m + '분 ' + r + '초';
+        return Math.floor(s / 60) + '분 ' + (s % 60) + '초';
       }
 
       function fmtBadge(sec) {
         const s = Math.max(0, Math.ceil(sec));
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function getChapterRemainingSec() {
+        const dur = getChapterDuration();
+        if (dur <= 0) return -1;
+        const rate = audio.playbackRate || 1.0;
+        return Math.max(0, (dur - getChapterLocalTime()) / rate);
       }
 
       function updateSleepUI() {
@@ -2483,13 +2627,8 @@
           opt.classList.toggle('selected', opt.getAttribute('data-sleep') === sleepMode);
         });
         if (sleepChapterRem) {
-          if (isFinite(audio.duration) && audio.duration > 0) {
-            const rate = audio.playbackRate || 1.0;
-            const rem = Math.max(0, (audio.duration - audio.currentTime) / rate);
-            sleepChapterRem.textContent = fmtRemKo(rem);
-          } else {
-            sleepChapterRem.textContent = '재생 중 남은 시간 표시';
-          }
+          const rem = getChapterRemainingSec();
+          sleepChapterRem.textContent = rem >= 0 ? fmtRemKo(rem) : '재생 중 남은 시간 표시';
         }
         if (sleepBtn) {
           if (sleepMode === 'off') {
@@ -2509,10 +2648,7 @@
       function clearSleepTimer(restoreVol) {
         sleepMode = 'off';
         sleepEndAt = 0;
-        if (sleepTickId) {
-          clearInterval(sleepTickId);
-          sleepTickId = null;
-        }
+        if (sleepTickId) { clearInterval(sleepTickId); sleepTickId = null; }
         if (restoreVol) audio.volume = 1.0;
         updateSleepUI();
       }
@@ -2523,10 +2659,7 @@
       }
 
       function setSleepMode(mode) {
-        if (sleepTickId) {
-          clearInterval(sleepTickId);
-          sleepTickId = null;
-        }
+        if (sleepTickId) { clearInterval(sleepTickId); sleepTickId = null; }
         audio.volume = 1.0;
         sleepMode = mode;
         if (mode === 'off') {
@@ -2545,10 +2678,13 @@
           if (sleepMode === 'off') return;
           const fadeOn = sleepFadeToggle ? sleepFadeToggle.checked : true;
           if (sleepMode === 'chapter') {
-            updateSleepUI();
-            if (!audio.paused && isFinite(audio.duration) && audio.duration > 0) {
-              const rate = audio.playbackRate || 1.0;
-              const rem = (audio.duration - audio.currentTime) / rate;
+            if (!document.hidden) updateSleepUI();
+            if (!audio.paused) {
+              const rem = getChapterRemainingSec();
+              if (rem >= 0 && rem <= 0.35 && isMergedMode) {
+                triggerSleepStop();
+                return;
+              }
               if (fadeOn && rem <= 8 && rem > 0) {
                 audio.volume = Math.max(0.05, Math.min(1.0, rem / 8));
               }
@@ -2563,24 +2699,13 @@
           if (fadeOn && rem <= 10 && !audio.paused) {
             audio.volume = Math.max(0.05, Math.min(1.0, rem / 10));
           }
-          updateSleepUI();
+          if (!document.hidden) updateSleepUI();
         }, 500);
       }
 
-      if (sleepBtn && sleepModal) {
-        sleepBtn.addEventListener('click', () => {
-          updateSleepUI();
-          sleepModal.classList.add('open');
-        });
-      }
-      if (sleepCloseBtn && sleepModal) {
-        sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
-      }
-      if (sleepModal) {
-        sleepModal.addEventListener('click', (e) => {
-          if (e.target === sleepModal) sleepModal.classList.remove('open');
-        });
-      }
+      if (sleepBtn && sleepModal) sleepBtn.addEventListener('click', () => { updateSleepUI(); sleepModal.classList.add('open'); });
+      if (sleepCloseBtn && sleepModal) sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
+      if (sleepModal) sleepModal.addEventListener('click', (e) => { if (e.target === sleepModal) sleepModal.classList.remove('open'); });
       if (sleepFadeToggle) {
         sleepFadeToggle.addEventListener('change', () => {
           try { localStorage.setItem('bogapsa_sleep_fade', sleepFadeToggle.checked ? '1' : '0'); } catch (e) {}
@@ -2588,18 +2713,12 @@
         });
       }
       sleepOptions.forEach(opt => {
-        opt.addEventListener('click', () => {
-          setSleepMode(opt.getAttribute('data-sleep'));
-          if (sleepModal) sleepModal.classList.remove('open');
-        });
+        opt.addEventListener('click', () => { setSleepMode(opt.getAttribute('data-sleep')); if (sleepModal) sleepModal.classList.remove('open'); });
       });
       if (sleepCustomEditBtn && sleepCustomEditor) {
         sleepCustomEditBtn.addEventListener('click', () => {
           sleepCustomEditor.classList.toggle('open');
-          if (sleepCustomEditor.classList.contains('open') && sleepCustomInput) {
-            sleepCustomInput.focus();
-            sleepCustomInput.select();
-          }
+          if (sleepCustomEditor.classList.contains('open') && sleepCustomInput) { sleepCustomInput.focus(); sleepCustomInput.select(); }
         });
       }
       if (sleepCustomApplyBtn && sleepCustomInput) {
@@ -2616,11 +2735,9 @@
         });
       }
 
-      // 이어듣기(?resume=1)로 들어온 경우에만 이전 위치 복원, 일반 열기는 처음부터 재생
       (function checkSavedResume() {
         const params = new URLSearchParams(location.search);
-        const wantResume = params.get('resume') === '1';
-        if (wantResume) {
+        if (params.get('resume') === '1') {
           const saved = loadResumeState();
           if (saved && (saved.trackIdx > 0 || saved.time > 3)) {
             currentTrackIdx = saved.trackIdx;
@@ -2635,7 +2752,6 @@
         }
       })();
 
-      // 앱/페이지를 나갔다가 다시 들어왔을 때(재생 중이 아니면) 처음 상태로 초기화
       window.addEventListener('pageshow', (e) => {
         if (e.persisted && audio.paused) {
           const params = new URLSearchParams(location.search);
@@ -2652,9 +2768,22 @@
         }
       });
 
+      // 화면 꺼짐 시 Web Audio 배경음(TempleBGM) 자동 정지 -> 안드로이드 오디오 세션 충돌 방지
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && !audio.paused) {
-          syncTextToCurrentTime();
+        if (document.visibilityState === 'hidden') {
+          TempleBGM.stop();
+          saveResumeState(true);
+        } else if (document.visibilityState === 'visible') {
+          if (!audio.paused) {
+            const tr = TRACKS[currentTrackIdx];
+            if (tr) {
+              const modeLabel = isMergedMode ? '합본 연속 재생 중' : '성우 음성 재생 중';
+              statusText.innerHTML = '<strong>' + tr.title + '</strong> · ' + modeLabel + ' (' + (currentTrackIdx + 1) + '/' + TRACKS.length + ')';
+              updateChapterButtons(tr.id, true);
+            }
+            syncTextToCurrentTime();
+            if (TempleBGM.isEnabled()) TempleBGM.start();
+          }
         }
       });
 
