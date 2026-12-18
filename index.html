@@ -1283,6 +1283,110 @@
     body.lib-audio-open .share-toast {
       bottom: 108px;
     }
+
+    /* Bogapsa BAND Community Banner */
+    .band-section {
+      max-width: 1080px;
+      margin: 0 auto 2.6rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .band-card {
+      background: linear-gradient(135deg, color-mix(in srgb, #19a84b 10%, var(--bg-paper)), var(--bg-paper));
+      border: 1px solid color-mix(in srgb, #19a84b 38%, var(--border-soft));
+      border-radius: 14px;
+      padding: 1.25rem 1.45rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .band-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      flex: 1 1 280px;
+    }
+
+    .band-badge-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #03c75a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(3, 199, 90, 0.28);
+      letter-spacing: -0.02em;
+    }
+
+    .band-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .band-text strong {
+      font-size: 1.04rem;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.16rem;
+    }
+
+    .band-text small {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .band-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+      padding: 0.18rem 0.62rem;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .band-code-pill code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--accent-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .band-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-band {
+      background: #03c75a;
+      color: #fff;
+      border-color: #03c75a;
+      font-weight: 600;
+    }
+
+    .btn-band:hover {
+      background: #02b050;
+      border-color: #02b050;
+      color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -1388,6 +1492,23 @@
   <main class="shelf-section">
     <div class="book-grid" id="bookGrid"></div>
   </main>
+
+  <section class="band-section" aria-label="여항산보갑사 밴드 바로가기">
+    <div class="band-card">
+      <div class="band-info">
+        <span class="band-badge-ico" aria-hidden="true">B</span>
+        <div class="band-text">
+          <strong>여항산보갑사 밴드(BAND) 초대</strong>
+          <small>법회 일정과 도량 소식, 신도님들과의 따뜻한 소통을 여항산보갑사 밴드에서 함께 나누어 보세요.</small>
+          <span class="band-code-pill">초대 코드 <code id="bandInviteCode">N9G-YSW-E6</code></span>
+        </div>
+      </div>
+      <div class="band-actions">
+        <a class="btn btn-band" href="https://band.us/n/a9aecda8rfBe4" target="_blank" rel="noopener noreferrer">🌿 여항산보갑사 밴드 바로가기</a>
+        <button class="btn" id="copyBandCodeBtn" type="button">📋 초대 코드 복사</button>
+      </div>
+    </div>
+  </section>
 
   <!-- 앱 설치 안내 팝업 (아이폰 Safari 및 수동 설치 안내) -->
   <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
@@ -1871,6 +1992,19 @@ bookCount.textContent = String(books.length);
             showToast('서재 주소가 복사되었습니다. 카카오톡 등에 붙여넣어 공유하세요.');
           } else {
             window.prompt('아래 주소를 복사해 지인에게 공유해 보세요.', url);
+          }
+        });
+      }
+
+      const copyBandCodeBtn = document.getElementById('copyBandCodeBtn');
+      if (copyBandCodeBtn) {
+        copyBandCodeBtn.addEventListener('click', async () => {
+          const code = 'N9G-YSW-E6';
+          const copied = await copyText(code);
+          if (copied) {
+            showToast('밴드 초대 코드(N9G-YSW-E6)가 복사되었습니다.');
+          } else {
+            window.prompt('아래 밴드 초대 코드를 복사하세요.', code);
           }
         });
       }
