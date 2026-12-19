@@ -1,54 +1,74 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:52:29Z",
+  "updatedAt": "2026-12-19T11:11:43Z",
   "books": {
     "bok": {
       "file": "audio/merged/bok_full.m4a",
-      "duration": 943.559,
+      "duration": 943.573,
       "trackCount": 7,
-      "sourceHash": "3b914bb27c0a080ee75490f2",
+      "sourceHash": "5dd3257b486c2ab0d3d0f08a",
       "chapters": [
         {
           "id": "preface",
           "start": 0.0,
-          "end": 88.66,
-          "duration": 88.66
+          "end": 88.661,
+          "duration": 88.661
         },
         {
           "id": "ch1",
-          "start": 88.66,
-          "end": 305.44,
-          "duration": 216.78
+          "start": 88.661,
+          "end": 305.451,
+          "duration": 216.789
         },
         {
           "id": "ch2",
-          "start": 305.44,
-          "end": 480.459,
+          "start": 305.451,
+          "end": 480.469,
           "duration": 175.019
         },
         {
           "id": "ch3",
-          "start": 480.459,
-          "end": 602.144,
+          "start": 480.469,
+          "end": 602.155,
           "duration": 121.685
         },
         {
           "id": "ch4",
-          "start": 602.144,
-          "end": 692.811,
+          "start": 602.155,
+          "end": 692.821,
           "duration": 90.667
         },
         {
           "id": "ch5",
-          "start": 692.811,
-          "end": 818.549,
+          "start": 692.821,
+          "end": 818.56,
           "duration": 125.739
         },
         {
           "id": "appendix",
-          "start": 818.549,
-          "end": 943.559,
-          "duration": 125.01
+          "start": 818.56,
+          "end": 943.573,
+          "duration": 125.013
+        }
+      ]
+    },
+    "en_vol7": {
+      "file": "audio/merged/en_vol7_full.m4a",
+      "duration": 192.28,
+      "trackCount": 2,
+      "sourceHash": "a983686d7f6c9d1a6e6eae51",
+      "chapters": [
+        {
+          "id": "ch1",
+          "start": 0.0,
+          "end": 58.76,
+          "duration": 58.76
+        },
+        {
+          "id": "appendix",
+          "start": 58.76,
+          "end": 192.28,
+          "duration": 133.52
         }
       ]
     },
