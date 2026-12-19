@@ -1,36 +1,54 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T12:10:05Z",
+  "updatedAt": "2026-12-19T00:52:29Z",
   "books": {
     "bok": {
       "file": "audio/merged/bok_full.m4a",
-      "duration": 513.054,
-      "trackCount": 4,
-      "sourceHash": "c3eb6e191b97f36eaa51c18b",
+      "duration": 943.559,
+      "trackCount": 7,
+      "sourceHash": "3b914bb27c0a080ee75490f2",
       "chapters": [
         {
-          "id": "ch2",
+          "id": "preface",
           "start": 0.0,
-          "end": 175.019,
+          "end": 88.66,
+          "duration": 88.66
+        },
+        {
+          "id": "ch1",
+          "start": 88.66,
+          "end": 305.44,
+          "duration": 216.78
+        },
+        {
+          "id": "ch2",
+          "start": 305.44,
+          "end": 480.459,
           "duration": 175.019
         },
         {
           "id": "ch3",
-          "start": 175.019,
-          "end": 296.704,
+          "start": 480.459,
+          "end": 602.144,
           "duration": 121.685
         },
         {
           "id": "ch4",
-          "start": 296.704,
-          "end": 387.354,
-          "duration": 90.65
+          "start": 602.144,
+          "end": 692.811,
+          "duration": 90.667
         },
         {
           "id": "ch5",
-          "start": 387.354,
-          "end": 513.054,
-          "duration": 125.7
+          "start": 692.811,
+          "end": 818.549,
+          "duration": 125.739
+        },
+        {
+          "id": "appendix",
+          "start": 818.549,
+          "end": 943.559,
+          "duration": 125.01
         }
       ]
     },
