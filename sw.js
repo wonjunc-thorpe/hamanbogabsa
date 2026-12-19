@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v41';
+const CACHE_NAME = 'bogapsa-app-v42';
 const CORE_ASSETS = [
   './',
   './index.html',
