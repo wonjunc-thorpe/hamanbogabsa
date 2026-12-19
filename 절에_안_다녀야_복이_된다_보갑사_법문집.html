@@ -1602,7 +1602,7 @@
           <div class="chapter-label">APPENDIX</div>
           <h2 class="chapter-title">마음속에 새기는 오늘의 법어 7선</h2>
           <p class="chapter-lead">절에 안 다녀야 복이 된다 — 핵심 가르침 정리</p>
-          <button class="chapter-play-btn" data-chapter="appendix" type="button" disabled style="opacity:0.55; cursor:default;" title="부록 음성 파일은 추후 추가될 예정입니다"><span aria-hidden="true">⏳</span> 부록 음성 준비 중</button>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> 이 장부터 듣기</button>
         </div>
 
         <div class="aphorism-grid">
@@ -1684,7 +1684,7 @@
         <button class="audio-btn" id="audioBarClose" title="플레이어 닫기">✕</button>
       </div>
       <div class="audio-status">
-        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 책머리에부터 제5장까지 성우 음성(13분 38초)으로 듣습니다 · 부록 추후 추가</div>
+        <div class="audio-status-text" id="audStatusText"><strong>성우 오디오북 준비됨</strong> · 책머리에부터 부록까지 성우 음성(15분 43초)으로 듣습니다</div>
         <div class="audio-seek-row">
           <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="재생 위치 이동" />
           <span class="audio-time" id="audTime">00:00 / 00:00</span>
@@ -1870,10 +1870,15 @@
                 "id": "ch5",
                 "title": "제5장 · 나를 낮추는 하심과 초발심으로 돌아가는 길",
                 "src": "audio/bok_ch5.wav"
+        },
+        {
+                "id": "appendix",
+                "title": "부록 · 마음속에 새기는 오늘의 법어 7선",
+                "src": "audio/bok_appendix.wav"
         }
 ];
 
-      const SYNC_TIMINGS = {"preface": [[0.0, 24.82], [24.82, 49.78], [49.78, 74.28], [74.28, 88.66]], "ch1": [[0.0, 7.61], [7.61, 7.61], [7.61, 24.47], [24.47, 53.16], [53.16, 60.19], [60.19, 91.92], [91.92, 121.21], [121.21, 126.34], [126.34, 161.45], [161.45, 194.68], [194.68, 216.78]], "ch2": [[0.0, 7.53], [7.53, 7.53], [7.53, 45.43], [45.43, 51.14], [51.14, 78.28], [78.28, 114.27], [114.27, 119.36], [119.36, 140.58], [140.58, 174.99]], "ch3": [[0.0, 9.65], [9.65, 9.65], [9.65, 33.41], [33.41, 45.02], [45.02, 74.67], [74.67, 101.31], [101.31, 121.66]], "ch4": [[0.0, 8.22], [8.22, 8.22], [8.22, 13.87], [13.87, 48.48], [48.48, 74.07], [74.07, 90.65]], "ch5": [[0.0, 7.55], [7.55, 7.55], [7.55, 46.57], [46.57, 52.12], [52.12, 92.98], [92.98, 98.87], [98.87, 125.7]]};
+      const SYNC_TIMINGS = {"preface": [[0.0, 24.82], [24.82, 49.78], [49.78, 74.28], [74.28, 88.66]], "ch1": [[0.0, 7.61], [7.61, 7.61], [7.61, 24.47], [24.47, 53.16], [53.16, 60.19], [60.19, 91.92], [91.92, 121.21], [121.21, 126.34], [126.34, 161.45], [161.45, 194.68], [194.68, 216.78]], "ch2": [[0.0, 7.53], [7.53, 7.53], [7.53, 45.43], [45.43, 51.14], [51.14, 78.28], [78.28, 114.27], [114.27, 119.36], [119.36, 140.58], [140.58, 174.99]], "ch3": [[0.0, 9.65], [9.65, 9.65], [9.65, 33.41], [33.41, 45.02], [45.02, 74.67], [74.67, 101.31], [101.31, 121.66]], "ch4": [[0.0, 8.22], [8.22, 8.22], [8.22, 13.87], [13.87, 48.48], [48.48, 74.07], [74.07, 90.65]], "ch5": [[0.0, 7.55], [7.55, 7.55], [7.55, 46.57], [46.57, 52.12], [52.12, 92.98], [92.98, 98.87], [98.87, 125.7]], "appendix": [[0.0, 5.21], [5.21, 11.1], [11.1, 28.19], [28.19, 46.78], [46.78, 62.91], [62.91, 79.2], [79.2, 94.7], [94.7, 109.31], [109.31, 125.01]]};
 
       const audioBar = document.getElementById('audioBar');
       const audioBarToggle = document.getElementById('audioBarToggle');
@@ -2382,7 +2387,7 @@
         seekInput.value = '0';
         timeLabel.textContent = '00:00 / ' + formatTime(getChapterDuration());
         updateChapterButtons(null, false);
-        statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 책머리에부터 제5장까지 끊김 없이 연속으로 듣습니다';
+        statusText.innerHTML = '<strong>성우 오디오북 준비됨</strong> · 책머리에부터 부록까지 끊김 없이 연속으로 듣습니다';
       }
 
       audio.addEventListener('loadedmetadata', () => {
