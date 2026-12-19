@@ -77,6 +77,89 @@
     .share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     body.lib-audio-open .share-toast { bottom: 108px; }
     footer { text-align: center; padding: 1.6rem 1rem 2.4rem; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); }
+
+    /* Bogapsa YouTube Channel Banner */
+    .yt-section {
+      max-width: 1080px;
+      margin: 0 auto 2.6rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .yt-card {
+      background: linear-gradient(135deg, color-mix(in srgb, #e52d27 9%, var(--bg-paper)), var(--bg-paper));
+      border: 1px solid color-mix(in srgb, #e52d27 36%, var(--border-soft));
+      border-radius: 14px;
+      padding: 1.25rem 1.45rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .yt-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      flex: 1 1 280px;
+    }
+
+    .yt-badge-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #ff0000;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+    }
+
+    .yt-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .yt-text strong {
+      font-size: 1.04rem;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.16rem;
+    }
+
+    .yt-text small {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .yt-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-yt {
+      background: #e52d27;
+      color: #fff;
+      border-color: #e52d27;
+      font-weight: 600;
+    }
+
+    .btn-yt:hover {
+      background: #c81e19;
+      border-color: #c81e19;
+      color: #fff;
+    }
   </style>
 </head>
 <body class="notranslate">
@@ -101,8 +184,8 @@
     <div class="audio-hub-card">
       <div class="hub-row">
         <div class="hub-info">
-          <strong>🎧 English Audiobook Player — Volume 1: The Danger of Attachment (7 Tracks · 23:14)</strong>
-          <small>Listen continuously from Preface through Appendix with full English voice narration.</small>
+          <strong>🎧 English Audiobook Player — Volumes 1 &amp; 7 (14 Tracks · 32:17)</strong>
+          <small>Listen continuously to Volume 1 (<em>The Danger of Attachment</em>) and Volume 7 (<em>Ordinary Mind Is the Way 5</em>) with full English narration.</small>
         </div>
         <div class="hub-actions">
           <button class="btn btn-primary" id="playAllEnBtn" type="button">🔊 Play English Audiobook</button>
@@ -138,6 +221,23 @@
     <div class="book-grid" id="bookGrid"></div>
   </main>
 
+
+  <section class="yt-section" aria-label="Yeohangsan Bogapsa Temple Official YouTube Channel">
+    <div class="yt-card">
+      <div class="yt-info">
+        <span class="yt-badge-ico" aria-hidden="true">▶</span>
+        <div class="yt-text">
+          <strong>Yeohangsan Bogapsa Temple Official YouTube</strong>
+          <small>Watch original Dharma talks and Gwaneum Fasting Day assemblies on our official YouTube channel.</small>
+        </div>
+      </div>
+      <div class="yt-actions">
+        <a class="btn btn-yt" href="https://youtube.com/channel/UC2awzEHvy5rG0pT-aWEN8kw?si=PaEojnVluTev359M" target="_blank" rel="noopener noreferrer">▶ Visit Bogapsa YouTube</a>
+        <button class="btn" id="copyYtUrlBtn" type="button">📋 Copy Channel Link</button>
+      </div>
+    </div>
+  </section>
+
   <div class="lib-audio-bar hidden" id="libAudioBar" role="region" aria-label="English Audiobook Player">
     <div class="lib-audio-inner">
       <div class="lib-audio-controls">
@@ -172,16 +272,102 @@
 
   <script>
     const BOOKS = [
-      {"vol": "Volume 1", "title": "The Danger of Attachment", "temple": "Bogapsa Gwaneum Fasting Day Assembly", "date": "2023.09.08", "hasEnglishAudio": true, "file": "vol1_the_danger_of_attachment.html", "koFile": "../집착의_무서움_보갑사_법문집-v10.html", "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc", "subtitle": "A single unyielding attachment shakes the boundary between life and death, while a single quiet moment of self-reflection builds the greatest merit."},
-      {"vol": "Volume 2", "title": "The Karma of Binding Oneself", "temple": "Yeohangsan Bogapsa Gwaneum Fasting Day", "date": "2023.10.08", "file": "vol2_the_karma_of_binding_oneself.html", "koFile": "../자승자박의_업_보갑사_법문집-v8.html", "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U", "subtitle": "Both good and ill are created and received by oneself. Letting go of arrogance and returning to humility is the true path of practice."},
-      {"vol": "Volume 3", "title": "Ordinary Mind Is the Way", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.01", "file": "vol3_ordinary_mind_is_the_way.html", "koFile": "../평상심이_도다_보갑사_법문집-v3.html", "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk", "subtitle": "More fearsome than life and death are our daily habits. Establishing the basics of daily life and governing habits opens the Way and happiness."},
-      {"vol": "Volume 4", "title": "Ordinary Mind Is the Way 2", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.04.30", "file": "vol4_ordinary_mind_is_the_way_2.html", "koFile": "../평상심이_도다_2_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ", "subtitle": "Our present actions become our past karma, and sensory stubbornness is Mara. Subduing habits and purifying daily traces opens the Buddha's eye."},
-      {"vol": "Volume 5", "title": "Ordinary Mind Is the Way 3", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.05.30", "file": "vol5_ordinary_mind_is_the_way_3.html", "koFile": "../평상심이_도다_3_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI", "subtitle": "Insisting 'I am right' turns into poison; self-binding attachment is worldly bondage. Reflect with bodhicitta and dissolve karma through single-minded prayer."},
-      {"vol": "Volume 6", "title": "Ordinary Mind Is the Way 4", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.06.28", "file": "vol6_ordinary_mind_is_the_way_4.html", "koFile": "../평상심이_도다_4_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg", "subtitle": "Leaving fragrance wherever we pass and tending our own inner household with single-hearted devotion."},
-      {"vol": "Volume 7", "title": "Ordinary Mind Is the Way 5", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.07.27", "file": "vol7_ordinary_mind_is_the_way_5.html", "koFile": "../평상심이_도다_5_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU", "subtitle": "A competitive heart and forced endurance bind oneself; resting the mind and cultivating filial piety and merit open the gate of cause and effect."},
-      {"vol": "Volume 8", "title": "Ordinary Mind Is the Way 6", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.08.26", "file": "vol8_ordinary_mind_is_the_way_6.html", "koFile": "../평상심이_도다_6_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw", "subtitle": "Rebuilding the six sense-gates through the Buddha's words and shattering the false shadow-self to awaken the true self."},
-      {"vol": "Volume 9", "title": "Ordinary Mind Is the Way 7", "temple": "Bogapsa Jindong Dharma Center", "date": "2016.09.24", "updated": "2026.12.16", "file": "vol9_ordinary_mind_is_the_way_7.html", "koFile": "../평상심이_도다_7_보갑사_법문집.html", "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I", "subtitle": "Hell and Pure Land are shaped right now by our mind and habits. Empty calculating generosity and live humbly within your true measure."}
-    ];
+      {
+            "vol": "Volume 1",
+            "title": "The Danger of Attachment",
+            "temple": "Bogapsa Gwaneum Fasting Day Assembly",
+            "date": "2023.09.08",
+            "hasEnglishAudio": true,
+            "file": "vol1_the_danger_of_attachment.html",
+            "koFile": "../집착의_무서움_보갑사_법문집-v10.html",
+            "youtube": "http://www.youtube.com/watch?v=48Toy5KsDTc",
+            "subtitle": "A single unyielding attachment shakes the boundary between life and death, while a single quiet moment of self-reflection builds the greatest merit.",
+            "audioDuration": "23:14"
+      },
+      {
+            "vol": "Volume 2",
+            "title": "The Karma of Binding Oneself",
+            "temple": "Yeohangsan Bogapsa Gwaneum Fasting Day",
+            "date": "2023.10.08",
+            "file": "vol2_the_karma_of_binding_oneself.html",
+            "koFile": "../자승자박의_업_보갑사_법문집-v8.html",
+            "youtube": "http://www.youtube.com/watch?v=0iF52hDBV5U",
+            "subtitle": "Both good and ill are created and received by oneself. Letting go of arrogance and returning to humility is the true path of practice."
+      },
+      {
+            "vol": "Volume 3",
+            "title": "Ordinary Mind Is the Way",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.04.01",
+            "file": "vol3_ordinary_mind_is_the_way.html",
+            "koFile": "../평상심이_도다_보갑사_법문집-v3.html",
+            "youtube": "http://www.youtube.com/watch?v=niS7_KQJamk",
+            "subtitle": "More fearsome than life and death are our daily habits. Establishing the basics of daily life and governing habits opens the Way and happiness."
+      },
+      {
+            "vol": "Volume 4",
+            "title": "Ordinary Mind Is the Way 2",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.04.30",
+            "file": "vol4_ordinary_mind_is_the_way_2.html",
+            "koFile": "../평상심이_도다_2_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=VHEddsL0FHQ",
+            "subtitle": "Our present actions become our past karma, and sensory stubbornness is Mara. Subduing habits and purifying daily traces opens the Buddha's eye."
+      },
+      {
+            "vol": "Volume 5",
+            "title": "Ordinary Mind Is the Way 3",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.05.30",
+            "file": "vol5_ordinary_mind_is_the_way_3.html",
+            "koFile": "../평상심이_도다_3_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=b6a5Fct1OAI",
+            "subtitle": "Insisting 'I am right' turns into poison; self-binding attachment is worldly bondage. Reflect with bodhicitta and dissolve karma through single-minded prayer."
+      },
+      {
+            "vol": "Volume 6",
+            "title": "Ordinary Mind Is the Way 4",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.06.28",
+            "file": "vol6_ordinary_mind_is_the_way_4.html",
+            "koFile": "../평상심이_도다_4_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=G3XW1v5LGAg",
+            "subtitle": "Leaving fragrance wherever we pass and tending our own inner household with single-hearted devotion."
+      },
+      {
+            "vol": "Volume 7",
+            "title": "Ordinary Mind Is the Way 5",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.07.27",
+            "file": "vol7_ordinary_mind_is_the_way_5.html",
+            "koFile": "../평상심이_도다_5_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=4Bax-O_JnOU",
+            "subtitle": "A competitive heart and forced endurance bind oneself; resting the mind and cultivating filial piety and merit open the gate of cause and effect.",
+            "hasEnglishAudio": true,
+            "audioDuration": "09:03"
+      },
+      {
+            "vol": "Volume 8",
+            "title": "Ordinary Mind Is the Way 6",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.08.26",
+            "file": "vol8_ordinary_mind_is_the_way_6.html",
+            "koFile": "../평상심이_도다_6_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=hU3nrZvVBgw",
+            "subtitle": "Rebuilding the six sense-gates through the Buddha's words and shattering the false shadow-self to awaken the true self."
+      },
+      {
+            "vol": "Volume 9",
+            "title": "Ordinary Mind Is the Way 7",
+            "temple": "Bogapsa Jindong Dharma Center",
+            "date": "2016.09.24",
+            "updated": "2026.12.16",
+            "file": "vol9_ordinary_mind_is_the_way_7.html",
+            "koFile": "../평상심이_도다_7_보갑사_법문집.html",
+            "youtube": "http://www.youtube.com/watch?v=ACXFFR0Cu1I",
+            "subtitle": "Hell and Pure Land are shaped right now by our mind and habits. Empty calculating generosity and live humbly within your true measure."
+      }
+];
 
     const grid = document.getElementById('bookGrid');
     grid.innerHTML = [...BOOKS].reverse().map(b => `
@@ -191,7 +377,7 @@
           <span class="date-badge">${b.date}</span>
           <h2 class="book-title">${b.title}</h2>
           <div class="book-temple">${b.temple}</div>
-          ${b.hasEnglishAudio ? `<div class="pill-badge">🎧 English Audiobook · 23:14</div>` : (b.updated ? `<div class="pill-badge">✨ Newly Added · ${b.updated}</div>` : '')}
+          ${b.hasEnglishAudio ? `<div class="pill-badge">🎧 English Audiobook · ${b.audioDuration || ''}</div>` : (b.updated ? `<div class="pill-badge">✨ Newly Added · ${b.updated}</div>` : '')}
         </div>
         <div class="book-body">
           <p class="book-sub">${b.subtitle}</p>
@@ -229,6 +415,14 @@
       document.getElementById('topShareBtn').addEventListener('click', shareLib);
       document.getElementById('shareLibBtn').addEventListener('click', shareLib);
       document.getElementById('copyLibBtn').addEventListener('click', async () => { const url = getUrl('./'); if (await copyText(url)) showToast('Library link copied to clipboard.'); else window.prompt('Copy this link:', url); });
+      const copyYtUrlBtn = document.getElementById('copyYtUrlBtn');
+      if (copyYtUrlBtn) {
+        copyYtUrlBtn.addEventListener('click', async () => {
+          const url = 'https://youtube.com/channel/UC2awzEHvy5rG0pT-aWEN8kw?si=PaEojnVluTev359M';
+          if (await copyText(url)) showToast('Bogapsa YouTube channel link copied.');
+          else window.prompt('Copy YouTube channel link:', url);
+        });
+      }
       grid.addEventListener('click', e => {
         const sBtn = e.target.closest('.share-book-btn');
         if (!sBtn) return;
@@ -238,7 +432,7 @@
     })();
 
     (function initEnLibraryAudio() {
-      const ALL_TRACKS = [{"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 0, "id": "preface", "title": "Preface — Teachings Drawn from Living Experience", "sources": ["audio/en_vol1_preface.wav", "audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 1, "id": "ch1", "title": "Chapter 01 · The Mischief of a Lingering Spirit", "sources": ["audio/en_vol1_ch1.wav", "audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 2, "id": "ch2", "title": "Chapter 02 · Illness Born of Hatred and Resentment", "sources": ["audio/en_vol1_ch2.wav", "audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 3, "id": "ch3", "title": "Chapter 03 · Virtue That Burns Itself to Give Light", "sources": ["audio/en_vol1_ch3.wav", "audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 4, "id": "ch4", "title": "Chapter 04 · The Highest Merit: Sitting Quietly", "sources": ["audio/en_vol1_ch4.wav", "audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 5, "id": "ch5", "title": "Chapter 05 · Leaving the Body in Peace", "sources": ["audio/en_vol1_ch5.wav", "audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 6, "id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings", "sources": ["audio/en_vol1_appendix.wav", "audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav"]}];
+      const ALL_TRACKS = [{"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 0, "id": "preface", "title": "Preface — Teachings Drawn from Living Experience", "sources": ["audio/en_vol1_preface.wav", "audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.m4a", "../audio/en_vol1_preface.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Preface_—_Teachings_Drawn_from_Living_Experience_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 1, "id": "ch1", "title": "Chapter 01 · The Mischief of a Lingering Spirit", "sources": ["audio/en_vol1_ch1.wav", "audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.m4a", "../audio/en_vol1_ch1.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_1._The_Mischief_of_a_Lingering_Spirit_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 2, "id": "ch2", "title": "Chapter 02 · Illness Born of Hatred and Resentment", "sources": ["audio/en_vol1_ch2.wav", "audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.m4a", "../audio/en_vol1_ch2.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_2._Illness_Born_of_Hatred_and_Resentment_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 3, "id": "ch3", "title": "Chapter 03 · Virtue That Burns Itself to Give Light", "sources": ["audio/en_vol1_ch3.wav", "audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.m4a", "../audio/en_vol1_ch3.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_3._Virtue_That_Burns_Itself_to_Give_Light_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 4, "id": "ch4", "title": "Chapter 04 · The Highest Merit: Sitting Quietly", "sources": ["audio/en_vol1_ch4.wav", "audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.m4a", "../audio/en_vol1_ch4.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_4._The_Highest_Merit_Sitting_Quietly_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 5, "id": "ch5", "title": "Chapter 05 · Leaving the Body in Peace", "sources": ["audio/en_vol1_ch5.wav", "audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.m4a", "../audio/en_vol1_ch5.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Chapter_5._Leaving_the_Body_in_Peace_Leda.wav"]}, {"vol": "Volume 1", "bookTitle": "The Danger of Attachment", "file": "vol1_the_danger_of_attachment.html", "trackIdx": 6, "id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings", "sources": ["audio/en_vol1_appendix.wav", "audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.m4a", "../audio/en_vol1_appendix.wav", "audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav", "../audio/Vol1_The_Danger_of_Attachment_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 0, "id": "preface", "title": "Preface — Ordinary Mind Is the Way, Part 5", "sources": ["audio/en_vol7_preface.wav", "audio/en_vol7_preface.m4a", "../audio/en_vol7_preface.m4a", "../audio/en_vol7_preface.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Preface_—_Ordinary_Mind_Is_the_Way,_Part_Five_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Preface_—_Ordinary_Mind_Is_the_Way,_Part_Five_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 1, "id": "ch1", "title": "Chapter 01 · The Reality of Karma: Refusing to Lose", "sources": ["audio/en_vol7_ch1.wav", "audio/en_vol7_ch1.m4a", "../audio/en_vol7_ch1.m4a", "../audio/en_vol7_ch1.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_1._The_Reality_of_Karma_Refusing_to_Lose_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_1._The_Reality_of_Karma_Refusing_to_Lose_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 2, "id": "ch2", "title": "Chapter 02 · Forgetting Filial Piety and the Wonder of One Hour in the Meditation Hall", "sources": ["audio/en_vol7_ch2.wav", "audio/en_vol7_ch2.m4a", "../audio/en_vol7_ch2.m4a", "../audio/en_vol7_ch2.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_2._Forgetting_Filial_Piety_and_the_Wonder_of_One_Hour_in_the_Meditation__Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_2._Forgetting_Filial_Piety_and_the_Wonder_of_One_Hour_in_the_Meditation__Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 3, "id": "ch3", "title": "Chapter 03 · Four Buddhas Before Suffering and Sharpening a Blade", "sources": ["audio/en_vol7_ch3.wav", "audio/en_vol7_ch3.m4a", "../audio/en_vol7_ch3.m4a", "../audio/en_vol7_ch3.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_3._Four_Buddhas_Before_Suffering_and_Sharpening_a_Blade_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_3._Four_Buddhas_Before_Suffering_and_Sharpening_a_Blade_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 4, "id": "ch4", "title": "Chapter 04 · Self-Love Behind Silken Words and Offering Better Incense", "sources": ["audio/en_vol7_ch4.wav", "audio/en_vol7_ch4.m4a", "../audio/en_vol7_ch4.m4a", "../audio/en_vol7_ch4.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_4._Self-Love_Behind_Silken_Words_and_Offering_Better_Incense_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_4._Self-Love_Behind_Silken_Words_and_Offering_Better_Incense_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 5, "id": "ch5", "title": "Chapter 05 · Sariputra's Venomous Snake Stubbornness and the Exact Return of Effort", "sources": ["audio/en_vol7_ch5.wav", "audio/en_vol7_ch5.m4a", "../audio/en_vol7_ch5.m4a", "../audio/en_vol7_ch5.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_5._Sariputra's_Venomous_Snake_Stubbornness_and_the_Exact_Return_of_Effor_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Chapter_5._Sariputra's_Venomous_Snake_Stubbornness_and_the_Exact_Return_of_Effor_Leda.wav"]}, {"vol": "Volume 7", "bookTitle": "Ordinary Mind Is the Way 5", "file": "vol7_ordinary_mind_is_the_way_5.html", "trackIdx": 6, "id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings", "sources": ["audio/en_vol7_appendix.wav", "audio/en_vol7_appendix.m4a", "../audio/en_vol7_appendix.m4a", "../audio/en_vol7_appendix.wav", "audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav", "../audio/Vol7_Ordinary_Mind_Is_the_Way_5_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_Leda.wav"]}];
       const playAllBtn = document.getElementById('playAllEnBtn');
       const resumeRow = document.getElementById('resumeRow');
       const resumeDesc = document.getElementById('resumeDesc');
@@ -340,7 +534,7 @@
       }
       function playGlobal(idx, startSec) {
         if (idx < 0) idx = 0;
-        if (idx >= ALL_TRACKS.length) { wantPlaying = false; audio.pause(); playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong> · Press Listen to replay'; return; }
+        if (idx >= ALL_TRACKS.length) { wantPlaying = false; audio.pause(); playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>English Audiobooks Complete</strong> · Press Listen to replay'; return; }
         curIdx = idx; curSlot = preferredSlot; hasLoaded = true; wantPlaying = true;
         const tr = ALL_TRACKS[curIdx];
         const offset = (typeof startSec === 'number' && startSec > 0) ? startSec : 0;
@@ -449,11 +643,11 @@
             if (getPrefix(ALL_TRACKS[i]) !== activeMergedPrefix) { nextVol = i; break; }
           }
           if (nextVol !== -1) playGlobal(nextVol, 0);
-          else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong>'; }
+          else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>English Audiobooks Complete</strong>'; }
           return;
         }
         if (curIdx < ALL_TRACKS.length - 1) playGlobal(curIdx + 1, 0);
-        else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>Volume 1 Complete</strong>'; }
+        else { wantPlaying = false; playPauseBtn.textContent = '▶ Listen'; titleEl.innerHTML = '<strong>English Audiobooks Complete</strong>'; }
       });
       seekInput.addEventListener('input', () => { isSeeking = true; });
       seekInput.addEventListener('change', () => {
@@ -472,7 +666,7 @@
       stopBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); const { ch } = getLocalTimeAndDur(); audio.currentTime = ch ? ch.start : 0; seekInput.value = '0'; playPauseBtn.textContent = '▶ Listen'; });
       closeBtn.addEventListener('click', () => { wantPlaying = false; saveResume(true); audio.pause(); showBar(false); });
       rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
-      grid.addEventListener('click', e => { const pBtn = e.target.closest('.play-book-audio-btn'); if (pBtn) playGlobal(0, 0); });
+      grid.addEventListener('click', e => { const pBtn = e.target.closest('.play-book-audio-btn'); if (!pBtn) return; const vol = pBtn.getAttribute('data-vol'); const startIdx = ALL_TRACKS.findIndex(t => t.vol === vol); playGlobal(startIdx !== -1 ? startIdx : 0, 0); });
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveResume(true); else refreshResume(); });
       window.addEventListener('beforeunload', () => saveResume(true));
       refreshResume();
