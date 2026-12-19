@@ -392,7 +392,7 @@
         <div class="book-body">
           <p class="book-sub">${b.subtitle}</p>
           <div class="book-foot">
-            <a class="btn btn-primary" href="${b.file}">📖 Read Anthology</a>
+            <a class="btn btn-primary" href="${b.file}?v=45">📖 Read Anthology</a>
             ${b.hasEnglishAudio ? `<button class="btn play-book-audio-btn" type="button" data-vol="${b.vol}">🎧 Listen</button>` : ''}
             <a class="btn" href="${b.koFile}">🇰🇷 한국어</a>
             <button class="btn share-book-btn" type="button" data-file="${b.file}" data-vol="${b.vol}" data-title="${b.title}">🔗 Share</button>
@@ -683,8 +683,8 @@
     })();
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.getRegistrations().then((regs) => {
-        regs.forEach((r) => r.update().catch(() => {}));
+      navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
       }).catch(() => {});
     }
   </script>
