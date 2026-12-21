@@ -14,8 +14,14 @@
       "icon": "🏔️"
     },
     {
+      "id": "winter",
+      "labelKo": "겨울 풍경",
+      "labelEn": "Winter Scenery",
+      "icon": "❄️"
+    },
+    {
       "id": "seasons",
-      "labelKo": "사계절과 꽃",
+      "labelKo": "계절과 꽃",
       "labelEn": "Seasons & Blossoms",
       "icon": "🌸"
     },
@@ -88,6 +94,87 @@
       "captionEn": "Wide vista across the lush green lotus pond and lantern trails toward the layered peaks of Mount Yeohangsan"
     },
     {
+      "file": "bogapsa_17.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "함박눈이 내려앉은 겨울 대웅보전",
+      "captionKo": "하얀 눈꽃이 지붕과 정원수마다 소복이 쌓여 수묵화처럼 고요한 겨울 보갑사",
+      "titleEn": "Snowfall Over Daeungbojeon in Winter",
+      "captionEn": "Heavy winter snowflakes blanketing the curved tiled roof, courtyard, and evergreens in tranquil white"
+    },
+    {
+      "file": "bogapsa_06.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "눈 내리는 겨울 용왕당과 동자승",
+      "captionKo": "함박눈이 소복이 내려앉은 용왕당 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전",
+      "titleEn": "Snowy Winter at Yongwangdang & Little Monk Figurines",
+      "captionEn": "Snowflakes drifting over Yongwangdang's wooden railing lined with little monk figurines and the snow-covered Daeungbojeon"
+    },
+    {
+      "file": "bogapsa_28.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "여명 속 여항산 설경과 눈꽃 가지",
+      "captionKo": "은은한 새벽 여명이 번지는 여항산 설봉과 눈꽃이 소복이 내려앉은 나뭇가지, 첫 발자국이 찍힌 산사 길",
+      "titleEn": "Dawn Blush & Snow-Blanketed Mount Yeohangsan",
+      "captionEn": "Soft morning glow over snow-dusted Yeohangsan peaks framed by frost-laden branches and a snowy mountain trail"
+    },
+    {
+      "file": "bogapsa_29.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "새벽빛 물든 여항산 능선과 설목",
+      "captionKo": "동트기 전 고요한 여항산 설경과 하얀 눈꽃을 가득 피워낸 도량 한켠의 겨울나무",
+      "titleEn": "Sunrise Glow Over Snowy Ridges & Frosted Tree",
+      "captionEn": "Quiet pre-dawn light rising behind snow-covered mountain ridges and a solitary tree crowned in pure white frost"
+    },
+    {
+      "file": "bogapsa_30.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "눈 쌓인 앞마당과 대웅보전·범종각",
+      "captionKo": "밤새 내린 함박눈이 난간과 앞마당, 범종각과 대웅보전 기와지붕을 포근히 덮은 겨울 아침",
+      "titleEn": "Snow-Covered Courtyard, Bell Pavilion & Daeungbojeon",
+      "captionEn": "Fresh overnight snowfall blanketing the terrace railing, courtyard, bell pavilion, and curved roofs of Daeungbojeon"
+    },
+    {
+      "file": "bogapsa_31.jpg",
+      "category": "winter",
+      "pos": "center 45%",
+      "titleKo": "눈 소복이 쌓인 쉼터 탁자와 대웅보전",
+      "captionKo": "하얀 눈이 두툼하게 쌓인 나무 탁자와 나뭇가지 너머로 고즈넉하게 바라보이는 겨울 대웅보전",
+      "titleEn": "Snow-Laden Bench Table & Daeungbojeon in Winter",
+      "captionEn": "A thick blanket of fresh snow resting on the courtyard wooden bench overlooking Daeungbojeon and snowy peaks"
+    },
+    {
+      "file": "bogapsa_32.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "겨울 하늘을 수놓은 순백의 눈꽃 가지",
+      "captionKo": "맑게 갠 겨울 새벽 하늘을 배경으로 가지마다 탐스럽게 피어난 산사의 순백 눈꽃",
+      "titleEn": "Snow-Crowned Branches Against a Clear Winter Sky",
+      "captionEn": "Delicate winter branches dressed in pure white snow blossoms reaching toward the crisp blue morning sky"
+    },
+    {
+      "file": "bogapsa_33.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "흰 눈을 이고 선 산사 정원과 전각",
+      "captionKo": "동글동글한 정원수마다 하얀 눈모자를 쓰고 고요히 잠긴 보갑사 도량의 겨울 풍경",
+      "titleEn": "Snow-Blanketed Temple Shrubs & Mountain Sanctuary",
+      "captionEn": "Rounded evergreen shrubs capped in deep winter snow beside temple quarters and Daeungbojeon in serene stillness"
+    },
+    {
+      "file": "bogapsa_34.jpg",
+      "category": "winter",
+      "pos": "center 58%",
+      "titleKo": "눈꽃 나무 사이로 바라본 보갑사 설경",
+      "captionKo": "눈꽃이 만개한 겨울나무 사이로 눈 덮인 쉼터와 범종각, 대웅보전이 한 폭의 그림처럼 펼쳐진 도량",
+      "titleEn": "Bogapsa Winter Scenery Framed by Snow-Frosted Trees",
+      "captionEn": "Snow-frosted trees framing the quiet courtyard bench, bell pavilion, and Daeungbojeon on a crisp winter morning"
+    },
+    {
       "file": "bogapsa_15.jpg",
       "category": "seasons",
       "pos": "center center",
@@ -122,24 +209,6 @@
       "captionKo": "붉게 물든 단풍과 대웅보전을 배경으로 채반 가득 깎아 말리는 정겨운 산사의 가을 곶감",
       "titleEn": "Autumn Foliage & Drying Persimmons",
       "captionEn": "Baskets of freshly peeled persimmons drying on the wooden deck against autumn maples and the Dharma hall"
-    },
-    {
-      "file": "bogapsa_17.jpg",
-      "category": "seasons",
-      "pos": "center center",
-      "titleKo": "함박눈이 내려앉은 겨울 대웅보전",
-      "captionKo": "하얀 눈꽃이 지붕과 정원수마다 소복이 쌓여 수묵화처럼 고요한 겨울 보갑사",
-      "titleEn": "Snowfall Over Daeungbojeon in Winter",
-      "captionEn": "Heavy winter snowflakes blanketing the curved tiled roof, courtyard, and evergreens in tranquil white"
-    },
-    {
-      "file": "bogapsa_06.jpg",
-      "category": "seasons",
-      "pos": "center center",
-      "titleKo": "눈 내리는 겨울 용왕당과 동자승",
-      "captionKo": "함박눈이 소복이 내려앉은 용왕당 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전",
-      "titleEn": "Snowy Winter at Yongwangdang & Little Monk Figurines",
-      "captionEn": "Snowflakes drifting over Yongwangdang's wooden railing lined with little monk figurines and the snow-covered Daeungbojeon"
     },
     {
       "file": "bogapsa_27.jpg",
