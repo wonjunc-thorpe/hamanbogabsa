@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v46';
+const CACHE_NAME = 'bogapsa-app-v51';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
   if (pathLower.endsWith('.wav') || pathLower.endsWith('.mp3') || pathLower.endsWith('.m4a')) {
     return;
   }
-  if (event.request.mode === 'navigate' || pathLower.endsWith('.html') || pathLower.endsWith('.json')) {
+  if (event.request.mode === 'navigate' || pathLower.endsWith('.html') || pathLower.endsWith('.json') || pathLower.includes('/photos/')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' }).then((resp) => {
         if (resp && resp.status === 200) {

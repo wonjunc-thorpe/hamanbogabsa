@@ -1366,6 +1366,367 @@
       border-color: #c81e19;
       color: #fff;
     }
+
+    /* Bogapsa Temple Scenery Gallery Category */
+    .scenery-section {
+      max-width: 1080px;
+      margin: 0 auto 2.8rem;
+      padding: 0 1.25rem;
+      font-family: var(--font-sans);
+    }
+
+    .scenery-card-wrap {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      padding: 1.8rem 1.6rem 1.7rem;
+    }
+
+    .scenery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .scenery-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 0.28rem;
+    }
+
+    .scenery-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .scenery-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .scenery-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      white-space: nowrap;
+    }
+
+    .scenery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 900px) {
+      .scenery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .scenery-card-wrap {
+        padding: 1.3rem 1.05rem 1.35rem;
+      }
+      .scenery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scenery-item {
+      background: var(--bg-accent);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .scenery-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 24px rgba(48, 36, 24, 0.12);
+    }
+
+    .scenery-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-gold) 18%, var(--bg-paper)), var(--bg-accent) 95%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scenery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .scenery-item:hover .scenery-thumb img {
+      transform: scale(1.04);
+    }
+
+    .scenery-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      width: 100%;
+      height: 100%;
+    }
+
+    .scenery-placeholder svg {
+      width: 54px;
+      height: 54px;
+      color: var(--accent-gold);
+      opacity: 0.78;
+    }
+
+    .scenery-placeholder span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .scenery-placeholder code {
+      font-size: 0.72rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      color: var(--accent-primary);
+    }
+
+    .scenery-zoom-badge {
+      position: absolute;
+      right: 0.55rem;
+      bottom: 0.55rem;
+      background: rgba(20, 16, 12, 0.62);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      opacity: 0.9;
+    }
+
+    .scenery-meta {
+      padding: 0.85rem 0.95rem 0.95rem;
+      background: var(--bg-paper);
+      flex: 1;
+    }
+
+    .scenery-item-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.22rem;
+      word-break: keep-all;
+    }
+
+    .scenery-item-cap {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* Fullscreen Lightbox Viewer */
+    .scenery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(14, 12, 10, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      font-family: var(--font-sans);
+    }
+
+    .scenery-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
+      background: #1a1714;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(20, 16, 12, 0.65);
+      color: #fff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--accent-primary);
+    }
+
+    .lightbox-prev { left: 0.6rem; }
+    .lightbox-next { right: 0.6rem; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 16, 12, 0.72);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .lightbox-caption-box {
+      text-align: center;
+      color: #f3ece2;
+      max-width: 680px;
+    }
+
+    .lightbox-caption-box strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .lightbox-caption-box small {
+      display: block;
+      font-size: 0.88rem;
+      color: #cfc5b8;
+    }
+
+    .lightbox-counter {
+      font-size: 0.78rem;
+      color: #b7ab9c;
+      margin-top: 0.3rem;
+    }
+
+    .scenery-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .scenery-tab {
+      background: var(--bg-accent);
+      color: var(--text-sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.36rem 0.86rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.18s ease;
+    }
+
+    .scenery-tab:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-primary);
+    }
+
+    .scenery-tab.active {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .scenery-tab-count {
+      font-size: 0.74rem;
+      opacity: 0.82;
+    }
+
+    .scenery-cat-badge {
+      position: absolute;
+      left: 0.55rem;
+      top: 0.55rem;
+      background: rgba(20, 16, 12, 0.64);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.18rem 0.54rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
   </style>
 </head>
 <body>
@@ -1472,6 +1833,39 @@
     <div class="book-grid" id="bookGrid"></div>
   </main>
 
+
+
+  <section class="scenery-section" id="scenerySection" aria-label="보갑사 전경 사진첩">
+    <div class="scenery-card-wrap">
+      <div class="scenery-header">
+        <div>
+          <div class="scenery-kicker">BOGAPSA TEMPLE SCENERY</div>
+          <h2 class="scenery-title">🏔️ 보갑사 전경</h2>
+          <p class="scenery-desc">여항산 자락에 안긴 보갑사 도량의 고요한 풍경과 사계절 모습을 담았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+        </div>
+        <span class="scenery-count-pill" id="sceneryCount">도량 풍경 27점</span>
+      </div>
+      <div class="scenery-tabs" id="sceneryTabs" role="tablist" aria-label="보갑사 사진 카테고리"></div>
+      <div class="scenery-grid" id="sceneryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 보갑사 전경 사진 크게 보기 (라이트박스) -->
+  <div class="scenery-lightbox" id="sceneryLightbox" role="dialog" aria-modal="true" aria-label="보갑사 전경 사진 크게 보기">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">✕</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="이전 사진">‹</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="다음 사진">›</button>
+      </div>
+      <div class="lightbox-caption-box">
+        <strong id="lightboxTitle"></strong>
+        <small id="lightboxCaption"></small>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+      </div>
+    </div>
+  </div>
 
   <section class="yt-section" aria-label="여항산보갑사 유튜브 채널 바로가기">
     <div class="yt-card">
@@ -2029,7 +2423,7 @@ bookCount.textContent = String(books.length);
     // ===== PWA Service Worker & App Install Handler =====
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
       });
     }
 
@@ -2736,6 +3130,242 @@ bookCount.textContent = String(books.length);
 
       window.addEventListener('beforeunload', () => saveGlobalResume(true));
             refreshResumeCard();
+    })();
+
+
+    // ===== 보갑사 전경 사진첩 (카테고리 필터 + photos/gallery.json 자동 연동 + 라이트박스) =====
+    (function initBogapsaScenery() {
+      const BASE_PATH = 'photos/';
+      const DEFAULT_CATEGORIES = [{"id": "all", "labelKo": "전체", "labelEn": "All", "icon": "✨"}, {"id": "grounds", "labelKo": "도량 전경", "labelEn": "Temple Grounds", "icon": "🏔️"}, {"id": "seasons", "labelKo": "사계절과 꽃", "labelEn": "Seasons & Blossoms", "icon": "🌸"}, {"id": "lanterns", "labelKo": "노을과 연등", "labelEn": "Lanterns & Twilight", "icon": "🏮"}, {"id": "hall", "labelKo": "법당과 부처님", "labelEn": "Dharma Hall & Buddhas", "icon": "🙏"}];
+      const DEFAULT_ITEMS = [{"file": "bogapsa_12.jpg", "category": "grounds", "pos": "center center", "titleKo": "여항산에 안긴 보갑사 전경", "captionKo": "맑게 갠 하늘 아래 여항산 주봉과 푸른 정원이 어우러진 대웅보전 앞마당", "titleEn": "Bogapsa Temple Beneath Mount Yeohangsan", "captionEn": "Sunlit courtyard and Daeungbojeon Main Hall framed by the lush green peak of Mount Yeohangsan"}, {"file": "bogapsa_11.jpg", "category": "grounds", "pos": "center center", "titleKo": "대웅보전과 석사자·석등", "captionKo": "고운 단청과 벽화, 법당 앞을 지키는 한 쌍의 석사자와 석등이 어우러진 대웅보전", "titleEn": "Daeungbojeon Main Hall & Stone Lions", "captionEn": "Ornate Dancheong eaves, traditional murals, and white stone lions guarding the front steps of Daeungbojeon"}, {"file": "bogapsa_13.jpg", "category": "grounds", "pos": "center center", "titleKo": "대웅보전 정면과 연꽃 수반", "captionKo": "산안개 낀 고요한 날, 활짝 열린 대웅보전 법당 문과 돌계단 양옆의 푸른 수반", "titleEn": "Front Facade of Daeungbojeon & Lotus Basins", "captionEn": "Open sanctuary doors of Daeungbojeon flanked by dark stone basins of green water plants on a calm, misty day"}, {"file": "bogapsa_01.jpg", "category": "grounds", "pos": "center center", "titleKo": "여항산 보갑사 정원과 연못", "captionKo": "안개 어린 여항산 자락에 안긴 보갑사 도량의 정원과 연못, 산사 길 전경", "titleEn": "Yeohangsan Temple Garden & Lotus Pond", "captionEn": "Bogapsa's serene mountain garden, lotus pond, and stone pathway nestled beneath Mount Yeohangsan"}, {"file": "bogapsa_14.jpg", "category": "grounds", "pos": "center center", "titleKo": "여항산을 바라보는 산사의 흔들의자", "captionKo": "잠시 앉아 연못과 겹겹이 펼쳐진 여항산 능선을 바라보며 마음을 쉬어가는 쉼터", "titleEn": "Mountain-View Wooden Swing Bench", "captionEn": "A quiet wooden swing overlooking the green lotus pond and misty ridges of Mount Yeohangsan"}, {"file": "bogapsa_20.jpg", "category": "grounds", "pos": "center center", "titleKo": "연꽃 연못 너머 여항산과 도량 전경", "captionKo": "싱그러운 연잎이 가득한 연못 너머로 연등 길과 겹겹이 펼쳐진 여항산의 웅장한 산세", "titleEn": "Lotus Pond & Mount Yeohangsan Panorama", "captionEn": "Wide vista across the lush green lotus pond and lantern trails toward the layered peaks of Mount Yeohangsan"}, {"file": "bogapsa_15.jpg", "category": "seasons", "pos": "center center", "titleKo": "연못가에 피어난 노란 나리꽃", "captionKo": "싱그러운 연잎이 가득한 도량 연못가에서 환하게 꽃망울을 터뜨린 여름 나리꽃", "titleEn": "Summer Yellow Lilies by the Lotus Pond", "captionEn": "Radiant golden-yellow lilies blooming beside a lush green lotus pond and terraced stone walls"}, {"file": "bogapsa_16.jpg", "category": "seasons", "pos": "center center", "titleKo": "보랏빛 수국과 푸른 연꽃 연못", "captionKo": "분홍·보랏빛 수국과 드넓은 연잎이 여름 여항산 자락을 수놓은 화사한 풍경", "titleEn": "Purple Hydrangeas & Lush Lotus Pond", "captionEn": "Vibrant purple and pink hydrangeas blooming beside a sea of summer lotus leaves beneath mountain peaks"}, {"file": "bogapsa_04.jpg", "category": "seasons", "pos": "center center", "titleKo": "운무에 싸인 보갑사의 아침", "captionKo": "하얀 산안개가 법당과 앞마당을 포근히 감싸 안은 고요한 산사의 아침", "titleEn": "Misty Morning at Bogapsa Temple", "captionEn": "A serene, contemplative morning as soft mountain mist blankets the Dharma hall and quiet courtyard"}, {"file": "bogapsa_05.jpg", "category": "seasons", "pos": "center 52%", "titleKo": "단풍과 감이 익어가는 가을 도량", "captionKo": "붉게 물든 단풍과 대웅보전을 배경으로 채반 가득 깎아 말리는 정겨운 산사의 가을 곶감", "titleEn": "Autumn Foliage & Drying Persimmons", "captionEn": "Baskets of freshly peeled persimmons drying on the wooden deck against autumn maples and the Dharma hall"}, {"file": "bogapsa_17.jpg", "category": "seasons", "pos": "center center", "titleKo": "함박눈이 내려앉은 겨울 대웅보전", "captionKo": "하얀 눈꽃이 지붕과 정원수마다 소복이 쌓여 수묵화처럼 고요한 겨울 보갑사", "titleEn": "Snowfall Over Daeungbojeon in Winter", "captionEn": "Heavy winter snowflakes blanketing the curved tiled roof, courtyard, and evergreens in tranquil white"}, {"file": "bogapsa_06.jpg", "category": "seasons", "pos": "center center", "titleKo": "눈 내리는 겨울 용왕당과 동자승", "captionKo": "함박눈이 소복이 내려앉은 용왕당 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전", "titleEn": "Snowy Winter at Yongwangdang & Little Monk Figurines", "captionEn": "Snowflakes drifting over Yongwangdang's wooden railing lined with little monk figurines and the snow-covered Daeungbojeon"}, {"file": "bogapsa_27.jpg", "category": "seasons", "pos": "center center", "titleKo": "연꽃 기와 화단과 한련화 정원", "captionKo": "연꽃잎 모양 기와 화단 주위로 주황·노랑·빨강 한련화가 화사하게 피어난 도량 정원", "titleEn": "Lotus-Tile Flower Bed & Nasturtium Garden", "captionEn": "A traditional roof-tile lotus flower bed encircled by bright orange, yellow, and red nasturtiums in the garden"}, {"file": "bogapsa_02.jpg", "category": "lanterns", "pos": "center center", "titleKo": "연등이 어우러진 대웅보전과 종각", "captionKo": "푸른 여항산 녹음 아래 오색 연등이 환하게 걸린 대웅보전과 범종각 앞마당", "titleEn": "Daeungbojeon & Bell Pavilion with Lanterns", "captionEn": "The Main Dharma Hall, bell pavilion, and courtyard adorned with colorful lotus lanterns beneath lush green peaks"}, {"file": "bogapsa_03.jpg", "category": "lanterns", "pos": "center center", "titleKo": "소나무 정원과 오색 연등 길", "captionKo": "푸른 소나무 동산을 따라 정성껏 내걸린 오색 연등의 아름다운 물결", "titleEn": "Pine Garden & Colorful Lotus Lanterns", "captionEn": "Ribbons of colorful lotus lanterns winding gently through Bogapsa's green pine-tree hillside"}, {"file": "bogapsa_18.jpg", "category": "lanterns", "pos": "center center", "titleKo": "노을빛 잔디밭의 석학과 연등", "captionKo": "분홍빛 저녁노을 아래 푸른 잔디밭에 마주 선 한 쌍의 석학과 은은한 연등 행렬", "titleEn": "Stone Cranes & Lanterns at Dusk", "captionEn": "A pair of serene stone cranes standing on the green lawn beneath a rosy evening sky and glowing lanterns"}, {"file": "bogapsa_19.jpg", "category": "lanterns", "pos": "center center", "titleKo": "황혼녘 연등이 켜진 산사 길", "captionKo": "붉은 노을이 여항산 능선을 물들일 무렵 오색 연등과 가로등이 도량 길을 밝히는 저녁", "titleEn": "Twilight Lantern-Lit Temple Trail", "captionEn": "Colorful lotus lanterns and warm pathway lights illuminating the stone temple walkway under a glowing twilight sky"}, {"file": "bogapsa_21.jpg", "category": "lanterns", "pos": "center center", "titleKo": "분홍빛 노을과 소나무 연등", "captionKo": "붉게 물든 저녁 하늘 아래 우람한 소나무 사이로 오색 연등이 걸린 산사의 황혼", "titleEn": "Pink Twilight & Pine-Tree Lanterns", "captionEn": "Colorful lotus lanterns strung between tall mountain pines beneath a soft pink evening sky"}, {"file": "bogapsa_22.jpg", "category": "lanterns", "pos": "center center", "titleKo": "연등과 불빛이 밝히는 보갑사의 밤", "captionKo": "어둠이 내린 산사 잔디밭과 석학 뒤로 오색 연등과 도량 불빛이 은은히 빛나는 야경", "titleEn": "Night View of Lantern-Lit Bogapsa", "captionEn": "Rows of glowing lotus lanterns and temple lights illuminating the lawn, stone cranes, and hillside at night"}, {"file": "bogapsa_23.jpg", "category": "lanterns", "pos": "center center", "titleKo": "황혼녘 연등과 산사의 흔들의자", "captionKo": "산안개 낀 저녁 하늘 아래 오색 연등과 배롱나무 꽃이 어우러진 도량의 흔들의자 쉼터", "titleEn": "Twilight Swing Bench & Glowing Lanterns", "captionEn": "The wooden swing bench framed by colorful evening lanterns and crape myrtle blossoms under a misty dusk sky"}, {"file": "bogapsa_07.jpg", "category": "hall", "pos": "center center", "titleKo": "대웅보전 부처님과 관음재일 법상", "captionKo": "천불과 단청 아래 모셔진 황금 석가모니불과 관음재일 법문이 설해지는 목탁·법상", "titleEn": "Main Hall Buddha & Dharma Teaching Seat", "captionEn": "The golden Shakyamuni Buddha flanked by thousand miniature Buddhas above the Dharma seat and wooden moktak"}, {"file": "bogapsa_08.jpg", "category": "hall", "pos": "center 35%", "titleKo": "천수천안 관세음보살", "captionKo": "자비의 천 손과 천 눈으로 중생을 살피시는 황금 천수천안 관세음보살님 존상", "titleEn": "Thousand-Armed Avalokiteshvara", "captionEn": "The radiant golden Thousand-Armed, Thousand-Eyed Bodhisattva of Compassion enshrined in the sanctuary"}, {"file": "bogapsa_09.jpg", "category": "hall", "pos": "center 40%", "titleKo": "대웅보전 단청 닫집과 석가모니불", "captionKo": "화려한 용과 연꽃 단청 닫집 아래 자비로운 미소로 앉아 계신 대웅보전 본존불", "titleEn": "Ornate Dancheong Canopy & Shakyamuni Buddha", "captionEn": "The serene main Buddha seated beneath an intricate traditional Dancheong canopy of dragons and lotuses"}, {"file": "bogapsa_10.jpg", "category": "hall", "pos": "center 45%", "titleKo": "부처님과 정성 어린 꽃·과일 공양", "captionKo": "연꽃과 촛불, 계절 과일 공양이 정갈하게 올린 대웅보전 불단의 장엄한 모습", "titleEn": "Shakyamuni Buddha & Devotional Offerings", "captionEn": "The main altar gracefully adorned with lotus blossoms, candles, and abundant seasonal fruit offerings"}, {"file": "bogapsa_24.jpg", "category": "hall", "pos": "center 35%", "titleKo": "연못 위 탄생불(아기부처님)과 백상", "captionKo": "맑은 연못 위 흰 코끼리와 분홍 연꽃좌대에 모셔진 황금 탄생불과 촛불 공양단", "titleEn": "Baby Buddha on White Elephant by the Pond", "captionEn": "A golden Baby Buddha standing on a pink lotus and white elephant above the tranquil temple pond and candle shrine"}, {"file": "bogapsa_26.jpg", "category": "hall", "pos": "center center", "titleKo": "웅장한 닫집과 삼존불·천불전 전경", "captionKo": "화려한 붉은 단청 닫집 아래 석가모니부처님과 좌우 협시보살, 벽면 가득 모셔진 천불의 장엄한 모습", "titleEn": "Grand Panoramic View of Daeungbojeon Sanctuary", "captionEn": "Sweeping interior view of the towering crimson Dancheong canopy, Buddha triad, and walls of golden miniature Buddhas"}, {"file": "bogapsa_25.jpg", "category": "hall", "pos": "center 40%", "titleKo": "연등과 천불이 장엄한 대웅보전 본존불", "captionKo": "주황·분홍 연등과 천불, 화사한 꽃공양이 어우러진 대웅보전 석가모니부처님", "titleEn": "Shakyamuni Buddha Framed by Lotus Lanterns", "captionEn": "The golden Shakyamuni Buddha in Daeungbojeon adorned with colorful lotus lanterns, blossoms, and thousand miniature Buddhas"}];
+      const tabsEl = document.getElementById('sceneryTabs');
+      const gridEl = document.getElementById('sceneryGrid');
+      const countEl = document.getElementById('sceneryCount');
+      const lb = document.getElementById('sceneryLightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbCaption = document.getElementById('lightboxCaption');
+      const lbCounter = document.getElementById('lightboxCounter');
+      const lbClose = document.getElementById('lightboxClose');
+      const lbPrev = document.getElementById('lightboxPrev');
+      const lbNext = document.getElementById('lightboxNext');
+      const toastEl = document.getElementById('shareToast');
+      if (!gridEl) return;
+
+      const IS_KO = true;
+      let categories = DEFAULT_CATEGORIES.slice();
+      let items = DEFAULT_ITEMS.slice();
+      let activeCat = 'all';
+      let loadedUrls = {};
+      let currentLbFile = null;
+      let touchStartX = 0;
+
+      const PLACEHOLDER_SVG = '<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        + '<path d="M10 60L28 36L42 52L54 38L70 60H10Z" />'
+        + '<path d="M24 30C32 26 48 26 56 30" />'
+        + '<path d="M28 24C34 21 46 21 52 24" opacity="0.7" />'
+        + '<circle cx="58" cy="20" r="5" opacity="0.65" />'
+        + '</svg>';
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getTitle(it) {
+        return IS_KO ? (it.titleKo || it.title || it.titleEn || '') : (it.titleEn || it.title || it.titleKo || '');
+      }
+
+      function getCaption(it) {
+        return IS_KO ? (it.captionKo || it.caption || it.captionEn || '') : (it.captionEn || it.caption || it.captionKo || '');
+      }
+
+      function getCatLabel(catId) {
+        const c = categories.find(x => x.id === catId);
+        if (!c) return '';
+        return IS_KO ? (c.labelKo || c.labelEn || '') : (c.labelEn || c.labelKo || '');
+      }
+
+      function getFilteredItems() {
+        return activeCat === 'all' ? items : items.filter(it => it.category === activeCat);
+      }
+
+      function getCandidateUrls(file) {
+        if (!file) return [];
+        if (/^https?:\/\//i.test(file)) return [file];
+        const clean = file.replace(/^\.?\/?photos\//i, '');
+        const stem = clean.replace(/\.(?:jpe?g|png|webp)$/i, '');
+        const list = [BASE_PATH + clean];
+        ['.jpg', '.jpeg', '.png', '.webp'].forEach(ext => {
+          const u = BASE_PATH + stem + ext;
+          if (!list.includes(u)) list.push(u);
+        });
+        return list;
+      }
+
+      function showNotice(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function renderTabs() {
+        if (!tabsEl) return;
+        tabsEl.innerHTML = categories.map(cat => {
+          const cnt = cat.id === 'all' ? items.length : items.filter(it => it.category === cat.id).length;
+          if (cat.id !== 'all' && cnt === 0) return '';
+          const label = esc(IS_KO ? (cat.labelKo || cat.labelEn) : (cat.labelEn || cat.labelKo));
+          const isAct = cat.id === activeCat;
+          return '<button class="scenery-tab' + (isAct ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '" data-cat="' + esc(cat.id) + '">'
+            + '<span aria-hidden="true">' + esc(cat.icon || '') + '</span>'
+            + '<span>' + label + '</span>'
+            + '<span class="scenery-tab-count">(' + cnt + ')</span>'
+            + '</button>';
+        }).join('');
+      }
+
+      function renderScenery() {
+        renderTabs();
+        const filtered = getFilteredItems();
+        if (countEl) countEl.textContent = '도량 풍경 ' + filtered.length + '점';
+        gridEl.innerHTML = filtered.map((it, idx) => {
+          const title = esc(getTitle(it));
+          const cap = esc(getCaption(it));
+          const catBadge = getCatLabel(it.category);
+          const fileHint = esc((it.file || '').replace(/^\.?\/?photos\//i, ''));
+          const knownUrl = loadedUrls[it.file];
+          const posStyle = it.pos ? ' style="object-position:' + esc(it.pos) + ';"' : '';
+          const thumbInner = knownUrl
+            ? ('<img src="' + esc(encodeURI(knownUrl)) + '" alt="' + title + '" loading="lazy"' + posStyle + ' /><span class="scenery-zoom-badge">🔍 크게 보기</span>')
+            : ('<div class="scenery-placeholder">' + PLACEHOLDER_SVG + '<span>사진 준비 중</span><code>photos/' + fileHint + '</code></div>');
+          return '<article class="scenery-item" data-file="' + esc(it.file) + '" tabindex="0" role="button" aria-label="' + title + '">'
+            + '<div class="scenery-thumb" data-thumb-file="' + esc(it.file) + '">'
+            + (catBadge ? '<span class="scenery-cat-badge">' + esc(catBadge) + '</span>' : '')
+            + thumbInner
+            + '</div>'
+            + '<div class="scenery-meta">'
+            + '<h3 class="scenery-item-title">' + title + '</h3>'
+            + '<p class="scenery-item-cap">' + cap + '</p>'
+            + '</div>'
+            + '</article>';
+        }).join('');
+
+        filtered.forEach(it => {
+          if (loadedUrls[it.file]) return;
+          const candidates = getCandidateUrls(it.file);
+          if (!candidates.length) return;
+          let attempt = 0;
+          const tryNext = () => {
+            if (attempt >= candidates.length) return;
+            const url = candidates[attempt++];
+            const probe = new Image();
+            probe.onload = () => {
+              loadedUrls[it.file] = url;
+              const thumb = gridEl.querySelector('[data-thumb-file="' + CSS.escape(it.file) + '"]');
+              if (thumb) {
+                const catBadge = getCatLabel(it.category);
+                const posStyle = it.pos ? ' style="object-position:' + esc(it.pos) + ';"' : '';
+                thumb.innerHTML = (catBadge ? '<span class="scenery-cat-badge">' + esc(catBadge) + '</span>' : '')
+                  + '<img src="' + esc(encodeURI(url)) + '" alt="' + esc(getTitle(it)) + '" loading="lazy"' + posStyle + ' />'
+                  + '<span class="scenery-zoom-badge">🔍 크게 보기</span>';
+              }
+            };
+            probe.onerror = tryNext;
+            probe.src = encodeURI(url);
+          };
+          tryNext();
+        });
+      }
+
+      function getLoadedFiltered() {
+        return getFilteredItems().filter(it => !!loadedUrls[it.file]);
+      }
+
+      function openLightboxByFile(fileKey) {
+        const item = items.find(it => it.file === fileKey);
+        if (!item) return;
+        const url = loadedUrls[fileKey];
+        if (!url) {
+          showNotice('photos/' + item.file + ' 파일을 저장소에 올리면 사진이 표시됩니다.');
+          return;
+        }
+        currentLbFile = fileKey;
+        const loadedList = getLoadedFiltered();
+        const pos = loadedList.findIndex(it => it.file === fileKey);
+        const catBadge = getCatLabel(item.category);
+        lbImg.src = encodeURI(url);
+        lbImg.alt = getTitle(item);
+        lbTitle.textContent = (catBadge ? '[' + catBadge + '] ' : '') + getTitle(item);
+        lbCaption.textContent = getCaption(item);
+        lbCounter.textContent = (pos >= 0 ? (pos + 1) : 1) + ' / ' + Math.max(1, loadedList.length);
+        const multi = loadedList.length > 1;
+        lbPrev.style.display = multi ? 'inline-flex' : 'none';
+        lbNext.style.display = multi ? 'inline-flex' : 'none';
+        lb.classList.add('open');
+      }
+
+      function stepLightbox(dir) {
+        const loadedList = getLoadedFiltered();
+        if (loadedList.length <= 1) return;
+        const pos = loadedList.findIndex(it => it.file === currentLbFile);
+        const nextPos = ((pos >= 0 ? pos : 0) + dir + loadedList.length) % loadedList.length;
+        openLightboxByFile(loadedList[nextPos].file);
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+      }
+
+      if (tabsEl) {
+        tabsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.scenery-tab');
+          if (!btn) return;
+          activeCat = btn.getAttribute('data-cat') || 'all';
+          renderScenery();
+        });
+      }
+
+      gridEl.addEventListener('click', (e) => {
+        const card = e.target.closest('.scenery-item');
+        if (!card) return;
+        openLightboxByFile(card.getAttribute('data-file'));
+      });
+      gridEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('.scenery-item');
+          if (!card) return;
+          e.preventDefault();
+          openLightboxByFile(card.getAttribute('data-file'));
+        }
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+      if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+      if (lb) {
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+        lb.addEventListener('touchstart', (e) => { if (e.changedTouches && e.changedTouches[0]) touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches[0]) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (!lb || !lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      fetch('photos/gallery.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && Array.isArray(data.categories) && data.categories.length) categories = data.categories;
+          if (data && Array.isArray(data.items) && data.items.length) items = data.items;
+        })
+        .catch(() => {})
+        .finally(() => renderScenery());
     })();
 
   </script>
