@@ -1,1 +1,280 @@
-
+{
+  "updated": "2026.12.21",
+  "categories": [
+    {
+      "id": "all",
+      "labelKo": "전체",
+      "labelEn": "All",
+      "icon": "✨"
+    },
+    {
+      "id": "grounds",
+      "labelKo": "도량 전경",
+      "labelEn": "Temple Grounds",
+      "icon": "🏔️"
+    },
+    {
+      "id": "seasons",
+      "labelKo": "사계절과 꽃",
+      "labelEn": "Seasons & Blossoms",
+      "icon": "🌸"
+    },
+    {
+      "id": "lanterns",
+      "labelKo": "노을과 연등",
+      "labelEn": "Lanterns & Twilight",
+      "icon": "🏮"
+    },
+    {
+      "id": "hall",
+      "labelKo": "법당과 부처님",
+      "labelEn": "Dharma Hall & Buddhas",
+      "icon": "🙏"
+    }
+  ],
+  "items": [
+    {
+      "file": "bogapsa_12.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "여항산에 안긴 보갑사 전경",
+      "captionKo": "맑게 갠 하늘 아래 여항산 주봉과 푸른 정원이 어우러진 대웅보전 앞마당",
+      "titleEn": "Bogapsa Temple Beneath Mount Yeohangsan",
+      "captionEn": "Sunlit courtyard and Daeungbojeon Main Hall framed by the lush green peak of Mount Yeohangsan"
+    },
+    {
+      "file": "bogapsa_11.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "대웅보전과 석사자·석등",
+      "captionKo": "고운 단청과 벽화, 법당 앞을 지키는 한 쌍의 석사자와 석등이 어우러진 대웅보전",
+      "titleEn": "Daeungbojeon Main Hall & Stone Lions",
+      "captionEn": "Ornate Dancheong eaves, traditional murals, and white stone lions guarding the front steps of Daeungbojeon"
+    },
+    {
+      "file": "bogapsa_13.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "대웅보전 정면과 연꽃 수반",
+      "captionKo": "산안개 낀 고요한 날, 활짝 열린 대웅보전 법당 문과 돌계단 양옆의 푸른 수반",
+      "titleEn": "Front Facade of Daeungbojeon & Lotus Basins",
+      "captionEn": "Open sanctuary doors of Daeungbojeon flanked by dark stone basins of green water plants on a calm, misty day"
+    },
+    {
+      "file": "bogapsa_01.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "여항산 보갑사 정원과 연못",
+      "captionKo": "안개 어린 여항산 자락에 안긴 보갑사 도량의 정원과 연못, 산사 길 전경",
+      "titleEn": "Yeohangsan Temple Garden & Lotus Pond",
+      "captionEn": "Bogapsa's serene mountain garden, lotus pond, and stone pathway nestled beneath Mount Yeohangsan"
+    },
+    {
+      "file": "bogapsa_14.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "여항산을 바라보는 산사의 흔들의자",
+      "captionKo": "잠시 앉아 연못과 겹겹이 펼쳐진 여항산 능선을 바라보며 마음을 쉬어가는 쉼터",
+      "titleEn": "Mountain-View Wooden Swing Bench",
+      "captionEn": "A quiet wooden swing overlooking the green lotus pond and misty ridges of Mount Yeohangsan"
+    },
+    {
+      "file": "bogapsa_20.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "연꽃 연못 너머 여항산과 도량 전경",
+      "captionKo": "싱그러운 연잎이 가득한 연못 너머로 연등 길과 겹겹이 펼쳐진 여항산의 웅장한 산세",
+      "titleEn": "Lotus Pond & Mount Yeohangsan Panorama",
+      "captionEn": "Wide vista across the lush green lotus pond and lantern trails toward the layered peaks of Mount Yeohangsan"
+    },
+    {
+      "file": "bogapsa_15.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "연못가에 피어난 노란 나리꽃",
+      "captionKo": "싱그러운 연잎이 가득한 도량 연못가에서 환하게 꽃망울을 터뜨린 여름 나리꽃",
+      "titleEn": "Summer Yellow Lilies by the Lotus Pond",
+      "captionEn": "Radiant golden-yellow lilies blooming beside a lush green lotus pond and terraced stone walls"
+    },
+    {
+      "file": "bogapsa_16.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "보랏빛 수국과 푸른 연꽃 연못",
+      "captionKo": "분홍·보랏빛 수국과 드넓은 연잎이 여름 여항산 자락을 수놓은 화사한 풍경",
+      "titleEn": "Purple Hydrangeas & Lush Lotus Pond",
+      "captionEn": "Vibrant purple and pink hydrangeas blooming beside a sea of summer lotus leaves beneath mountain peaks"
+    },
+    {
+      "file": "bogapsa_04.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "운무에 싸인 보갑사의 아침",
+      "captionKo": "하얀 산안개가 법당과 앞마당을 포근히 감싸 안은 고요한 산사의 아침",
+      "titleEn": "Misty Morning at Bogapsa Temple",
+      "captionEn": "A serene, contemplative morning as soft mountain mist blankets the Dharma hall and quiet courtyard"
+    },
+    {
+      "file": "bogapsa_05.jpg",
+      "category": "seasons",
+      "pos": "center 52%",
+      "titleKo": "단풍과 감이 익어가는 가을 도량",
+      "captionKo": "붉게 물든 단풍과 대웅보전을 배경으로 채반 가득 깎아 말리는 정겨운 산사의 가을 곶감",
+      "titleEn": "Autumn Foliage & Drying Persimmons",
+      "captionEn": "Baskets of freshly peeled persimmons drying on the wooden deck against autumn maples and the Dharma hall"
+    },
+    {
+      "file": "bogapsa_17.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "함박눈이 내려앉은 겨울 대웅보전",
+      "captionKo": "하얀 눈꽃이 지붕과 정원수마다 소복이 쌓여 수묵화처럼 고요한 겨울 보갑사",
+      "titleEn": "Snowfall Over Daeungbojeon in Winter",
+      "captionEn": "Heavy winter snowflakes blanketing the curved tiled roof, courtyard, and evergreens in tranquil white"
+    },
+    {
+      "file": "bogapsa_06.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "눈 내리는 겨울 용왕당과 동자승",
+      "captionKo": "함박눈이 소복이 내려앉은 용왕당 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전",
+      "titleEn": "Snowy Winter at Yongwangdang & Little Monk Figurines",
+      "captionEn": "Snowflakes drifting over Yongwangdang's wooden railing lined with little monk figurines and the snow-covered Daeungbojeon"
+    },
+    {
+      "file": "bogapsa_27.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "연꽃 기와 화단과 한련화 정원",
+      "captionKo": "연꽃잎 모양 기와 화단 주위로 주황·노랑·빨강 한련화가 화사하게 피어난 도량 정원",
+      "titleEn": "Lotus-Tile Flower Bed & Nasturtium Garden",
+      "captionEn": "A traditional roof-tile lotus flower bed encircled by bright orange, yellow, and red nasturtiums in the garden"
+    },
+    {
+      "file": "bogapsa_02.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "연등이 어우러진 대웅보전과 종각",
+      "captionKo": "푸른 여항산 녹음 아래 오색 연등이 환하게 걸린 대웅보전과 범종각 앞마당",
+      "titleEn": "Daeungbojeon & Bell Pavilion with Lanterns",
+      "captionEn": "The Main Dharma Hall, bell pavilion, and courtyard adorned with colorful lotus lanterns beneath lush green peaks"
+    },
+    {
+      "file": "bogapsa_03.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "소나무 정원과 오색 연등 길",
+      "captionKo": "푸른 소나무 동산을 따라 정성껏 내걸린 오색 연등의 아름다운 물결",
+      "titleEn": "Pine Garden & Colorful Lotus Lanterns",
+      "captionEn": "Ribbons of colorful lotus lanterns winding gently through Bogapsa's green pine-tree hillside"
+    },
+    {
+      "file": "bogapsa_18.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "노을빛 잔디밭의 석학과 연등",
+      "captionKo": "분홍빛 저녁노을 아래 푸른 잔디밭에 마주 선 한 쌍의 석학과 은은한 연등 행렬",
+      "titleEn": "Stone Cranes & Lanterns at Dusk",
+      "captionEn": "A pair of serene stone cranes standing on the green lawn beneath a rosy evening sky and glowing lanterns"
+    },
+    {
+      "file": "bogapsa_19.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "황혼녘 연등이 켜진 산사 길",
+      "captionKo": "붉은 노을이 여항산 능선을 물들일 무렵 오색 연등과 가로등이 도량 길을 밝히는 저녁",
+      "titleEn": "Twilight Lantern-Lit Temple Trail",
+      "captionEn": "Colorful lotus lanterns and warm pathway lights illuminating the stone temple walkway under a glowing twilight sky"
+    },
+    {
+      "file": "bogapsa_21.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "분홍빛 노을과 소나무 연등",
+      "captionKo": "붉게 물든 저녁 하늘 아래 우람한 소나무 사이로 오색 연등이 걸린 산사의 황혼",
+      "titleEn": "Pink Twilight & Pine-Tree Lanterns",
+      "captionEn": "Colorful lotus lanterns strung between tall mountain pines beneath a soft pink evening sky"
+    },
+    {
+      "file": "bogapsa_22.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "연등과 불빛이 밝히는 보갑사의 밤",
+      "captionKo": "어둠이 내린 산사 잔디밭과 석학 뒤로 오색 연등과 도량 불빛이 은은히 빛나는 야경",
+      "titleEn": "Night View of Lantern-Lit Bogapsa",
+      "captionEn": "Rows of glowing lotus lanterns and temple lights illuminating the lawn, stone cranes, and hillside at night"
+    },
+    {
+      "file": "bogapsa_23.jpg",
+      "category": "lanterns",
+      "pos": "center center",
+      "titleKo": "황혼녘 연등과 산사의 흔들의자",
+      "captionKo": "산안개 낀 저녁 하늘 아래 오색 연등과 배롱나무 꽃이 어우러진 도량의 흔들의자 쉼터",
+      "titleEn": "Twilight Swing Bench & Glowing Lanterns",
+      "captionEn": "The wooden swing bench framed by colorful evening lanterns and crape myrtle blossoms under a misty dusk sky"
+    },
+    {
+      "file": "bogapsa_07.jpg",
+      "category": "hall",
+      "pos": "center center",
+      "titleKo": "대웅보전 부처님과 관음재일 법상",
+      "captionKo": "천불과 단청 아래 모셔진 황금 석가모니불과 관음재일 법문이 설해지는 목탁·법상",
+      "titleEn": "Main Hall Buddha & Dharma Teaching Seat",
+      "captionEn": "The golden Shakyamuni Buddha flanked by thousand miniature Buddhas above the Dharma seat and wooden moktak"
+    },
+    {
+      "file": "bogapsa_08.jpg",
+      "category": "hall",
+      "pos": "center 35%",
+      "titleKo": "천수천안 관세음보살",
+      "captionKo": "자비의 천 손과 천 눈으로 중생을 살피시는 황금 천수천안 관세음보살님 존상",
+      "titleEn": "Thousand-Armed Avalokiteshvara",
+      "captionEn": "The radiant golden Thousand-Armed, Thousand-Eyed Bodhisattva of Compassion enshrined in the sanctuary"
+    },
+    {
+      "file": "bogapsa_09.jpg",
+      "category": "hall",
+      "pos": "center 40%",
+      "titleKo": "대웅보전 단청 닫집과 석가모니불",
+      "captionKo": "화려한 용과 연꽃 단청 닫집 아래 자비로운 미소로 앉아 계신 대웅보전 본존불",
+      "titleEn": "Ornate Dancheong Canopy & Shakyamuni Buddha",
+      "captionEn": "The serene main Buddha seated beneath an intricate traditional Dancheong canopy of dragons and lotuses"
+    },
+    {
+      "file": "bogapsa_10.jpg",
+      "category": "hall",
+      "pos": "center 45%",
+      "titleKo": "부처님과 정성 어린 꽃·과일 공양",
+      "captionKo": "연꽃과 촛불, 계절 과일 공양이 정갈하게 올린 대웅보전 불단의 장엄한 모습",
+      "titleEn": "Shakyamuni Buddha & Devotional Offerings",
+      "captionEn": "The main altar gracefully adorned with lotus blossoms, candles, and abundant seasonal fruit offerings"
+    },
+    {
+      "file": "bogapsa_24.jpg",
+      "category": "hall",
+      "pos": "center 35%",
+      "titleKo": "연못 위 탄생불(아기부처님)과 백상",
+      "captionKo": "맑은 연못 위 흰 코끼리와 분홍 연꽃좌대에 모셔진 황금 탄생불과 촛불 공양단",
+      "titleEn": "Baby Buddha on White Elephant by the Pond",
+      "captionEn": "A golden Baby Buddha standing on a pink lotus and white elephant above the tranquil temple pond and candle shrine"
+    },
+    {
+      "file": "bogapsa_26.jpg",
+      "category": "hall",
+      "pos": "center center",
+      "titleKo": "웅장한 닫집과 삼존불·천불전 전경",
+      "captionKo": "화려한 붉은 단청 닫집 아래 석가모니부처님과 좌우 협시보살, 벽면 가득 모셔진 천불의 장엄한 모습",
+      "titleEn": "Grand Panoramic View of Daeungbojeon Sanctuary",
+      "captionEn": "Sweeping interior view of the towering crimson Dancheong canopy, Buddha triad, and walls of golden miniature Buddhas"
+    },
+    {
+      "file": "bogapsa_25.jpg",
+      "category": "hall",
+      "pos": "center 40%",
+      "titleKo": "연등과 천불이 장엄한 대웅보전 본존불",
+      "captionKo": "주황·분홍 연등과 천불, 화사한 꽃공양이 어우러진 대웅보전 석가모니부처님",
+      "titleEn": "Shakyamuni Buddha Framed by Lotus Lanterns",
+      "captionEn": "The golden Shakyamuni Buddha in Daeungbojeon adorned with colorful lotus lanterns, blossoms, and thousand miniature Buddhas"
+    }
+  ]
+}
