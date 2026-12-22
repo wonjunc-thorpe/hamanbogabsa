@@ -1,1312 +1,175 @@
 <!DOCTYPE html>
-<html lang="en" translate="no" class="notranslate">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ordinary Mind Is the Way 6 — Bogapsa Dharma Talks Vol. 8</title>
+  <title>Ordinary Mind Is the Way 6 — Bogapsa Dharma Talks (Vol. 8 · English Edition)</title>
   <meta name="theme-color" content="#7a3e2d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bogapsa Library" />
   <link rel="manifest" href="../manifest.json" />
   <link rel="apple-touch-icon" href="../icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #efe9de;
-      --bg-paper: #fffdf9;
-      --bg-accent: #f4ede1;
-      --bg-quote: #f7f1e6;
-      --text-main: #26221e;
-      --text-sub: #5c534a;
-      --text-muted: #8a7f73;
-      --accent-primary: #7a3e2d;
-      --accent-gold: #a9844f;
-      --accent-ink: #3c342d;
-      --border-soft: #e3d9c8;
-      --shadow-paper: 0 12px 32px rgba(48, 36, 24, 0.09);
-      --font-serif: 'Noto Serif', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --base-font-size: 19px;
+      --bg-page: #efe9de; --bg-paper: #fffdf9; --bg-accent: #f4ede1; --bg-quote: #f7f1e6;
+      --text-main: #26221e; --text-sub: #5c534a; --text-muted: #8a7f73;
+      --accent-primary: #7a3e2d; --accent-gold: #a9844f; --accent-ink: #3c342d;
+      --border-soft: #e3d9c8; --shadow-paper: 0 12px 32px rgba(48, 36, 24, 0.09);
+      --font-serif: 'Noto Serif', 'Georgia', serif;
+      --font-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --base-font-size: 20px;
     }
-
     body.theme-dark {
-      --bg-page: #141210;
-      --bg-paper: #211e1b;
-      --bg-accent: #2a2622;
-      --bg-quote: #28231e;
-      --text-main: #e7dfd5;
-      --text-sub: #bfb4a7;
-      --text-muted: #8e8377;
-      --accent-primary: #d4896e;
-      --accent-gold: #cba870;
-      --accent-ink: #d9cfc4;
-      --border-soft: #3a342e;
-      --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --bg-page: #141210; --bg-paper: #211e1b; --bg-accent: #2a2622; --bg-quote: #28231e;
+      --text-main: #e7dfd5; --text-sub: #bfb4a7; --text-muted: #8e8377;
+      --accent-primary: #d4896e; --accent-gold: #cba870; --accent-ink: #d9cfc4;
+      --border-soft: #3a342e; --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: var(--font-serif);
-      font-size: var(--base-font-size);
-      line-height: 1.88;
-      letter-spacing: -0.015em;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      padding-bottom: 24px;
+      background-color: var(--bg-page); color: var(--text-main);
+      font-family: var(--font-serif); font-size: var(--base-font-size); line-height: 1.92;
+      transition: background-color 0.3s ease, color 0.3s ease; padding-bottom: 24px;
     }
-
-    body.audio-open {
-      padding-bottom: 92px;
-    }
-
-    /* Reading Progress Bar */
-    #progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
-      z-index: 1000;
-      transition: width 0.1s linear;
-    }
-
-    /* Top Control Bar (Horizontal Optimized) */
+    body.audio-open { padding-bottom: 108px; }
+    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary)); z-index: 1000; transition: width 0.1s linear; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 900;
-      background: color-mix(in srgb, var(--bg-paper) 94%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 0.55rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
+      position: sticky; top: 0; z-index: 900;
+      background: color-mix(in srgb, var(--bg-paper) 94%, transparent); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft); padding: 0.55rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-family: var(--font-sans); font-size: 0.84rem;
     }
-
-    .topbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .topbar-title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      color: var(--text-main);
-      font-size: 0.94rem;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-
-    .topbar-badge {
-      font-size: 0.72rem;
-      color: var(--accent-primary);
-      border: 1px solid var(--border-soft);
-      background: var(--bg-accent);
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
+    .topbar::-webkit-scrollbar { display: none; }
+    .topbar-left { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; white-space: nowrap; }
+    .topbar-title { font-family: var(--font-serif); font-weight: 700; color: var(--text-main); font-size: 0.94rem; }
+    .topbar-badge { font-size: 0.72rem; color: var(--accent-primary); border: 1px solid var(--border-soft); background: var(--bg-accent); padding: 0.12rem 0.55rem; border-radius: 999px; }
+    .topbar-controls { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
     .ctrl-btn {
-      background: var(--bg-accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      padding: 0.3rem 0.56rem;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      line-height: 1.2;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.22rem;
+      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 6px; padding: 0.3rem 0.56rem; font-family: var(--font-sans); font-size: 0.82rem;
+      line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;
     }
-
-    .ctrl-btn:hover,
-    .ctrl-btn.active {
-      border-color: var(--accent-gold);
-      color: var(--accent-primary);
-    }
-
-    .ctrl-btn.active {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-
-    @media (max-width: 820px) {
-      .topbar-badge {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .topbar {
-        padding: 0.48rem 0.65rem;
-        gap: 0.4rem;
-      }
-      .topbar-title {
-        font-size: 0.86rem;
-      }
-      .ctrl-btn {
-        padding: 0.28rem 0.44rem;
-        font-size: 0.78rem;
-      }
-    }
-
-    /* Main Layout */
-    .layout {
-      max-width: 1180px;
-      margin: 2.2rem auto 4.5rem;
-      padding: 0 1.25rem;
-      display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 2.2rem;
-      align-items: start;
-    }
-
-    /* Sidebar TOC */
-    .sidebar {
-      position: sticky;
-      top: 4.5rem;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 1.4rem 1.2rem;
-      font-family: var(--font-sans);
-      box-shadow: var(--shadow-paper);
-    }
-
-    .sidebar-heading {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-primary);
-      letter-spacing: 0.08em;
-      padding-bottom: 0.75rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .toc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .toc-list a {
-      display: block;
-      text-decoration: none;
-      color: var(--text-sub);
-      font-size: 0.96rem;
-      line-height: 1.55;
-      padding: 0.35rem 0.55rem;
-      border-radius: 6px;
-      border-left: 2px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .toc-list a:hover,
-    .toc-list a.active {
-      background: var(--bg-accent);
-      color: var(--accent-primary);
-      border-left-color: var(--accent-primary);
-      font-weight: 500;
-    }
-
-    .toc-chapter-num {
-      display: inline-block;
-      font-size: 0.74rem;
-      color: var(--accent-gold);
-      margin-right: 0.35rem;
-      font-weight: 600;
-    }
-
-    /* Pages Stack: Each chapter is its own distinct page */
-    .book-pages {
-      display: flex;
-      flex-direction: column;
-      gap: 2.4rem;
-    }
-
-    .book-page {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      box-shadow: var(--shadow-paper);
-      padding: 4rem 4.2rem 3.4rem;
-      position: relative;
-      page-break-before: always;
-      break-before: page;
-    }
-
-    .book-page.cover-page {
-      page-break-before: auto;
-      break-before: auto;
-      padding: 4.5rem 3.5rem;
-      text-align: center;
-      background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 72%);
-      min-height: 780px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Page Footer Marker */
-    .page-footer {
-      margin-top: 3.4rem;
-      padding-top: 1.1rem;
-      border-top: 1px dashed var(--border-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-
-    /* Cover Design */
-    .cover-frame {
-      border: 1px solid color-mix(in srgb, var(--accent-gold) 58%, transparent);
-      padding: 4rem 2.6rem;
-      position: relative;
-    }
-
-    .cover-frame::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, transparent);
-      pointer-events: none;
-    }
-
-    .cover-ornament {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 1.8rem;
-      color: var(--accent-gold);
-      opacity: 0.9;
-    }
-
-    .cover-series {
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      letter-spacing: 0.24em;
-      color: var(--accent-gold);
-      margin-bottom: 1.2rem;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    .cover-title {
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      font-weight: 900;
-      color: var(--text-main);
-      letter-spacing: 0.08em;
-      line-height: 1.3;
-      margin-bottom: 1.3rem;
-      text-align: center;
-    }
-
-    .cover-subtitle {
-      font-size: 1.05em;
-      color: var(--text-sub);
-      font-weight: 400;
-      max-width: 560px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.85;
-      text-align: center;
-    }
-
-    .cover-divider {
-      width: 64px;
-      height: 1px;
-      background: var(--accent-gold);
-      margin: 0 auto 2rem;
-    }
-
-    .cover-meta {
-      font-family: var(--font-sans);
-      font-size: 0.88em;
-      color: var(--text-muted);
-      line-height: 1.9;
-      text-align: center;
-    }
-
-    .cover-meta strong {
-      color: var(--text-sub);
-      font-weight: 600;
-    }
-
-    /* Chapter Header & Minimalist Buddhist Illustration */
-    .chapter-header {
-      margin-bottom: 2.9rem;
-      text-align: center;
-    }
-
-    .chapter-art-wrap {
-      margin: 0.4rem auto 2.3rem;
-      max-width: 350px;
-      padding: 1.25rem 1.5rem 0.9rem;
-      background: color-mix(in srgb, var(--bg-accent) 70%, transparent);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-    }
-
-    .chapter-art {
-      width: 100%;
-      height: auto;
-      max-height: 148px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .chapter-art-caption {
-      margin-top: 0.6rem;
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-align: center;
-    }
-
-    .chapter-label {
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      color: var(--accent-gold);
-      margin-bottom: 1.05rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .chapter-label::before,
-    .chapter-label::after {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: var(--accent-gold);
-      opacity: 0.65;
-    }
-
-    .chapter-title {
-      font-size: 1.55em;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.45;
-      margin-bottom: 1.1rem;
-      text-align: center;
-    }
-
-    .chapter-lead {
-      font-size: 0.96em;
-      color: var(--text-muted);
-      line-height: 1.7;
-      text-align: center;
-      margin-bottom: 0;
-    }
-
-    /* Preface balanced spacing */
-    #preface .chapter-art-wrap {
-      margin-top: 1.2rem;
-      margin-bottom: 2.8rem;
-    }
-
-    #preface .chapter-label {
-      margin-bottom: 1.25rem;
-    }
-
-    #preface .chapter-header {
-      margin-bottom: 3.4rem;
-    }
-
-    #preface p {
-      margin-bottom: 2.1rem;
-      line-height: 2.18;
-    }
-
-    h3.subhead {
-      font-size: 1.18em;
-      font-weight: 700;
-      color: var(--accent-primary);
-      margin: 2.9rem 0 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    h3.subhead::before {
-      content: "◆";
-      font-size: 0.62rem;
-      color: var(--accent-gold);
-    }
-
-    p {
-      margin-bottom: 1.45rem;
-      text-align: justify;
-      word-break: keep-all;
-    }
-
-    /* Callout / Quote Boxes */
-    blockquote.dharma-quote {
-      margin: 2.4rem 0;
-      padding: 1.5rem 1.85rem;
-      background: var(--bg-quote);
-      border-left: 4px solid var(--accent-primary);
-      border-radius: 0 8px 8px 0;
-      font-size: 1.03em;
-      color: var(--text-main);
-      line-height: 1.9;
-    }
-
-    blockquote.dharma-quote p {
-      margin-bottom: 0;
-    }
-
-    /* Highlight Insight Card */
-    .insight-box {
-      margin: 2.7rem 0;
-      padding: 1.65rem 1.85rem;
-      background: var(--bg-accent);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-    }
-
-    .insight-title {
-      font-family: var(--font-sans);
-      font-size: 0.96em;
-      font-weight: 700;
-      color: var(--accent-primary);
-      letter-spacing: 0.04em;
-      margin-bottom: 0.9rem;
-    }
-
-    .insight-box p {
-      font-size: 0.95em;
-      color: var(--text-sub);
-      margin-bottom: 0.95rem;
-      line-height: 1.9;
-    }
-
-    .insight-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Aphorism Cards */
-    .aphorism-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.05rem;
-      margin-top: 1.5rem;
-    }
-
-    .aphorism-card {
-      padding: 1.2rem 1.45rem;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      background: var(--bg-paper);
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-
-    .aphorism-num {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-      color: #fff;
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.2rem;
-    }
-
-    .aphorism-text strong {
-      display: block;
-      font-size: 1.04em;
-      color: var(--text-main);
-      margin-bottom: 0.35rem;
-    }
-
-    .aphorism-text span {
-      font-size: 0.94em;
-      color: var(--text-sub);
-      line-height: 1.8;
-    }
-
-    /* Reflection List */
-    .reflection-list {
-      list-style: none;
-      margin-top: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .reflection-list li {
-      padding: 0.95rem 1.25rem;
-      background: var(--bg-accent);
-      border-radius: 8px;
-      font-size: 0.96em;
-      color: var(--text-sub);
-      border-left: 3px solid var(--accent-gold);
-    }
-
-    /* Colophon */
-    .colophon {
-      margin-top: 2.5rem;
-      padding: 1.5rem 1.7rem;
-      background: var(--bg-accent);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-    }
-
-    .colophon h4 {
-      font-family: var(--font-serif);
-      font-size: 0.95rem;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
-    }
-
-    .colophon p {
-      margin-bottom: 0;
-      text-align: left;
-    }
-
-    .colophon a {
-      color: var(--accent-primary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Mobile TOC */
-    .mobile-toc-btn {
-      display: none;
-    }
-
+    .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent-gold); color: var(--accent-primary); }
+    .ctrl-btn.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    @media (max-width: 820px) { .topbar-badge { display: none; } }
+    .layout { max-width: 1180px; margin: 2.2rem auto 4.5rem; padding: 0 1.25rem; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+    .sidebar { position: sticky; top: 4.5rem; background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 12px; padding: 1.4rem 1.2rem; font-family: var(--font-sans); box-shadow: var(--shadow-paper); }
+    .sidebar-heading { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--accent-primary); letter-spacing: 0.08em; padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-soft); }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-list a { display: block; text-decoration: none; color: var(--text-sub); font-size: 0.9rem; line-height: 1.48; padding: 0.35rem 0.55rem; border-radius: 6px; border-left: 2px solid transparent; transition: all 0.2s ease; }
+    .toc-list a:hover, .toc-list a.active { background: var(--bg-accent); color: var(--accent-primary); border-left-color: var(--accent-primary); font-weight: 600; }
+    .toc-chapter-num { display: inline-block; font-size: 0.74rem; color: var(--accent-gold); margin-right: 0.35rem; font-weight: 700; }
+    .book-pages { display: flex; flex-direction: column; gap: 2.4rem; }
+    .book-page { background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: var(--shadow-paper); padding: 3.8rem 4rem 3.2rem; position: relative; page-break-before: always; break-before: page; }
+    .book-page.cover-page { page-break-before: auto; break-before: auto; padding: 4.2rem 3.2rem; text-align: center; background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 72%); min-height: 760px; display: flex; flex-direction: column; justify-content: center; }
+    .page-footer { margin-top: 3.2rem; padding-top: 1rem; border-top: 1px dashed var(--border-soft); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted); }
+    .cover-frame { border: 1px solid color-mix(in srgb, var(--accent-gold) 58%, transparent); padding: 3.6rem 2.4rem; position: relative; }
+    .cover-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, transparent); pointer-events: none; }
+    .cover-ornament { width: 68px; height: 68px; margin: 0 auto 1.6rem; color: var(--accent-gold); opacity: 0.9; }
+    .cover-series { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 1.1rem; font-weight: 600; }
+    .cover-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-bottom: 1.2rem; }
+    .cover-subtitle { font-size: 1.02em; color: var(--text-sub); max-width: 580px; margin: 0 auto 2.3rem; line-height: 1.75; }
+    .cover-divider { width: 64px; height: 1px; background: var(--accent-gold); margin: 0 auto 1.8rem; }
+    .cover-meta { font-family: var(--font-sans); font-size: 0.86em; color: var(--text-muted); line-height: 1.85; }
+    .cover-meta strong { color: var(--text-sub); }
+    .cover-audio-pill { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.4rem; padding: 0.45rem 1rem; border-radius: 999px; border: none; background: var(--accent-primary); color: #fff; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .cover-audio-pill:hover { filter: brightness(1.08); }
+    .chapter-header { margin-bottom: 2.7rem; text-align: center; }
+    .chapter-art-wrap { margin: 0.4rem auto 2.1rem; max-width: 350px; padding: 1.2rem 1.4rem 0.9rem; background: color-mix(in srgb, var(--bg-accent) 70%, transparent); border: 1px solid var(--border-soft); border-radius: 12px; }
+    .chapter-art { width: 100%; height: auto; max-height: 144px; display: block; margin: 0 auto; }
+    .chapter-art-caption { margin-top: 0.55rem; font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+    .chapter-label { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 0.95rem; display: inline-flex; align-items: center; gap: 0.7rem; }
+    .chapter-label::before, .chapter-label::after { content: ""; width: 26px; height: 1px; background: var(--accent-gold); opacity: 0.65; }
+    .chapter-title { font-size: 1.5em; font-weight: 700; color: var(--text-main); line-height: 1.38; margin-bottom: 0.95rem; text-align: center; }
+    .chapter-lead { font-size: 0.94em; color: var(--text-muted); line-height: 1.65; text-align: center; }
+    h3.subhead { font-size: 1.15em; font-weight: 700; color: var(--accent-primary); margin: 2.6rem 0 1.15rem; display: flex; align-items: center; gap: 0.55rem; }
+    h3.subhead::before { content: "◆"; font-size: 0.62rem; color: var(--accent-gold); }
+    p { margin-bottom: 1.4rem; text-align: left; }
+    blockquote.dharma-quote { margin: 2.2rem 0; padding: 1.4rem 1.75rem; background: var(--bg-quote); border-left: 4px solid var(--accent-primary); border-radius: 0 8px 8px 0; font-size: 1.01em; color: var(--text-main); line-height: 1.82; font-style: italic; }
+    blockquote.dharma-quote p { margin-bottom: 0; }
+    .insight-box { margin: 2.4rem 0; padding: 1.55rem 1.75rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 10px; }
+    .insight-title { font-family: var(--font-sans); font-size: 0.95em; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.85rem; }
+    .insight-box p { font-size: 0.95em; color: var(--text-sub); margin-bottom: 0.85rem; line-height: 1.82; }
+    .insight-box p:last-child { margin-bottom: 0; }
+    .aphorism-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem; }
+    .aphorism-card { padding: 1.15rem 1.4rem; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--bg-paper); display: flex; gap: 1rem; align-items: flex-start; }
+    .aphorism-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-primary); color: #fff; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 0.2rem; }
+    .aphorism-text strong { display: block; font-size: 1.02em; color: var(--text-main); margin-bottom: 0.35rem; }
+    .aphorism-text span { font-size: 0.93em; color: var(--text-sub); line-height: 1.75; }
+    .reflection-list { list-style: none; margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .reflection-list li { padding: 0.95rem 1.25rem; background: var(--bg-accent); border-radius: 8px; font-size: 0.95em; color: var(--text-sub); border-left: 3px solid var(--accent-gold); }
+    .colophon { margin-top: 2.4rem; padding: 1.4rem 1.6rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 10px; font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-muted); line-height: 1.78; }
+    .colophon h4 { font-family: var(--font-serif); font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.45rem; }
+    .colophon p { margin-bottom: 0; }
+    .colophon a { color: var(--accent-primary); text-decoration: underline; }
+    .mobile-toc-btn { display: none; }
     @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-        margin-top: 1rem;
-      }
-
-      .sidebar {
-        position: static;
-        display: none;
-        margin-bottom: 1rem;
-      }
-
-      .sidebar.open {
-        display: block;
-      }
-
-      .mobile-toc-btn {
-        display: inline-block;
-      }
-
-      .book-page {
-        padding: 2.4rem 1.5rem 2.2rem;
-      }
-
-      .book-page.cover-page {
-        padding: 2.6rem 1.4rem;
-        min-height: auto;
-      }
-
-      .cover-frame {
-        padding: 2.4rem 1.2rem;
-      }
+      .layout { grid-template-columns: 1fr; margin-top: 1rem; }
+      .sidebar { position: static; display: none; margin-bottom: 1rem; }
+      .sidebar.open { display: block; }
+      .mobile-toc-btn { display: inline-block; }
+      .book-page { padding: 2.3rem 1.4rem 2rem; }
+      .book-page.cover-page { padding: 2.4rem 1.3rem; min-height: auto; }
+      .cover-frame { padding: 2.2rem 1.1rem; }
     }
-
-    /* Audiobook / TTS Player Styles */
-    .chapter-play-btn {
-      margin-top: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      padding: 0.36rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--accent-gold) 65%, var(--border-soft));
-      background: var(--bg-accent);
-      color: var(--accent-primary);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .chapter-play-btn:hover {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-
-    .tts-active {
-      background: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important;
-      box-shadow: -5px 0 0 0 var(--accent-primary);
-      border-radius: 6px;
-      transition: background-color 0.25s ease;
-    }
-
-    .audio-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 950;
-      background: color-mix(in srgb, var(--bg-paper) 95%, transparent);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-soft);
-      box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.08);
-      padding: 0.65rem 1.4rem;
-      font-family: var(--font-sans);
-      transition: transform 0.28s ease, opacity 0.25s ease;
-    }
-
-    .audio-bar.hidden {
-      transform: translateY(110%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .audio-bar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .audio-btn {
-      background: var(--bg-accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 0.38rem 0.72rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-    }
-
-    .audio-btn:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-primary);
-    }
-
-    .audio-btn.primary {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-      min-width: 82px;
-      justify-content: center;
-    }
-
-    .audio-btn.primary:hover {
-      filter: brightness(1.08);
-      color: #fff;
-    }
-
-    .audio-status {
-      flex: 1 1 220px;
-      min-width: 180px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.24rem;
-    }
-
-    .audio-status-text {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .audio-status-text strong {
-      color: var(--accent-primary);
-      font-weight: 600;
-    }
-
-    .audio-progress-track {
-      width: 100%;
-      height: 4px;
-      background: var(--border-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .audio-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
-      transition: width 0.25s ease;
-    }
-
-    .audio-settings {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
-    .audio-select {
-      background: var(--bg-accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 0.34rem 0.5rem;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      cursor: pointer;
-      max-width: 155px;
-    }
-
-    .audio-bgm-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--bg-accent);
-      border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 0.22rem 0.5rem;
-    }
-
-    .bgm-toggle-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.24rem;
-      padding: 0.1rem 0.2rem;
-    }
-
-    .bgm-toggle-btn.active {
-      color: var(--accent-primary);
-      font-weight: 600;
-    }
-
-    .bgm-volume {
-      width: 58px;
-      accent-color: var(--accent-primary);
-      cursor: pointer;
-    }
-
-    @media (max-width: 760px) {
-      body.audio-open {
-        padding-bottom: 152px;
-      }
-      .audio-bar {
-        padding: 0.6rem 0.9rem;
-      }
-      .audio-bar-inner {
-        gap: 0.55rem;
-      }
-      .audio-settings {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .audio-select {
-        flex: 1;
-        max-width: none;
-      }
-    }
-
-    .audio-seek-row {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .audio-time {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 78px;
-      text-align: right;
-    }
-
-    .audio-seek {
-      flex: 1;
-      height: 5px;
-      accent-color: var(--accent-primary);
-      cursor: pointer;
-    }
-
-    .chapter-play-btn.playing {
-      background: var(--accent-primary);
-      color: #fff;
-      border-color: var(--accent-primary);
-    }
-
-
-    /* Sleep Timer Modal & Button */
-    .sleep-btn.active {
-      background: var(--accent-primary) !important;
-      color: #fff !important;
-      border-color: var(--accent-primary) !important;
-    }
-
-    .sleep-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: rgba(18, 14, 10, 0.58);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-
-    .sleep-backdrop.open {
-      display: flex;
-    }
-
-    .sleep-sheet {
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-paper);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px 18px 0 0;
-      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
-      font-family: var(--font-sans);
-      overflow: hidden;
-      animation: sleepSlideUp 0.2s ease-out;
-    }
-
-    @media (min-width: 600px) {
-      .sleep-backdrop {
-        align-items: center;
-        padding: 1rem;
-      }
-      .sleep-sheet {
-        border-radius: 16px;
-      }
-    }
-
-    @keyframes sleepSlideUp {
-      from { transform: translateY(24px); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .sleep-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.1rem 1.3rem 0.9rem;
-    }
-
-    .sleep-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .sleep-close {
-      background: transparent;
-      border: none;
-      color: var(--text-sub);
-      font-size: 1.25rem;
-      cursor: pointer;
-      padding: 0.2rem 0.45rem;
-      line-height: 1;
-    }
-
-    .sleep-fade-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.85rem 1.3rem 1rem;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .sleep-switch {
-      position: relative;
-      display: inline-block;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .sleep-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .sleep-slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: var(--border-soft);
-      border-radius: 999px;
-      transition: background-color 0.2s ease;
-    }
-
-    .sleep-slider::before {
-      content: "";
-      position: absolute;
-      height: 20px;
-      width: 20px;
-      left: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: transform 0.2s ease;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-    }
-
-    .sleep-switch input:checked + .sleep-slider {
-      background: var(--accent-primary);
-    }
-
-    .sleep-switch input:checked + .sleep-slider::before {
-      transform: translateX(20px);
-    }
-
-    .sleep-options {
-      padding: 0.35rem 0;
-    }
-
-    .sleep-option {
-      width: 100%;
-      background: transparent;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.88rem 1.3rem;
-      font-family: var(--font-sans);
-      font-size: 0.98rem;
-      color: var(--text-main);
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.15s ease;
-    }
-
-    .sleep-option:hover {
-      background: var(--bg-accent);
-    }
-
-    .sleep-opt-sub {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.12rem;
-    }
-
-    .sleep-radio {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .sleep-option.selected .sleep-radio {
-      border-color: var(--accent-primary);
-    }
-
-    .sleep-option.selected .sleep-radio::after {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-primary);
-    }
-
-    .sleep-custom-bar {
-      border-top: 1px solid var(--border-soft);
-      padding: 0.85rem 1.3rem 1.05rem;
-    }
-
-    .sleep-custom-trigger {
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.2rem 0;
-    }
-
-    .sleep-custom-trigger:hover {
-      color: var(--accent-primary);
-    }
-
-    .sleep-custom-editor {
-      display: none;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.65rem;
-    }
-
-    .sleep-custom-editor.open {
-      display: flex;
-    }
-
-    .sleep-custom-input {
-      width: 88px;
-      padding: 0.42rem 0.6rem;
-      border-radius: 7px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-accent);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      text-align: center;
-    }
-
-    /* Print Styles: Strict New Page Per Chapter & Balanced Vertical Rhythm */
-    @page {
-      size: A4;
-      margin: 19mm 17mm;
-    }
-
-    @media print {
-      #progress-bar,
-      .topbar,
-      .sidebar,
-      .audio-bar,
-      .chapter-play-btn,
-      #audioBarToggle {
-        display: none !important;
-      }
-
-      body {
-        background: #fff !important;
-        color: #111 !important;
-        font-size: 13.5pt;
-        line-height: 1.92;
-        padding-bottom: 0 !important;
-      }
-
-      .layout {
-        display: block;
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
-      }
-
-      .book-pages {
-        display: block;
-      }
-
-      .book-page {
-        border: none;
-        box-shadow: none;
-        border-radius: 0;
-        padding: 0.8rem 0 0;
-        margin: 0;
-        page-break-before: always;
-        break-before: page;
-        background: #fff !important;
-      }
-
-      .book-page.cover-page {
-        page-break-before: auto;
-        break-before: auto;
-        min-height: 248mm;
-        padding: 2rem 1rem;
-      }
-
-      .cover-subtitle,
-      .chapter-lead {
-        text-align: center !important;
-      }
-
-      .chapter-art-wrap {
-        margin: 0.5rem auto 2.2rem;
-      }
-
-      .chapter-label {
-        margin-bottom: 1rem;
-      }
-
-      .chapter-title {
-        margin-bottom: 1.05rem;
-      }
-
-      .chapter-header {
-        margin-bottom: 2.7rem;
-      }
-
-      #preface {
-        padding-top: 2.2rem;
-      }
-
-      #preface .chapter-art-wrap {
-        margin-top: 0.5rem;
-        margin-bottom: 3rem;
-      }
-
-      #preface .chapter-label {
-        margin-bottom: 1.3rem;
-      }
-
-      #preface .chapter-header {
-        margin-bottom: 3.6rem;
-      }
-
-      #preface p {
-        line-height: 2.25;
-        margin-bottom: 2.3rem;
-      }
-
-      h3.subhead {
-        margin: 2.9rem 0 1.25rem;
-        page-break-after: avoid;
-        break-after: avoid;
-      }
-
-      p {
-        margin-bottom: 1.45rem;
-      }
-
-      blockquote.dharma-quote {
-        margin: 2.5rem 0;
-        padding: 1.45rem 1.8rem;
-      }
-
-      .insight-box {
-        margin: 2.7rem 0;
-        padding: 1.6rem 1.8rem;
-      }
-
-      .chapter-art-wrap,
-      blockquote.dharma-quote,
-      .insight-box,
-      .aphorism-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .page-footer {
-        display: none;
-      }
-
-      .tts-active {
-        background: transparent !important;
-        box-shadow: none !important;
-      }
-    }
-  
-    .coming-soon-btn {
-      opacity: 0.68;
-      cursor: default;
-      pointer-events: none;
-    }
-    .chapter-play-btn.coming-soon {
-      opacity: 0.72;
-      cursor: default;
-      pointer-events: none;
-      border-style: dashed;
-    }
-    </style>
+    .chapter-play-btn { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.36rem 0.92rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent-gold) 65%, var(--border-soft)); background: var(--bg-accent); color: var(--accent-primary); font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+    .chapter-play-btn:hover, .chapter-play-btn.playing { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .tts-active { background: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important; box-shadow: -5px 0 0 0 var(--accent-primary); border-radius: 6px; transition: background-color 0.25s ease; }
+    .audio-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: color-mix(in srgb, var(--bg-paper) 96%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.1); padding: 0.65rem 1.4rem; font-family: var(--font-sans); transition: transform 0.28s ease, opacity 0.25s ease; }
+    .audio-bar.hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    .audio-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap; }
+    .audio-controls { display: flex; align-items: center; gap: 0.38rem; }
+    .audio-btn { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.38rem 0.72rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.28rem; }
+    .audio-btn.primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); min-width: 86px; justify-content: center; }
+    .audio-btn.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .audio-status { flex: 1 1 220px; min-width: 180px; display: flex; flex-direction: column; gap: 0.24rem; }
+    .audio-status-text { font-size: 0.8rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .audio-status-text strong { color: var(--accent-primary); }
+    .audio-seek-row { display: flex; align-items: center; gap: 0.55rem; }
+    .audio-time { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+    .audio-seek { flex: 1; height: 5px; accent-color: var(--accent-primary); cursor: pointer; }
+    .audio-settings { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .audio-select { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.34rem 0.5rem; font-family: var(--font-sans); font-size: 0.84rem; }
+    .audio-bgm-group { display: inline-flex; align-items: center; gap: 0.32rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.22rem 0.48rem; }
+    .bgm-toggle-btn { background: transparent; border: none; color: var(--text-main); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.22rem; }
+    .bgm-toggle-btn.active { color: var(--accent-primary); font-weight: 600; }
+    .bgm-volume { width: 54px; accent-color: var(--accent-primary); cursor: pointer; }
+    @media (max-width: 760px) { body.audio-open { padding-bottom: 160px; } .audio-bar { padding: 0.6rem 0.85rem; } .audio-settings { width: 100%; justify-content: space-between; } }
+    .sleep-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(18, 14, 10, 0.58); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
+    .sleep-backdrop.open { display: flex; }
+    .sleep-sheet { width: 100%; max-width: 440px; background: var(--bg-paper); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 18px 18px 0 0; font-family: var(--font-sans); overflow: hidden; }
+    @media (min-width: 600px) { .sleep-backdrop { align-items: center; padding: 1rem; } .sleep-sheet { border-radius: 16px; } }
+    .sleep-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-soft); }
+    .sleep-title { font-size: 1.05rem; font-weight: 700; }
+    .sleep-close { background: transparent; border: none; color: var(--text-sub); font-size: 1.2rem; cursor: pointer; }
+    .sleep-options { padding: 0.35rem 0; }
+    .sleep-option { width: 100%; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; padding: 0.82rem 1.25rem; font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-main); cursor: pointer; }
+    .sleep-option:hover { background: var(--bg-accent); }
+    .sleep-option.selected { color: var(--accent-primary); font-weight: 700; }
+    @media print { #progress-bar, .topbar, .sidebar, .audio-bar, .chapter-play-btn, .cover-audio-pill, #audioBarToggle, .page-footer { display: none !important; } body { background: #fff !important; color: #111 !important; font-size: 13pt; line-height: 1.85; padding-bottom: 0 !important; } .layout { display: block; max-width: 100%; margin: 0; padding: 0; } .book-page { border: none; box-shadow: none; padding: 0.6rem 0 0; background: #fff !important; } }
+  </style>
 </head>
 <body>
   <div id="progress-bar"></div>
 
   <header class="topbar">
     <div class="topbar-left">
-      <a class="ctrl-btn" href="index.html" title="Back to English Library">← Library</a>
+      <a class="ctrl-btn" href="index.html" title="Back to English Dharma Library">← Library</a>
       <button class="ctrl-btn mobile-toc-btn" id="tocToggle">Contents</button>
       <span class="topbar-title">Ordinary Mind Is the Way 6</span>
-      <span class="topbar-badge">Bogapsa Jindong Dharma Center · Avalokiteshvara Day</span>
+      <span class="topbar-badge">Bogapsa Temple Dharma Talks · Vol. 8</span>
     </div>
     <div class="topbar-controls">
-      <a class="ctrl-btn" href="../평상심이_도다_6_보갑사_법문집.html" title="한국어 원문 보기">🌐 한국어</a>
-      <span class="ctrl-btn coming-soon-btn" title="English audio narration is coming soon">🎧 Audio (Coming Soon)</span>
-      <button class="ctrl-btn" id="fontDec" title="Decrease Font Size">A-</button>
-      <button class="ctrl-btn" id="fontInc" title="Increase Font Size">A+</button>
-      <button class="ctrl-btn" id="themeToggle" title="Dark/Light Mode">Dark</button>
-      <button class="ctrl-btn" onclick="window.print()" title="Print or Save PDF">Print</button>
+      <a class="ctrl-btn" href="../평상심이_도다_6_보갑사_법문집.html" title="한국어 원문 보기">🇰🇷 한국어</a>
+      <button class="ctrl-btn" id="audioBarToggle" title="Open or close English audiobook player">🎧 Listen (EN)</button>
+      <button class="ctrl-btn" id="fontDec" title="Decrease font size">A-</button>
+      <button class="ctrl-btn" id="fontInc" title="Increase font size">A+</button>
+      <button class="ctrl-btn" id="themeToggle" title="Toggle Dark/Light mode">Dark</button>
+      <button class="ctrl-btn" onclick="window.print()" title="Print or Save as PDF">Print</button>
     </div>
   </header>
 
@@ -1314,177 +177,979 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-heading">CONTENTS</div>
       <ul class="toc-list">
-        <li><a href="#cover"><span class="toc-chapter-num">I</span>Cover</a></li>
-        <li><a href="#preface"><span class="toc-chapter-num">II</span>Preface</a></li>
-        <li><a href="#ch1"><span class="toc-chapter-num">01</span>The Purpose of Religion and Opening the Six Sense Gates</a></li>
-        <li><a href="#ch2"><span class="toc-chapter-num">02</span>A Catholic Funeral and the 84,000 Dharma Doors</a></li>
-        <li><a href="#ch3"><span class="toc-chapter-num">03</span>A Night That Melted Twenty Years of Sorrow</a></li>
-        <li><a href="#ch4"><span class="toc-chapter-num">04</span>Turning One's Back and One Bucket of Water in Drought</a></li>
-        <li><a href="#ch5"><span class="toc-chapter-num">05</span>Breaking the Shadow to Awaken the True Self</a></li>
-        <li><a href="#appendix"><span class="toc-chapter-num">III</span>Seven Essential Dharma Sayings</a></li>
+        <li><a href="#cover"><span class="toc-chapter-num">Cover</span>Title Page</a></li>
+        <li><a href="#preface"><span class="toc-chapter-num">Pref.</span>Ordinary Mind Is the Way, Part 6</a></li>
+        <li><a href="#ch1"><span class="toc-chapter-num">01</span>The True Duty of Religion &amp; the Six Sense-Gates</a></li>
+        <li><a href="#ch2"><span class="toc-chapter-num">02</span>A Catholic Funeral &amp; the 84,000 Dharma Gates</a></li>
+        <li><a href="#ch3"><span class="toc-chapter-num">03</span>Twenty Years of Grief Melted Away &amp; Avatamsaka</a></li>
+        <li><a href="#ch4"><span class="toc-chapter-num">04</span>Turning One's Back &amp; One Bucket of Water in a Drought</a></li>
+        <li><a href="#ch5"><span class="toc-chapter-num">05</span>Shattering the False Self &amp; the Wisdom of Calibration</a></li>
+        <li><a href="#appendix"><span class="toc-chapter-num">App.</span>Seven Essential Dharma Sayings</a></li>
       </ul>
     </aside>
 
     <main class="book-pages">
+      <!-- Title Page -->
       <section class="book-page cover-page" id="cover">
         <div class="cover-frame">
           <svg class="cover-ornament" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="40" cy="40" r="32" stroke-dasharray="3 4" opacity="0.5" />
-            <circle cx="40" cy="40" r="22" opacity="0.35" />
-            <path d="M40 16C34 27 34 39 40 49C46 39 46 27 40 16Z" />
-            <path d="M40 49C30 43 22 35 20 26C29 28 36 36 40 49Z" />
-            <path d="M40 49C50 43 58 35 60 26C51 28 44 36 40 49Z" />
-            <path d="M22 57H58" opacity="0.88" />
-            <path d="M30 63H50" opacity="0.6" />
+            <path d="M40 12C57 12 68 24 68 40C68 56 56 68 40 68C24 68 12 56 12 40C12 26 21 15 34 12.6" />
+            <path d="M40 22C34 32 34 44 40 54C46 44 46 32 40 22Z" stroke-width="1.4" />
+            <path d="M26 59H54" stroke-width="1.3" />
           </svg>
-          <div class="cover-series">YEOHANGSAN BOGAPSA DHARMA TALKS · VOL. 8</div>
+          <div class="cover-series">Yeohangsan Bogapsa Gwaneum Fasting Day Dharma Talks · Volume 8</div>
           <h1 class="cover-title">Ordinary Mind Is the Way 6</h1>
-          <p class="cover-subtitle">Rebuilding the shattered Six Sense Gates with the Buddha's words,<br />and breaking the shadow of the false self to awaken the clear True Self.</p>
+          <p class="cover-subtitle">
+            Rebuilding the shattered six sense-gates through the Buddha's words,<br />
+            and shattering the false shadow-self to awaken the vivid, unmistakable True Self.
+          </p>
           <div class="cover-divider"></div>
-          <div class="cover-meta"><strong>Date</strong> &nbsp;August 26, 2016 (Lunar Jul 24, Avalokiteshvara Day)<br /><strong>Teacher</strong> &nbsp;Great Dharma Master Myoilsim<br /><strong>Temple</strong> &nbsp;Yeohangsan Bogapsa Jindong Dharma Center</div>
+          <div class="cover-meta">
+            <strong>Assembly Date</strong> &nbsp;August 26, 2016 (Lunar 7th Month, 24th Day · Gwaneum Fasting Day)<br />
+            <strong>Dharma Teacher</strong> &nbsp;Great Dharma Master Myoilsim<br />
+            <strong>Dharma Hall</strong> &nbsp;Yeohangsan Bogapsa Jindong Dharma Center<br />
+            <strong>English Audiobook</strong> &nbsp;7 Tracks · Full Narration (19:29)
+          </div>
+          <button class="cover-audio-pill" id="coverListenBtn" type="button">🎧 Start English Audiobook</button>
         </div>
       </section>
 
+      <!-- Preface -->
       <section class="book-page chapter" id="preface">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Enso circle of awakening the true self in ordinary mind">
+              <circle cx="160" cy="64" r="38" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65" />
+              <path d="M160 32C178 32 192 46 192 64C192 82 178 96 160 96C142 96 128 82 128 64C128 49 138 36 153 33" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="160" cy="64" r="6" fill="var(--accent-gold)" opacity="0.7" />
+              <path d="M84 114H236" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">Rebuilding the six sense-gates with the Buddha's words and awakening the True Self</div>
+          </div>
           <div class="chapter-label">PREFACE</div>
-          <h2 class="chapter-title">Preface — Ordinary Mind Is the Way, Part Six</h2>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">Preface — Ordinary Mind Is the Way, Part 6</h2>
+          <button class="chapter-play-btn" data-chapter="preface" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <p>Delivered on August 26, 2016, at the Bogapsa Jindong Dharma Center by Great Dharma Master Myoilsim, this sixth talk in the <strong>"Ordinary Mind Is the Way"</strong> series candidly shares the master's own fierce path of practice alongside vivid real-life stories of healing and liberation.</p>
-        <p>From the lesson of blind faith at a Buddhist supply shop, to insulating exposed spiritual energy through prayer and meditation, to honoring a mother-in-law with a Catholic funeral, to melting twenty years of sorrow through a daughter's tears, and the parable of pouring one bucket of water slowly onto a single tree in drought—this volume invites us to break our false shadow and awaken our clear True Self.</p>
-        <div class="page-footer"><span>Ordinary Mind Is the Way 6 — Bogapsa Dharma Talks</span><span>Preface</span></div>
+
+        <p>
+          Delivered on August 26, 2016 (Lunar 7th Month, 24th Day), at the Yeohangsan Bogapsa Jindong Dharma Center by Great Dharma Master Myoilsim, this sixth installment in the <em>Ordinary Mind Is the Way</em> series illuminates how true Buddhist practice is rooted in wisdom, merit, and the steady cultivation of everyday life.
+        </p>
+        <p>
+          Drawing from candid personal trials, this volume recounts the searing years when Master Myoilsim's six sense-gates shattered wide open and had to be insulated through relentless prayer and rebuilt with the Buddha's words; the large-hearted lesson behind honoring her late mother-in-law with a Catholic funeral; and the night twenty years of frozen grief finally melted between an eighty-year-old laywoman and her children.
+        </p>
+        <p>
+          Through the parable of one bucket of water in a severe drought and the vivid contrast between a shadowy false self and the unmistakable True Self, this discourse invites every practitioner to calibrate their daily habits and walk the path of awakening with humility.
+        </p>
+
+        <div class="page-footer">
+          <span>Ordinary Mind Is the Way 6 — Bogapsa Dharma Talks</span>
+          <span>Preface</span>
+        </div>
       </section>
 
+      <!-- Chapter 1 -->
       <section class="book-page chapter" id="ch1">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Six sense-gates rebuilt and protected by the Buddha's words">
+              <circle cx="160" cy="66" r="42" stroke="var(--accent-gold)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.65" />
+              <rect x="132" y="38" width="56" height="58" rx="4" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <line x1="160" y1="38" x2="160" y2="96" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <circle cx="152" cy="68" r="2.5" fill="var(--accent-primary)" />
+              <circle cx="168" cy="68" r="2.5" fill="var(--accent-primary)" />
+              <path d="M90 112H230" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            </svg>
+            <div class="chapter-art-caption">Insulating the bare wire of the mind through earnest prayer and the Buddha's words</div>
+          </div>
           <div class="chapter-label">CHAPTER 01</div>
-          <h2 class="chapter-title">The Purpose of Religion and Opening the Six Sense Gates</h2>
-          <p class="chapter-lead">A Haman shop owner's lament, shattered Six Sense Gates, and insulating an exposed wire</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">The True Duty of Religion and the Years When the Six Sense-Gates Opened</h2>
+          <p class="chapter-lead">Why blind reliance on religion fails without wisdom, the shattering of the six sense-gates, and insulating an exposed mind through prayer</p>
+          <button class="chapter-play-btn" data-chapter="ch1" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <p>Blindly following others' advice without cultivating one's own merit and wisdom leads to ruin. Master Myoilsim also recalled the intense years when the Six Sense Gates burst wide open without protection—like a house whose doors blew off in a storm—requiring three years of psychiatric care until a great master taught: <strong>"An exposed electrical wire sparks against everything it touches; only deeper prayer and meditation can wrap it safely in insulation."</strong></p>
-        <div class="page-footer"><span>Chapter 1 · The Purpose of Religion and Opening the Six Sense Gates</span><span>1</span></div>
+
+        <p>
+          Why does religion exist, and how does it differ from ordinary worldly life? When we fall ill, we go to a hospital; when we need clothes, we go to a store. Each sphere of life has its proper duty. Visiting a temple does not mean a monastic opens the Dharma merely to hand out worldly advice or guarantee business success.
+        </p>
+        <p>
+          Before the Baekjung holiday, hoping to support the local Haman community where Bogapsa sits rather than buying supplies in Masan, Master Myoilsim visited a local Buddhist supply shop. The moment the shopkeeper saw her, he poured out his bitterness: after saving enough from a restaurant to buy a house, a monk had urged him to take over the supply store, and now he had lost everything. Yet blaming the monk misses the root truth—if every word spoken by a monastic guaranteed success, where would suffering exist? Without one's own merit and wisdom, following religion blindly can cause one to lose oneself.
+        </p>
+
+        <h3 class="subhead">When the Six Sense-Gates Shattered Open Like Doors in a Storm</h3>
+        <p>
+          Growing up in hardship with little schooling and nothing to call her own, Master Myoilsim lived quietly without ever pushing herself forward. Through years of silent inner endurance, the pressure of life's suffering eventually tore open her <strong>six sense-gates (<em>yukmun</em>)</strong>—eyes, ears, nose, tongue, body, and mind.
+        </p>
+        <p>
+          They did not open smoothly on gentle hinges; they shattered clean off their frames. Just as throwing open every door of a house on a gale-force day lets dust and debris blow straight inside—or like being swarmed by bees until you lose all bearing—every sensory boundary flooded in beyond control. She spent three agonizing years in and out of a psychiatric hospital, taking medication alongside other patients. Though excruciating at the time, without passing through that crucible, today's Dharma seat would never have existed.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “An awakened mind without insulation is like a bare electrical wire sparking against everything it touches.<br />
+            The only way to wrap that wire safely so no spark flies—wherever you are placed—is relentless, earnest prayer.”
+          </p>
+        </blockquote>
+
+        <p>
+          Following her senior master's counsel, she prayed harder than anyone else, and when prayer ended, sat quietly in meditation. You cannot leave shattered doors gaping open; one by one, every front gate and inner door of the six senses must be rebuilt with the words of the Buddha so outside noise can no longer rush in.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 01 · The True Duty of Religion &amp; the Six Sense-Gates</span>
+          <span>1</span>
+        </div>
       </section>
 
+      <!-- Chapter 2 -->
       <section class="book-page chapter" id="ch2">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Respecting natural harmony and the 84,000 Dharma gates">
+              <circle cx="160" cy="64" r="40" fill="var(--accent-gold)" opacity="0.1" />
+              <path d="M160 28C151 44 151 64 160 82C169 64 169 44 160 28Z" stroke="var(--accent-primary)" stroke-width="1.6" fill="var(--bg-paper)" />
+              <path d="M160 82C142 72 130 60 126 44C140 48 152 60 160 82Z" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <path d="M160 82C178 72 190 60 194 44C180 48 168 60 160 82Z" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <path d="M96 110H224" stroke="var(--accent-primary)" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+            </svg>
+            <div class="chapter-art-caption">Honoring another's faith with a large heart opens the smooth road of natural order</div>
+          </div>
           <div class="chapter-label">CHAPTER 02</div>
-          <h2 class="chapter-title">A Catholic Funeral and the 84,000 Dharma Doors</h2>
-          <p class="chapter-lead">Following natural harmony beyond religious boundaries, and healing through living Dharma</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">A Mother-in-Law's Catholic Funeral and the 84,000 Dharma Gates</h2>
+          <p class="chapter-lead">Holding a Catholic funeral in obedience to the Way, the first suffering visitors from Seoul, and twelve years of silent guarding</p>
+          <button class="chapter-play-btn" data-chapter="ch2" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <p>Guided during meditation to honor her mother-in-law's own faith with a Catholic funeral, Master Myoilsim obeyed without argument—earning deep respect for transcending narrow sectarianism. Through healing a devastated Seoul laywoman and a young woman with gallstones, the true meaning of the 84,000 Dharma doors opened: rebuilding the Six Sense Gates with the Buddha's words.</p>
-        <div class="page-footer"><span>Chapter 2 · A Catholic Funeral and the 84,000 Dharma Doors</span><span>2</span></div>
+
+        <p>
+          For years, whenever Master Myoilsim sat down in silent meditation after prayer, the guardian spirit of the Way delivered one clear, repeated directive: “When your mother-in-law passes away, hold a Catholic funeral.” No matter how deeply she held that question as a <em>hwadu</em>, no explanation came—for a true <em>hwadu</em> offers no easy reply. When the time arrived, she simply obeyed.
+        </p>
+
+        <h3 class="subhead">A Daughter-in-Law of Large Heart and the Path of Natural Order</h3>
+        <p>
+          The Catholic funeral was deeply solemn as the coffin entered the cathedral for Mass and proceeded to the burial ground. Honoring her mother-in-law's own Catholic tradition—without forcing cremation—showed the entire parish that a daughter-in-law who had founded a Buddhist temple was not a narrow, petty person, but someone of spacious heart. As years went by, Master Myoilsim realized that the Way had guided every detail so that her son's life and future would flow smoothly in harmony with natural order.
+        </p>
+
+        <h3 class="subhead">First Encounters with the 84,000 Dharma Gates</h3>
+        <p>
+          She had always assumed the “84,000 Dharma teachings” meant grand scholarly lectures—never imagining they unfolded right inside living counsel with suffering people. Her very first visitor was a laywoman from Seoul who had pioneered briquette-boiler manufacturing, made a fortune, and then lost her home and health in a devastating bankruptcy. Arriving so short of breath she could barely lift a foot, her abdomen felt as hard as a wooden club. As Master Myoilsim gently placed her hands on her stomach and poured focused energy into it, the woman's gasping ceased on the spot.
+        </p>
+        <p>
+          Deeply moved, the woman left an envelope containing fifty thousand won—an enormous sum thirty years ago—which Master Myoilsim was too awed and cautious to touch for months, even when she had no money for side dishes. After returning three mornings in a row, the laywoman recovered completely. Soon after, a young woman suffering from gallstones came by; instructed to drink plenty of water while receiving quiet energy, she endured an agonizing first night convinced she had met a fraud, yet by the third day her pain vanished completely. After twelve full years of rebuilding the six sense-gates with the Buddha's words and guarding her practice, the 84,000 Dharma gates truly opened.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 02 · A Catholic Funeral &amp; the 84,000 Dharma Gates</span>
+          <span>2</span>
+        </div>
       </section>
 
+      <!-- Chapter 3 -->
       <section class="book-page chapter" id="ch3">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Warm radiance melting twenty years of frozen grief">
+              <circle cx="160" cy="64" r="38" fill="var(--accent-gold)" opacity="0.14" />
+              <circle cx="160" cy="64" r="22" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <path d="M110 102C132 92 148 106 160 100C172 94 188 106 210 98" stroke="var(--accent-gold)" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M96 116H224" stroke="var(--accent-primary)" stroke-width="1.3" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">When twenty years of frozen grief melt away, ordinary mind shines as the Avatamsaka Sutra</div>
+          </div>
           <div class="chapter-label">CHAPTER 03</div>
-          <h2 class="chapter-title">A Night That Melted Twenty Years of Sorrow</h2>
-          <p class="chapter-lead">An eighty-year-old devotee, a daughter's tears, and the living Avatamsaka Sutra</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">The Night Twenty Years of Grief Melted Away and the Avatamsaka of Ordinary Mind</h2>
+          <p class="chapter-lead">An immaculate eighty-year-old laywoman's hidden sorrow, a daughter's tears of reconciliation, and the Diamond Sutra's warning against conceit</p>
+          <button class="chapter-play-btn" data-chapter="ch3" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <p>Perfectionism does not automatically create merit; letting go of ego does. When an eighty-year-old devotee's daughter burst into tears vowing to care for her mother wholeheartedly, twenty years of unspoken loneliness melted away in a single night. Recognizing <strong>"Ah, that part of the Dharma talk is meant for me"</strong> is what dissolves karma.</p>
-        <div class="page-footer"><span>Chapter 3 · A Night That Melted Twenty Years of Sorrow</span><span>3</span></div>
+
+        <p>
+          There was an elderly laywoman, now past eighty, whose diligence and neatness almost no one could match. Yet being “perfect” on the outside does not automatically bring blessing; unless deep-seated grief (<em>han</em>) is dissolved, one's true path stays blocked. Through a sincere hundred-day prayer, she had already gained the lightness of heart to release her anxious grip on the grandson she had raised and return him to his mother.
+        </p>
+
+        <h3 class="subhead">Melting Twenty Years of Loneliness in a Single Night</h3>
+        <p>
+          Having overworked and neglected her body in youth, she suffered from cancer surgery, insomnia, incontinence, and sudden knee inflammation—yet she was too fastidious to spend a single night away from home or accept help. Invited to stay two nights at the temple, Master Myoilsim gently urged her to take proper medicine, rest deeply, and let go of her pride, asking quietly whether she was ready to depart. Seeing a flicker of regret because she had never truly enjoyed the new bed and appliances her daughter had bought, Master Myoilsim prayed to the Buddha for protection and quietly told the daughter how fragile her mother had become.
+        </p>
+        <p>
+          At those words, the daughter burst into tears: “She cannot leave now! Mother lived her own hard life and I lived mine so coldly and separately, never warmly as mother and daughter. By any means, she must stay with me ten more years!” From the moment her mother was taken to the hospital, her daughter, sons, and grandchildren visited morning and evening. In one sweeping wave, twenty years of bitter loneliness—having children nearby yet feeling worlds apart—melted completely away, clearing her karma in this world so her next step would be free.
+        </p>
+
+        <h3 class="subhead">Ordinary Mind Is the Avatamsaka Sutra Itself</h3>
+        <blockquote class="dharma-quote">
+          <p>
+            “When Shakyamuni Buddha sits upon this seat and speaks of everyday life, it is the Avatamsaka Sutra.<br />
+            Yet as the Diamond Sutra teaches, even if one possesses wisdom that sees to the bottom of the sea, clinging to the conceit of ‘having attained wisdom’ cannot liberate a single sentient being.”
+          </p>
+        </blockquote>
+
+        <p>
+          Looking back on her own youth—enduring poverty as a young widow while serving her mother-in-law and supporting her household—Master Myoilsim realized that not a single moment of patient endurance had ever been wasted. Just as the Buddha's Ten Great Disciples always bowed humbly before the World-Honored One, a true practitioner never claims personal greatness, but simply speaks of ordinary mind and the law of cause and effect.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 03 · Twenty Years of Grief Melted Away &amp; Avatamsaka</span>
+          <span>3</span>
+        </div>
       </section>
 
+      <!-- Chapter 4 -->
       <section class="book-page chapter" id="ch4">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="One bucket of water poured gently onto one parched tree in a drought">
+              <circle cx="160" cy="64" r="40" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.6" />
+              <path d="M160 30C150 48 144 60 144 70C144 79 151 86 160 86C169 86 176 79 176 70C176 60 170 48 160 30Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--accent-gold)" fill-opacity="0.2" />
+              <path d="M108 108C130 100 148 110 160 104C172 98 190 108 212 102" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <div class="chapter-art-caption">Pour one bucket of water slowly onto a single root rather than splashing it across a parched field</div>
+          </div>
           <div class="chapter-label">CHAPTER 04</div>
-          <h2 class="chapter-title">Turning One's Back and One Bucket of Water in Drought</h2>
-          <p class="chapter-lead">Present karma over past-life excuses, and repaying spiritual debt with sincere warmth</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">The Karma of Turning One's Back and One Bucket of Water in a Drought</h2>
+          <p class="chapter-lead">Why turning one's back blocks the path, saving an alcoholic son's spirit, and pouring focused prayer onto a single root</p>
+          <button class="chapter-play-btn" data-chapter="ch4" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <blockquote class="dharma-quote"><p>"In a severe drought, scattering one bucket of water across an entire field wastes it completely. Pour that same bucket slowly onto the roots of a single tree, and within two hours its leaves turn green again."</p></blockquote>
-        <p>Instead of ego-driven rituals that only harden the heart, sincere Ksitigarbha chanting and offering a warm, loving meal without resentment repay spiritual debts completely.</p>
-        <div class="page-footer"><span>Chapter 4 · Turning One's Back and One Bucket of Water in Drought</span><span>4</span></div>
+
+        <p>
+          Because pointing straight at a person's faults bruises their pride, a teacher often speaks in parables—and a wise listener quietly recognizes, “That part of the Dharma is meant for me.” Not long ago, a diligent, tidy laywoman came in distress because her son kept failing his civil service exam despite her earnest prayers. The blockage was one single thing: “Because you live with your back turned toward others, the path does not open.”
+        </p>
+        <p>
+          Just as scorched embers do not cool the very instant a fire is extinguished, karmic heat needs time—and the alignment of time and space—to settle. Blaming everything vaguely on “past-life debt” explains nothing; our clear thoughts, words, and actions right now are the exact karma that governs our lives.
+        </p>
+
+        <h3 class="subhead">Saving a Spirit with Blunt Compassion</h3>
+        <p>
+          Another elderly laywoman whose son had struggled with alcoholism for decades begged Master Myoilsim to save him. Taking a taxi to a cramped upstairs room with sliding glass doors, Master Myoilsim stood safely behind the door frame and scolded him straight out: “If you are going to grit your teeth and refuse to forgive someone, you first need health, means, and dignity—drinking yourself senseless day and night is no way to live!” Startled by that fearless scolding, the son asked his mother who she was and promised to get a haircut, bathe, and visit the temple in three days. Though decades of heavy drinking had worn out his body, his spirit was saved.
+        </p>
+
+        <h3 class="subhead">One Bucket of Water in a Severe Drought</h3>
+        <p>
+          Hearing that story, another mother with an alcoholic son insisted she had already copied the Amitabha Sutra tens of thousands of times and chanted endlessly. Master Myoilsim offered a piercing parable:
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “When a severe drought withers every plant and you splash one bucket of water across an entire field, the water evaporates and nothing revives.<br />
+            Choose one single tree and pour that same bucket slowly, drop by drop, around its root—within two hours it springs back to life.”
+          </p>
+        </blockquote>
+
+        <p>
+          Scattered, mechanical prayers never soak in while rigid ego and stubbornness remain unbroken. Nagging her son with hatred had piled up a mountain of spiritual debt. Instead, Master Myoilsim prescribed two concrete practices: three thousand deeply focused recitations of Ksitigarbha Bodhisattva to shatter her stubbornness, and serving her son good liquor with freshly made chive-and-squid pancake with sincere warmth—“Please enjoy this, son; tomorrow I will bring you something even better.” Offering it with a resentful curse settles nothing; only genuine tenderness dissolves spiritual debt. Breaking stubbornness and practicing real yielding can make inner heat flare up like hives, yet facing it squarely is the only way karma heals.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 04 · Turning One's Back &amp; One Bucket of Water in a Drought</span>
+          <span>4</span>
+        </div>
       </section>
 
+      <!-- Chapter 5 -->
       <section class="book-page chapter" id="ch5">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Shattering the shadow-self to reveal the clear True Self">
+              <circle cx="144" cy="64" r="30" stroke="var(--accent-gold)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.55" />
+              <circle cx="174" cy="64" r="30" stroke="var(--accent-primary)" stroke-width="2" fill="var(--bg-paper)" />
+              <circle cx="174" cy="64" r="7" fill="var(--accent-primary)" />
+              <path d="M96 112H224" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+            </svg>
+            <div class="chapter-art-caption">Erase the blurred shadow of the false self so the vivid True Self stands clear</div>
+          </div>
           <div class="chapter-label">CHAPTER 05</div>
-          <h2 class="chapter-title">Breaking the Shadow to Awaken the True Self</h2>
-          <p class="chapter-lead">Endurance that brings hives, tuning speech and wealth, and vows faster than a rocket</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <h2 class="chapter-title">Shattering the False Self to Awaken the True Self and the Wisdom of Calibration</h2>
+          <p class="chapter-lead">True Self versus the blurred shadow-self, calibrating speech and spending, and the swiftness of a sincere spiritual vow</p>
+          <button class="chapter-play-btn" data-chapter="ch5" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
-        <p>Do not carry your old ego up the mountain; come to break it so the clear <strong>True Self</strong> can be born. Like a shadow whose features are blurry, the false self fades when we practice daily tuning—knowing when to open and when to close our speech and spending—and trust vows that move faster than any rocket.</p>
-        <div class="page-footer"><span>Chapter 5 · Breaking the Shadow to Awaken the True Self</span><span>5</span></div>
+
+        <p>
+          “Do not come to Yeohangsan Bogapsa clinging to your ego,” Master Myoilsim often reminds practitioners. “You come to the mountain to shatter the false self—for only when the false self is broken to pieces is the <strong>True Self (<em>chamna</em>)</strong> born.”
+        </p>
+
+        <h3 class="subhead">The Vivid True Self and the Blurred Shadow-Self</h3>
+        <blockquote class="dharma-quote">
+          <p>
+            “The True Self is vivid and unmistakable, whereas the false self is merely a shadow cast by light.<br />
+            A shadow shows a vague outline, yet has no clear eyes, nose, or features. True practice is erasing that blurred shadow and discovering the unmistakable True Self.”
+          </p>
+        </blockquote>
+
+        <h3 class="subhead">The Wisdom of Calibration in Daily Life</h3>
+        <p>
+          Awakening the True Self is practiced through careful <strong>calibration (<em>joyul</em>)</strong> in ordinary life. Those who talk too much should speak less, while those who stay shut in silence should open up. Those who cling tightly to money should open their hands a little, while those who spend recklessly should turn the faucet tighter. Whenever you are unsure how far to open the valve or how firmly to close it, ask a teacher—there is always a clear path.
+        </p>
+        <p>
+          Above all, do not grow impatient. Free of a heavy physical body, the spiritual world moves faster than any rocket—reaching Japan in three seconds, America in five seconds, and Amitabha Buddha's Pure Land in a week. A practitioner who trained eleven years at Bogapsa and spent eight years wandering on pilgrimage had already set his spiritual vow in motion long before his conscious mind knew it. When you come seeking Dharma counsel, leave behind the proud defense—“I never thought that; I never felt that.” Dropping arrogance opens the heart to genuine virtue and leads straight toward Buddhahood.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 05 · Shattering the False Self &amp; the Wisdom of Calibration</span>
+          <span>5</span>
+        </div>
       </section>
 
+      <!-- Appendix -->
       <section class="book-page chapter" id="appendix">
         <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dharmachakra wheel of the Eightfold Path">
+              <circle cx="160" cy="70" r="46" stroke="var(--accent-primary)" stroke-width="1.8" />
+              <circle cx="160" cy="70" r="39" stroke="var(--accent-gold)" stroke-width="1.2" />
+              <circle cx="160" cy="70" r="11" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <circle cx="160" cy="70" r="4" fill="var(--accent-gold)" />
+              <line x1="160" y1="24" x2="160" y2="59" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="160" y1="81" x2="160" y2="116" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="114" y1="70" x2="149" y2="70" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="171" y1="70" x2="206" y2="70" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="127.5" y1="37.5" x2="152.2" y2="62.2" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="167.8" y1="77.8" x2="192.5" y2="102.5" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="192.5" y1="37.5" x2="167.8" y2="62.2" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="152.2" y1="77.8" x2="127.5" y2="102.5" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <circle cx="160" cy="18" r="2.2" fill="var(--accent-gold)" />
+              <circle cx="160" cy="122" r="2.2" fill="var(--accent-gold)" />
+              <circle cx="108" cy="70" r="2.2" fill="var(--accent-gold)" />
+              <circle cx="212" cy="70" r="2.2" fill="var(--accent-gold)" />
+            </svg>
+            <div class="chapter-art-caption">Seven essential teachings on rebuilding the six sense-gates, focused prayer, and awakening the True Self</div>
+          </div>
           <div class="chapter-label">APPENDIX</div>
           <h2 class="chapter-title">Seven Essential Dharma Sayings to Keep in Mind</h2>
-          <p class="chapter-lead">Core teachings on rebuilding the Six Sense Gates and awakening the True Self</p>
-          <span class="chapter-play-btn coming-soon" aria-disabled="true"><span aria-hidden="true">🎧</span> Audio Coming Soon</span>
+          <p class="chapter-lead">Ordinary Mind Is the Way 6 — Summary of Core Teachings</p>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
         </div>
+
         <div class="aphorism-grid">
-          <div class="aphorism-card"><div class="aphorism-num">1</div><div class="aphorism-text"><strong>Cultivate merit and wisdom before blind faith</strong><span>Wrap your spiritual energy safely through steady prayer and meditation.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">2</div><div class="aphorism-text"><strong>Rebuild the Six Sense Gates with the Buddha's words</strong><span>Honor natural harmony beyond religious walls with a spacious heart.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">3</div><div class="aphorism-text"><strong>Perfectionism is not merit—letting go melts sorrow</strong><span>Listen to the Dharma and recognize which teaching mirrors your own mind.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">4</div><div class="aphorism-text"><strong>Wait patiently for heat to cool after extinguishing anger</strong><span>Examine the karma you create right now instead of blaming past lives.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">5</div><div class="aphorism-text"><strong>Pour one bucket of water slowly onto a single tree's roots</strong><span>Set aside ego-driven prayer and repay family debts with genuine warmth.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">6</div><div class="aphorism-text"><strong>Break the blurry shadow so the clear True Self is born</strong><span>Tune your speech, spending, and emotions with daily awareness.</span></div></div>
-          <div class="aphorism-card"><div class="aphorism-num">7</div><div class="aphorism-text"><strong>Empty arrogance and trust the speed of sincere vows</strong><span>Approach wise counsel with humility to receive lasting spiritual grace.</span></div></div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">1</div>
+            <div class="aphorism-text">
+              <strong>Without merit and wisdom, blind reliance on religion cannot save you.</strong>
+              <span>Each part of life has its proper duty; cultivate wisdom and inner virtue rather than blaming others.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">2</div>
+            <div class="aphorism-text">
+              <strong>Rebuild the shattered six sense-gates with the words of the Buddha.</strong>
+              <span>Insulate an exposed mind through steady, earnest prayer so outside turbulence cannot spark within.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">3</div>
+            <div class="aphorism-text">
+              <strong>Honor another's faith with a spacious heart and follow natural order.</strong>
+              <span>Respecting family traditions with dignity clears the smooth road of harmony for generations to come.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">4</div>
+            <div class="aphorism-text">
+              <strong>Ordinary mind is itself the Avatamsaka Sutra and the 84,000 Dharma gates.</strong>
+              <span>Never cling to the conceit of having attained wisdom; dissolve lifelong grief and practice in humility.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">5</div>
+            <div class="aphorism-text">
+              <strong>Turning your back toward others blocks the path of karma.</strong>
+              <span>Remember that scorched embers take time to cool; align your thoughts, speech, and actions with patience.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">6</div>
+            <div class="aphorism-text">
+              <strong>Pour one bucket of water slowly onto a single root rather than splashing a whole field.</strong>
+              <span>Focused prayer paired with sincere warmth—never bitter resentment—dissolves deep spiritual debt.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">7</div>
+            <div class="aphorism-text">
+              <strong>Shatter the shadow of the false self to awaken the vivid True Self.</strong>
+              <span>Calibrate your speech, spending, and habits daily, and drop defensive pride before honest Dharma counsel.</span>
+            </div>
+          </div>
         </div>
+
+        <h3 class="subhead">Three Questions for Quiet Reflection</h3>
+        <ul class="reflection-list">
+          <li><strong>Question 1.</strong> Have I been scattering my prayers mechanically like splashing water across a dry field, instead of pouring sincere focus onto one root?</li>
+          <li><strong>Question 2.</strong> Toward whom in my life have I quietly turned my back, blocking the flow of reconciliation and grace?</li>
+          <li><strong>Question 3.</strong> What habit of speech, spending, or pride do I need to calibrate today to shatter my shadow-self and awaken the True Self?</li>
+        </ul>
+
         <footer class="colophon">
-          <h4>Source &amp; Notes</h4>
-          <p>Based on the Avalokiteshvara Observance Day Dharma talk delivered on August 26, 2016 at Bogapsa Jindong Dharma Center by Great Dharma Master Myoilsim.<br />Original Video: <a href="http://www.youtube.com/watch?v=hU3nrZvVBgw" target="_blank" rel="noopener noreferrer">Yeohangsan Bogapsa — Ordinary Mind Is the Way 6 (Aug 26, 2016)</a></p>
+          <h4>About This Edition</h4>
+          <p>
+            This English edition is adapted from Great Dharma Master Myoilsim's Dharma talk delivered on August 26, 2016 (Lunar 7th Month, 24th Day), at the Yeohangsan Bogapsa Jindong Dharma Center Gwaneum Fasting Day Assembly, formatted for comfortable large-print reading, dark mode, and A4 printing.<br />
+            Original Korean Talk Video: <a href="http://www.youtube.com/watch?v=hU3nrZvVBgw" target="_blank" rel="noopener noreferrer">Yeohangsan Bogapsa Gwaneum Fasting Day Assembly (August 26, 2016) — Ordinary Mind Is the Way</a> · <a href="../평상심이_도다_6_보갑사_법문집.html">Read Original Korean Edition</a>
+          </p>
         </footer>
-        <div class="page-footer"><span>Appendix · Seven Essential Dharma Sayings</span><span>III</span></div>
+
+        <div class="page-footer">
+          <span>Appendix · Seven Essential Dharma Sayings</span>
+          <span>App.</span>
+        </div>
       </section>
     </main>
+  </div>
+
+  <div class="audio-bar hidden" id="audioBar" role="region" aria-label="English Dharma Audiobook Player">
+    <div class="audio-bar-inner">
+      <div class="audio-controls">
+        <button class="audio-btn primary" id="audPlayPause" title="Play or Pause">▶ Listen</button>
+        <button class="audio-btn" id="audPrev" title="Previous Chapter">⏮</button>
+        <button class="audio-btn" id="audNext" title="Next Chapter">⏭</button>
+        <button class="audio-btn" id="audStop" title="Stop">⏹</button>
+        <button class="audio-btn" id="audioBarClose" title="Close Player">✕</button>
+      </div>
+      <div class="audio-status">
+        <div class="audio-status-text" id="audStatusText"><strong>English Audiobook Ready</strong> · Full narration (7 tracks · 19:29) with paragraph sync</div>
+        <div class="audio-seek-row">
+          <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="Seek position" />
+          <span class="audio-time" id="audTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="audio-settings">
+        <button class="audio-btn" id="audSleepBtn" type="button" title="Sleep Timer">🌙 Timer</button>
+        <div class="audio-bgm-group" title="Temple Meditation Background Music">
+          <button class="bgm-toggle-btn active" id="bgmToggle" type="button">🎵 BGM On</button>
+          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="20" aria-label="BGM Volume" />
+        </div>
+        <select class="audio-select" id="audRate" aria-label="Playback Speed" title="Playback Speed">
+          <option value="0.85">0.85x Slow</option>
+          <option value="0.95">0.95x Calm</option>
+          <option value="1.0" selected>1.0x Normal</option>
+          <option value="1.1">1.1x Faster</option>
+          <option value="1.25">1.25x Fast</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sleep-backdrop" id="sleepModal" role="dialog" aria-modal="true" aria-labelledby="sleepModalTitle">
+    <div class="sleep-sheet">
+      <div class="sleep-header">
+        <span class="sleep-title" id="sleepModalTitle">Sleep Timer</span>
+        <button class="sleep-close" id="sleepCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="sleep-options" id="sleepOptions">
+        <button class="sleep-option selected" type="button" data-sleep="off"><span>Off</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="15"><span>15 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="30"><span>30 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="45"><span>45 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="chapter"><span>End of current chapter</span><span class="sleep-radio"></span></button>
+      </div>
+    </div>
   </div>
 
   <script>
     const progressBar = document.getElementById('progress-bar');
     const sections = document.querySelectorAll('section.book-page');
     const tocLinks = document.querySelectorAll('.toc-list a');
-
     function updateScroll() {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
       let currentId = '';
-      sections.forEach(sec => {
-        if (scrollTop >= sec.offsetTop - 140) currentId = sec.getAttribute('id');
-      });
-      tocLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-      });
+      sections.forEach(sec => { if (scrollTop >= sec.offsetTop - 140) currentId = sec.getAttribute('id'); });
+      tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + currentId));
     }
     window.addEventListener('scroll', updateScroll, { passive: true });
     updateScroll();
 
-    let currentSize = 19;
-    const MIN_FONT = 15, MAX_FONT = 31, STEP_FONT = 2;
-    const fontIncBtn = document.getElementById('fontInc');
-    const fontDecBtn = document.getElementById('fontDec');
+    let currentSize = 20;
     function applyFontSize(size) {
-      currentSize = Math.max(MIN_FONT, Math.min(MAX_FONT, size));
+      currentSize = Math.max(15, Math.min(32, size));
       document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
       document.body.style.fontSize = currentSize + 'px';
-      if (fontIncBtn) fontIncBtn.style.opacity = currentSize >= MAX_FONT ? '0.45' : '1';
-      if (fontDecBtn) fontDecBtn.style.opacity = currentSize <= MIN_FONT ? '0.45' : '1';
       try { localStorage.setItem('bogapsa_en_font_size', String(currentSize)); } catch (e) {}
     }
-    try {
-      const saved = parseFloat(localStorage.getItem('bogapsa_en_font_size'));
-      if (!isNaN(saved) && saved >= MIN_FONT && saved <= MAX_FONT) applyFontSize(saved);
-    } catch (e) {}
-    fontIncBtn.addEventListener('click', () => applyFontSize(currentSize + STEP_FONT));
-    fontDecBtn.addEventListener('click', () => applyFontSize(currentSize - STEP_FONT));
+    try { const s = parseFloat(localStorage.getItem('bogapsa_en_font_size')); if (!isNaN(s) && s >= 15 && s <= 32) applyFontSize(s); } catch (e) {}
+    document.getElementById('fontInc').addEventListener('click', () => applyFontSize(currentSize + 2));
+    document.getElementById('fontDec').addEventListener('click', () => applyFontSize(currentSize - 2));
 
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('theme-dark');
       themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light' : 'Dark';
     });
-
     const sidebar = document.getElementById('sidebar');
     document.getElementById('tocToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
-    tocLinks.forEach(l => l.addEventListener('click', () => sidebar.classList.remove('open')));
+    tocLinks.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    (function initEnglishAudiobook() {
+      const TRACKS = [{"id": "preface", "title": "Preface — Ordinary Mind Is the Way, Part 6", "sources": ["audio/en_vol8_preface.wav", "audio/en_vol8_preface.m4a", "../audio/en_vol8_preface.m4a", "../audio/en_vol8_preface.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Preface_—_Ordinary_Mind_Is_the_Way,_Part_6_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Preface_—_Ordinary_Mind_Is_the_Way,_Part_6_Leda.wav"]}, {"id": "ch1", "title": "Chapter 01 · The True Duty of Religion and the Years When the Six Sense-Gates Opened", "sources": ["audio/en_vol8_ch1.wav", "audio/en_vol8_ch1.m4a", "../audio/en_vol8_ch1.m4a", "../audio/en_vol8_ch1.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_1._The_True_Duty_of_Religion_and_the_Years_When_the_Six_Sense-Gates_Open_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_1._The_True_Duty_of_Religion_and_the_Years_When_the_Six_Sense-Gates_Open_Leda.wav"]}, {"id": "ch2", "title": "Chapter 02 · A Mother-in-Law's Catholic Funeral and the 84,000 Dharma Gates", "sources": ["audio/en_vol8_ch2.wav", "audio/en_vol8_ch2.m4a", "../audio/en_vol8_ch2.m4a", "../audio/en_vol8_ch2.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_2._A_Mother-in-Law's_Catholic_Funeral_and_the_84,000_Dharma_Gates_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_2._A_Mother-in-Law's_Catholic_Funeral_and_the_84,000_Dharma_Gates_Leda.wav"]}, {"id": "ch3", "title": "Chapter 03 · The Night Twenty Years of Grief Melted Away and the Avatamsaka of Ordinary Mind", "sources": ["audio/en_vol8_ch3.wav", "audio/en_vol8_ch3.m4a", "../audio/en_vol8_ch3.m4a", "../audio/en_vol8_ch3.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_3._The_Night_Twenty_Years_of_Grief_Melted_Away_and_the_Avatamsaka_of_Ord_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_3._The_Night_Twenty_Years_of_Grief_Melted_Away_and_the_Avatamsaka_of_Ord_Leda.wav"]}, {"id": "ch4", "title": "Chapter 04 · The Karma of Turning One's Back and One Bucket of Water in a Drought", "sources": ["audio/en_vol8_ch4.wav", "audio/en_vol8_ch4.m4a", "../audio/en_vol8_ch4.m4a", "../audio/en_vol8_ch4.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_4._The_Karma_of_Turning_One's_Back_and_One_Bucket_of_Water_in_a_Drought_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_4._The_Karma_of_Turning_One's_Back_and_One_Bucket_of_Water_in_a_Drought_Leda.wav"]}, {"id": "ch5", "title": "Chapter 05 · Shattering the False Self to Awaken the True Self and the Wisdom of Calibration", "sources": ["audio/en_vol8_ch5.wav", "audio/en_vol8_ch5.m4a", "../audio/en_vol8_ch5.m4a", "../audio/en_vol8_ch5.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_5._Shattering_the_False_Self_to_Awaken_the_True_Self_and_the_Wisdom_of_C_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Chapter_5._Shattering_the_False_Self_to_Awaken_the_True_Self_and_the_Wisdom_of_C_Leda.wav"]}, {"id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings to Keep in Mind", "sources": ["audio/en_vol8_appendix.wav", "audio/en_vol8_appendix.m4a", "../audio/en_vol8_appendix.m4a", "../audio/en_vol8_appendix.wav", "audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_to_Keep_in_Mind_Leda.wav", "../audio/Vol8_Ordinary_Mind_Is_the_Way_6_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_to_Keep_in_Mind_Leda.wav"]}];
+      const SYNC_TIMINGS = {"preface": [[0.0, 25.83], [25.83, 51.29], [51.29, 79.53], [79.53, 97.14]], "ch1": [[0.0, 7.41], [7.41, 7.41], [7.41, 33.11], [33.11, 78.67], [78.67, 84.05], [84.05, 110.28], [110.28, 150.77], [150.77, 168.46], [168.46, 191.02]], "ch2": [[0.0, 8.69], [8.69, 8.69], [8.69, 39.15], [39.15, 44.28], [44.28, 80.99], [80.99, 85.45], [85.45, 128.8], [128.8, 177.44]], "ch3": [[0.0, 8.42], [8.42, 8.42], [8.42, 39.63], [39.63, 43.99], [43.99, 90.92], [90.92, 131.22], [131.22, 136.43], [136.43, 160.07], [160.07, 191.45]], "ch4": [[0.0, 7.35], [7.35, 7.35], [7.35, 43.38], [43.38, 69.17], [69.17, 72.39], [72.39, 121.48], [121.48, 125.6], [125.6, 141.67], [141.67, 162.48], [162.48, 220.04]], "ch5": [[0.0, 8.86], [8.86, 8.86], [8.86, 29.09], [29.09, 33.61], [33.61, 55.25], [55.25, 59.02], [59.02, 94.31], [94.31, 140.94]], "appendix": [[0.0, 4.91], [4.91, 11.46], [11.46, 26.19], [26.19, 39.57], [39.57, 52.63], [52.63, 68.37], [68.37, 81.21], [81.21, 95.91], [95.91, 109.96], [109.96, 112.63], [112.63, 126.61], [126.61, 138.2], [138.2, 151.08]]};
+      const BOOK_META = {"vol": "Volume 8", "bookTitle": "Ordinary Mind Is the Way 6", "file": "vol8_ordinary_mind_is_the_way_6.html"};
+      const RESUME_KEY = 'bogapsa_en_resume_' + BOOK_META.file;
+
+      const audioBar = document.getElementById('audioBar');
+      const audioBarToggle = document.getElementById('audioBarToggle');
+      const audioBarClose = document.getElementById('audioBarClose');
+      const coverListenBtn = document.getElementById('coverListenBtn');
+      const playPauseBtn = document.getElementById('audPlayPause');
+      const prevBtn = document.getElementById('audPrev');
+      const nextBtn = document.getElementById('audNext');
+      const stopBtn = document.getElementById('audStop');
+      const seekInput = document.getElementById('audSeek');
+      const timeLabel = document.getElementById('audTime');
+      const rateSelect = document.getElementById('audRate');
+      const statusText = document.getElementById('audStatusText');
+      const bgmToggleBtn = document.getElementById('bgmToggle');
+      const bgmVolumeInput = document.getElementById('bgmVolume');
+
+      function setBar(show) {
+        audioBar.classList.toggle('hidden', !show);
+        document.body.classList.toggle('audio-open', show);
+        audioBarToggle.classList.toggle('active', show);
+      }
+      audioBarToggle.addEventListener('click', () => setBar(audioBar.classList.contains('hidden')));
+      audioBarClose.addEventListener('click', () => setBar(false));
+
+      const TempleBGM = (function createTempleBGM() {
+        let ctx = null, masterGain = null, droneNodes = [], chimeTimer = null, isRunning = false, enabled = true;
+        const bowlFreqs = [146.83, 164.81, 196.00, 220.00, 246.94, 293.66, 329.63, 440.00];
+        function getTargetVolume() { return Math.max(0, Math.min(1, Number(bgmVolumeInput ? bgmVolumeInput.value : 20) / 100)) * 0.2; }
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        }
+        function startDrone() {
+          if (!ctx || droneNodes.length > 0) return;
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass'; lowpass.frequency.setValueAtTime(340, ctx.currentTime);
+          lowpass.connect(masterGain);
+          [73.42, 110.00, 146.83].forEach((freq, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = i === 0 ? 'sine' : 'triangle'; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            g.gain.setValueAtTime([0.22, 0.14, 0.08][i], ctx.currentTime);
+            osc.connect(g); g.connect(lowpass); osc.start();
+            droneNodes.push(osc, g);
+          });
+          droneNodes.push(lowpass);
+        }
+        function playSingingBowl() {
+          if (!ctx || !isRunning || !enabled) return;
+          const now = ctx.currentTime, baseFreq = bowlFreqs[Math.floor(Math.random() * bowlFreqs.length)];
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(baseFreq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 7.2);
+          osc.connect(gain); gain.connect(masterGain); osc.start(now); osc.stop(now + 7.4);
+        }
+        function scheduleNextBowl() { if (isRunning && enabled) chimeTimer = setTimeout(() => { playSingingBowl(); scheduleNextBowl(); }, 4600 + Math.random() * 4800); }
+        function start() {
+          if (!enabled || !ensureContext()) return;
+          startDrone(); isRunning = true;
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, getTargetVolume()), now + 1.2);
+          if (!chimeTimer) { playSingingBowl(); scheduleNextBowl(); }
+        }
+        function stop() {
+          isRunning = false;
+          if (chimeTimer) { clearTimeout(chimeTimer); chimeTimer = null; }
+          if (ctx && masterGain) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+          }
+        }
+        function updateVolume() { if (ctx && masterGain && isRunning && enabled) masterGain.gain.setTargetAtTime(Math.max(0.0001, getTargetVolume()), ctx.currentTime, 0.15); }
+        function setEnabled(val) { enabled = val; if (!enabled) stop(); }
+        return { start, stop, updateVolume, setEnabled, isEnabled: () => enabled };
+      })();
+
+      bgmToggleBtn.addEventListener('click', () => {
+        const next = !TempleBGM.isEnabled();
+        TempleBGM.setEnabled(next);
+        bgmToggleBtn.classList.toggle('active', next);
+        bgmToggleBtn.textContent = next ? '🎵 BGM On' : '🔇 BGM Off';
+        if (next && !audio.paused) TempleBGM.start();
+      });
+      bgmVolumeInput.addEventListener('input', () => TempleBGM.updateVolume());
+
+      const audio = document.createElement('audio');
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
+
+      let curIdx = 0, curSourceSlot = 0, preferredSourceSlot = 0, hasLoaded = false, isSeeking = false, wantPlaying = false, activeEl = null, pendingSeekSec = null, lastSaveTs = 0, lastPosStateTs = 0;
+
+      // ===== Auto-merged single-file English audiobook support =====
+      const BOOK_PREFIX = 'en_vol8';
+      let mergedBook = null;
+      let mergedChapterMap = {};
+      let isMergedMode = false;
+
+      fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          const b = data && data.books && data.books[BOOK_PREFIX];
+          if (b && b.file && Array.isArray(b.chapters) && b.chapters.length) {
+            const cmap = {};
+            b.chapters.forEach(c => { cmap[c.id] = c; });
+            mergedBook = b;
+            mergedChapterMap = cmap;
+          }
+        })
+        .catch(() => {});
+
+      function getChapterRange(idx) {
+        const tr = TRACKS[idx];
+        return (tr && mergedBook) ? (mergedChapterMap[tr.id] || null) : null;
+      }
+      function findMergedIdx(absSec) {
+        let matched = curIdx;
+        for (let i = 0; i < TRACKS.length; i++) {
+          const ch = getChapterRange(i);
+          if (ch && absSec >= ch.start - 0.05) matched = i;
+        }
+        return matched;
+      }
+      function getLocalTime() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return Math.max(0, (audio.currentTime || 0) - ch.start);
+        }
+        return isFinite(audio.currentTime) ? audio.currentTime : 0;
+      }
+      function getLocalDur() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return ch.duration || Math.max(1, ch.end - ch.start);
+        }
+        return isFinite(audio.duration) ? audio.duration : 0;
+      }
+
+      function fmt(s) { if (!isFinite(s) || s < 0) return '00:00'; return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+
+      function saveResume(force) {
+        const now = Date.now();
+        if (!force && now - lastSaveTs < (document.hidden ? 5000 : 2000)) return;
+        const tr = TRACKS[curIdx];
+        if (!tr) return;
+        const t = Math.floor(getLocalTime());
+        if (t <= 0 && curIdx === 0 && !hasLoaded) return;
+        lastSaveTs = now;
+        const payload = { vol: BOOK_META.vol, bookTitle: BOOK_META.bookTitle, file: BOOK_META.file, trackIdx: curIdx, trackTitle: tr.title, time: t, savedAt: now };
+        try {
+          localStorage.setItem(RESUME_KEY, JSON.stringify(payload));
+          localStorage.setItem('bogapsa_en_last_audio', JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function updateMediaSession(tr, state) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          if (tr) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: tr.title, artist: BOOK_META.vol + ' · ' + BOOK_META.bookTitle, album: 'Bogapsa Dharma Digital Library',
+              artwork: [{ src: '../icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            });
+          }
+          if (state) navigator.mediaSession.playbackState = state;
+          navigator.mediaSession.setActionHandler('play', () => resumeAudio());
+          navigator.mediaSession.setActionHandler('pause', () => pauseAudio());
+          navigator.mediaSession.setActionHandler('previoustrack', () => playTrack(Math.max(0, curIdx - 1), 0));
+          navigator.mediaSession.setActionHandler('nexttrack', () => playTrack(Math.min(TRACKS.length - 1, curIdx + 1), 0));
+          try { navigator.mediaSession.setActionHandler('seekto', (d) => { if (d && typeof d.seekTime === 'number' && isFinite(audio.duration)) audio.currentTime = Math.max(0, Math.min(audio.duration, d.seekTime)); }); } catch (e) {}
+        } catch (e) {}
+      }
+
+      TRACKS.forEach((tr, tIdx) => {
+        const sec = document.getElementById(tr.id);
+        tr.segments = [];
+        if (!sec) return;
+        const valid = Array.from(sec.querySelectorAll('.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li'))
+          .filter(n => !n.closest('.colophon') && !n.closest('.page-footer') && (n.textContent || '').trim());
+        const arr = SYNC_TIMINGS[tr.id] || [];
+        valid.forEach((node, i) => {
+          const pair = arr[i] || [0, 0];
+          tr.segments.push({ el: node, startSec: pair[0], endSec: pair[1] });
+          node.style.cursor = 'pointer';
+          node.title = 'Double-click to listen from this paragraph';
+          node.addEventListener('dblclick', () => {
+            setBar(true);
+            playTrack(tIdx, pair[0]);
+          });
+        });
+      });
+
+      function syncHighlight() {
+        const tr = TRACKS[curIdx];
+        if (!tr || !tr.segments.length) return;
+        const cur = getLocalTime();
+        const found = tr.segments.find(s => cur >= s.startSec && cur < s.endSec) || tr.segments[tr.segments.length - 1];
+        if (found && found.el !== activeEl) {
+          if (activeEl) activeEl.classList.remove('tts-active');
+          activeEl = found.el;
+          activeEl.classList.add('tts-active');
+          if (!document.hidden) {
+            const rect = activeEl.getBoundingClientRect();
+            if (rect.top < 80 || rect.bottom > window.innerHeight - 130) activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function updateBtns(id, playing) {
+        document.querySelectorAll('.chapter-play-btn').forEach(b => {
+          const on = b.getAttribute('data-chapter') === id && playing;
+          b.classList.toggle('playing', on);
+          b.innerHTML = on ? '<span aria-hidden="true">⏸</span> Pause Chapter' : '<span aria-hidden="true">🎧</span> Listen from This Chapter';
+        });
+      }
+
+      function playTrack(idx, seekSec) {
+        if (idx < 0) idx = 0;
+        if (idx >= TRACKS.length) {
+          stopAll();
+          statusText.innerHTML = '<strong>Audiobook Complete</strong> · Press Listen to replay from the beginning';
+          return;
+        }
+        curIdx = idx; curSourceSlot = preferredSourceSlot; hasLoaded = true; wantPlaying = true;
+        const tr = TRACKS[curIdx];
+        const ch = getChapterRange(curIdx);
+        const offset = (typeof seekSec === 'number' && seekSec > 0) ? seekSec : 0;
+
+        if (mergedBook && ch) {
+          isMergedMode = true;
+          const targetAbs = ch.start + offset;
+          if (audio.dataset.mergedSrc === mergedBook.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeekSec = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetAbs));
+          } else {
+            pendingSeekSec = targetAbs;
+            audio.dataset.mergedSrc = mergedBook.file;
+            audio.src = encodeURI(mergedBook.file);
+            audio.load();
+          }
+        } else {
+          isMergedMode = false;
+          audio.dataset.mergedSrc = '';
+          pendingSeekSec = offset > 0 ? offset : null;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+        }
+
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        statusText.innerHTML = '<strong>' + tr.title + '</strong> · Loading...';
+        updateMediaSession(tr, 'playing');
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            playPauseBtn.textContent = '⏸ Pause';
+            statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+            updateBtns(tr.id, true);
+            try { if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start(); } catch (e) {}
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            playPauseBtn.textContent = '▶ Listen';
+            statusText.innerHTML = '<strong>Tap ▶ Listen once more</strong> · ' + tr.title;
+          });
+        }
+      }
+
+      function pauseAudio() {
+        wantPlaying = false; saveResume(true); audio.pause(); TempleBGM.stop();
+        updateMediaSession(TRACKS[curIdx], 'paused');
+        playPauseBtn.textContent = '▶ Resume';
+        updateBtns(TRACKS[curIdx] ? TRACKS[curIdx].id : null, false);
+      }
+
+      function resumeAudio() {
+        if (!hasLoaded) { playTrack(curIdx, 0); return; }
+        wantPlaying = true; audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        updateMediaSession(TRACKS[curIdx], 'playing');
+        audio.play().then(() => {
+          playPauseBtn.textContent = '⏸ Pause';
+          updateBtns(TRACKS[curIdx].id, true);
+          if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start();
+        }).catch(() => {});
+      }
+
+      function stopAll() {
+        wantPlaying = false; audio.pause(); TempleBGM.stop();
+        const ch = isMergedMode ? getChapterRange(curIdx) : null;
+        audio.currentTime = ch ? ch.start : 0;
+        updateMediaSession(null, 'none');
+        if (activeEl) { activeEl.classList.remove('tts-active'); activeEl = null; }
+        playPauseBtn.textContent = '▶ Listen'; seekInput.value = '0';
+        timeLabel.textContent = '00:00 / ' + fmt(getLocalDur());
+        updateBtns(null, false);
+        statusText.innerHTML = '<strong>English Audiobook Ready</strong> · Full narration (7 tracks · 19:29) with paragraph sync';
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeekSec !== null && isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
+          pendingSeekSec = null;
+        }
+        if (!document.hidden) timeLabel.textContent = fmt(getLocalTime()) + ' / ' + fmt(getLocalDur());
+      });
+      audio.addEventListener('playing', () => {
+        if (!isMergedMode) preferredSourceSlot = curSourceSlot;
+        const tr = TRACKS[curIdx];
+        if (tr) {
+          playPauseBtn.textContent = '⏸ Pause';
+          statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+          updateBtns(tr.id, true);
+        }
+      });
+      audio.addEventListener('error', () => {
+        const tr = TRACKS[curIdx];
+        if (!tr || !wantPlaying || audio.ended) return;
+        if (isMergedMode) {
+          mergedBook = null; mergedChapterMap = {}; isMergedMode = false; audio.dataset.mergedSrc = '';
+          curSourceSlot = preferredSourceSlot;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {});
+          return;
+        }
+        if (curSourceSlot + 1 < tr.sources.length) {
+          curSourceSlot++;
+          audio.src = encodeURI(tr.sources[curSourceSlot]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {
+            playPauseBtn.textContent = '▶ Listen';
+            statusText.innerHTML = '<strong>Ready</strong> · Tap ▶ Listen to play ' + tr.title;
+          });
+        } else {
+          statusText.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/</code>';
+          playPauseBtn.textContent = '▶ Listen';
+        }
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+        if (isMergedMode) {
+          const nextIdx = findMergedIdx(audio.currentTime);
+          if (nextIdx !== curIdx) {
+            if (sleepMode === 'chapter' && nextIdx > curIdx) { pauseAudio(); setSleepMode('off'); return; }
+            curIdx = nextIdx;
+            const tr = TRACKS[curIdx];
+            if (tr) {
+              updateMediaSession(tr, 'playing');
+              if (!document.hidden) {
+                statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+                updateBtns(tr.id, true);
+              }
+            }
+          }
+        }
+        if (!document.hidden) {
+          const lt = getLocalTime(), ld = getLocalDur();
+          if (ld > 0) {
+            seekInput.value = String(Math.round((lt / ld) * 1000));
+            timeLabel.textContent = fmt(lt) + ' / ' + fmt(ld);
+          }
+          syncHighlight();
+        }
+        saveResume(false);
+        const now = Date.now();
+        if (now - lastPosStateTs >= (document.hidden ? 5000 : 1000) && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          lastPosStateTs = now;
+          try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+        }
+      });
+      audio.addEventListener('ended', () => {
+        if (sleepMode === 'chapter') { pauseAudio(); setSleepMode('off'); return; }
+        if (isMergedMode) { stopAll(); statusText.innerHTML = '<strong>Audiobook Complete</strong>'; return; }
+        if (curIdx < TRACKS.length - 1) playTrack(curIdx + 1, 0);
+        else stopAll();
+      });
+
+      seekInput.addEventListener('input', () => { isSeeking = true; const ld = getLocalDur(); if (ld > 0) timeLabel.textContent = fmt((Number(seekInput.value) / 1000) * ld) + ' / ' + fmt(ld); });
+      seekInput.addEventListener('change', () => {
+        const ld = getLocalDur();
+        if (ld > 0) {
+          const lt = (Number(seekInput.value) / 1000) * ld;
+          const ch = isMergedMode ? getChapterRange(curIdx) : null;
+          audio.currentTime = ch ? Math.min(audio.duration - 0.1, ch.start + lt) : lt;
+          syncHighlight();
+        }
+        isSeeking = false;
+      });
+      playPauseBtn.addEventListener('click', () => { if (!hasLoaded) playTrack(curIdx, 0); else if (audio.paused) resumeAudio(); else pauseAudio(); });
+      stopBtn.addEventListener('click', stopAll);
+      prevBtn.addEventListener('click', () => playTrack(Math.max(0, curIdx - 1), 0));
+      nextBtn.addEventListener('click', () => playTrack(Math.min(TRACKS.length - 1, curIdx + 1), 0));
+      rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
+      if (coverListenBtn) coverListenBtn.addEventListener('click', () => { setBar(true); playTrack(0, 0); });
+      document.querySelectorAll('.chapter-play-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = TRACKS.findIndex(t => t.id === btn.getAttribute('data-chapter'));
+          if (idx === -1) return;
+          setBar(true);
+          if (hasLoaded && curIdx === idx && !audio.paused) pauseAudio();
+          else playTrack(idx, 0);
+        });
+      });
+
+      const sleepBtn = document.getElementById('audSleepBtn');
+      const sleepModal = document.getElementById('sleepModal');
+      const sleepCloseBtn = document.getElementById('sleepCloseBtn');
+      const sleepOpts = document.querySelectorAll('#sleepOptions .sleep-option');
+      let sleepMode = 'off', sleepEndAt = 0, sleepTick = null;
+      function setSleepMode(mode) {
+        if (sleepTick) { clearInterval(sleepTick); sleepTick = null; }
+        audio.volume = 1.0; sleepMode = mode;
+        sleepOpts.forEach(o => o.classList.toggle('selected', o.getAttribute('data-sleep') === mode));
+        if (mode === 'off') { sleepBtn.classList.remove('active'); sleepBtn.textContent = '🌙 Timer'; return; }
+        sleepBtn.classList.add('active');
+        if (mode === 'chapter') { sleepBtn.textContent = '🌙 End Ch.'; return; }
+        sleepEndAt = Date.now() + parseInt(mode, 10) * 60 * 1000;
+        sleepTick = setInterval(() => {
+          const rem = Math.ceil((sleepEndAt - Date.now()) / 1000);
+          if (rem <= 0) { pauseAudio(); setSleepMode('off'); }
+          else { if (rem <= 8 && !audio.paused) audio.volume = Math.max(0.08, rem / 8); if (!document.hidden) sleepBtn.textContent = '🌙 ' + fmt(rem); }
+        }, 500);
+      }
+      sleepBtn.addEventListener('click', () => sleepModal.classList.add('open'));
+      sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
+      sleepModal.addEventListener('click', e => { if (e.target === sleepModal) sleepModal.classList.remove('open'); });
+      sleepOpts.forEach(o => o.addEventListener('click', () => { setSleepMode(o.getAttribute('data-sleep')); sleepModal.classList.remove('open'); }));
+
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.get('resume') === '1') {
+          const raw = localStorage.getItem(RESUME_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            if (typeof saved.trackIdx === 'number' && saved.trackIdx >= 0 && saved.trackIdx < TRACKS.length) { setBar(true); playTrack(saved.trackIdx, saved.time || 0); }
+          }
+        }
+      } catch (e) {}
+
+      // Pause Web Audio BGM when screen turns off to avoid Android audio session interruption
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          TempleBGM.stop();
+          saveResume(true);
+        } else if (document.visibilityState === 'visible' && !audio.paused) {
+          syncHighlight();
+          if (TempleBGM.isEnabled()) TempleBGM.start();
+        }
+      });
+      window.addEventListener('beforeunload', () => { saveResume(true); audio.pause(); TempleBGM.stop(); });
+    })();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    }
   </script>
 </body>
 </html>
