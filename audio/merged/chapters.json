@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T12:18:28Z",
+  "updatedAt": "2026-12-23T12:25:27Z",
   "books": {
     "bok": {
       "file": "audio/merged/bok_full.m4a",
@@ -144,9 +144,9 @@
     },
     "jiok": {
       "file": "audio/merged/jiok_full.m4a",
-      "duration": 486.37,
-      "trackCount": 3,
-      "sourceHash": "25f4e0325ff4275b826bcc3b",
+      "duration": 1158.4,
+      "trackCount": 6,
+      "sourceHash": "1b0e69d9207665375d03f8ab",
       "chapters": [
         {
           "id": "preface",
@@ -165,6 +165,24 @@
           "start": 301.6,
           "end": 486.37,
           "duration": 184.77
+        },
+        {
+          "id": "ch3",
+          "start": 486.37,
+          "end": 788.45,
+          "duration": 302.08
+        },
+        {
+          "id": "ch4",
+          "start": 788.45,
+          "end": 928.06,
+          "duration": 139.61
+        },
+        {
+          "id": "ch5",
+          "start": 928.06,
+          "end": 1158.4,
+          "duration": 230.34
         }
       ]
     },
