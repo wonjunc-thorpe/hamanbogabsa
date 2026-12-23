@@ -1,1 +1,37 @@
-
+{
+  "updated": "2026.12.24",
+  "items": [
+    {
+      "id": "tajong_01",
+      "type": "video",
+      "youtubeId": "GjN38eifVpg",
+      "url": "https://youtu.be/GjN38eifVpg?si=64L9CGEm5ad7xA9B",
+      "date": "2024.12.29",
+      "duration": "05:13",
+      "badgeKo": "소식 01 · 영상",
+      "sourceKo": "KBS 크랩(KLAB)",
+      "titleKo": "\"써보니 신세계예요\" 사람이 없어 기계가 대신 종 쳐준다는 한국 절 근황",
+      "summaryKo": "새벽 28타·저녁 33타로 중생을 깨우는 사찰 범종 타종의 의미를 짚으며, 인력 부족과 고령화로 홀로 사찰을 지키는 스님들의 짐을 덜어주는 자동 타종 기계 ‘타종이’를 소개한 KBS 크랩(KLAB) 취재 영상입니다. 2022년 계룡대 호국사를 시작으로 동해 지상사 등 전국 사찰에 보급된 개발 과정과 현장 이야기를 담았습니다.",
+      "tagsKo": [
+        "KBS 크랩",
+        "자동 타종기",
+        "범종 예불",
+        "계룡대 호국사",
+        "동해 지상사",
+        "함안 보갑사"
+      ],
+      "badgeEn": "Update 01 · Video",
+      "sourceEn": "KBS KLAB",
+      "titleEn": "\"It's a Whole New World\" — Korean Temples Using the Automatic Bell-Ringer 'Tajongi'",
+      "summaryEn": "A KBS KLAB feature on 'Tajongi,' an automatic temple bell-ringing machine assisting monastics who care for mountain temples alone. Covers the meaning of 28 dawn and 33 evening strikes, its lightweight rubber-and-aluminum mechanism, and its deployment starting at Gyeryongdae Hoguksa in 2022.",
+      "tagsEn": [
+        "KBS KLAB",
+        "Automatic Bell",
+        "Temple Bell",
+        "Hoguksa",
+        "Jisangsa",
+        "Haman Bogapsa"
+      ]
+    }
+  ]
+}
