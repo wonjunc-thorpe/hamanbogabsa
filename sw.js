@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v58';
+const CACHE_NAME = 'bogapsa-app-v59';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const CORE_ASSETS = [
   './평상심이_도다_7_보갑사_법문집.html',
   './절에_안_다녀야_복이_된다_보갑사_법문집.html',
   './살아서_지옥에_사는_사람들_보갑사_법문집.html',
+  './비워야_채워진다_보갑사_법문집.html',
   './en/index.html',
   './en/vol1_the_danger_of_attachment.html',
   './en/vol2_the_karma_of_binding_oneself.html',
@@ -26,7 +27,8 @@ const CORE_ASSETS = [
   './en/vol7_ordinary_mind_is_the_way_5.html',
   './en/vol8_ordinary_mind_is_the_way_6.html',
   './en/vol9_ordinary_mind_is_the_way_7.html',
-  './en/vol10_not_going_to_the_temple_brings_true_blessing.html'
+  './en/vol10_not_going_to_the_temple_brings_true_blessing.html',
+  './en/vol12_empty_to_be_filled.html'
 ];
 
 self.addEventListener('install', (event) => {
