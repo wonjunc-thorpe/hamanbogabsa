@@ -1,5 +1,5 @@
 {
-  "updated": "2026.12.21",
+  "updated": "2026.12.27",
   "categories": [
     {
       "id": "all",
@@ -49,6 +49,24 @@
       "captionEn": "Sunlit courtyard and Daeungbojeon Main Hall framed by the lush green peak of Mount Yeohangsan"
     },
     {
+      "file": "bogapsa_39.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "연못과 산책로 너머로 펼쳐진 여항산 봄 도량",
+      "captionKo": "맑은 하늘과 흰 구름 아래 신록이 물든 여항산 능선, 잔잔한 연못과 석등·꽃잔디 산책로가 어우러진 보갑사 도량 전경",
+      "titleEn": "Yeohangsan Spring Valley, Temple Pond & Garden Walkways",
+      "captionEn": "Fresh green ridges of Mount Yeohangsan rising above Bogapsa's tranquil pond, stone lantern, and blossom-lined garden pathways under a bright sky"
+    },
+    {
+      "file": "bogapsa_37.jpg",
+      "category": "grounds",
+      "pos": "center center",
+      "titleKo": "전설의 효동산 표지석과 소나무·히아신스 화단",
+      "captionKo": "여항산 능선을 배경으로 ‘전설의 효동산’ 표지석과 고목 소나무, 알록달록 피어난 봄 히아신스 화단이 어우러진 보갑사 도량",
+      "titleEn": "Legendary Hyodongsan Stone Marker, Pine Tree & Spring Hyacinths",
+      "captionEn": "The 'Legendary Hyodongsan' (Hill of Filial Piety) stone marker framed by a spreading pine tree, blooming spring hyacinths, and Mount Yeohangsan ridges"
+    },
+    {
       "file": "bogapsa_11.jpg",
       "category": "grounds",
       "pos": "center center",
@@ -94,6 +112,24 @@
       "captionEn": "Wide vista across the lush green lotus pond and lantern trails toward the layered peaks of Mount Yeohangsan"
     },
     {
+      "file": "bogapsa_35.jpg",
+      "category": "winter",
+      "pos": "center 58%",
+      "titleKo": "맑은 겨울 하늘 아래 설경 속 대웅보전과 범종각",
+      "captionKo": "푸른 겨울 하늘과 흰 구름 아래, 고운 단청 처마의 대웅보전과 눈 쌓인 범종각·연꽃 수반이 어우러진 보갑사 설경",
+      "titleEn": "Daeungbojeon & Bell Pavilion Under a Clear Winter Sky",
+      "captionEn": "Ornate Dancheong eaves of Daeungbojeon, lotus basins, and the snow-capped bell pavilion framed against a crisp blue winter sky"
+    },
+    {
+      "file": "bogapsa_38.jpg",
+      "category": "winter",
+      "pos": "center center",
+      "titleKo": "눈 쌓인 보갑사 범종각과 타종이",
+      "captionKo": "하얀 눈이 소복이 내려앉은 기와지붕과 단청 처마 아래, 새벽과 저녁마다 부처님의 음성을 울리는 범종과 자동 타종기 ‘타종이’가 자리한 보갑사 범종각",
+      "titleEn": "Snow-Capped Bell Pavilion & Automatic Bell-Ringer 'Tajongi'",
+      "captionEn": "Bogapsa's ornate Dancheong Bell Pavilion dusted with winter snow, housing the temple bell and the automatic bell-ringer 'Tajongi' beneath the striking beam"
+    },
+    {
       "file": "bogapsa_17.jpg",
       "category": "winter",
       "pos": "center center",
@@ -106,10 +142,10 @@
       "file": "bogapsa_06.jpg",
       "category": "winter",
       "pos": "center center",
-      "titleKo": "눈 내리는 겨울 용왕당과 동자승",
-      "captionKo": "함박눈이 소복이 내려앉은 용왕당 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전",
-      "titleEn": "Snowy Winter at Yongwangdang & Little Monk Figurines",
-      "captionEn": "Snowflakes drifting over Yongwangdang's wooden railing lined with little monk figurines and the snow-covered Daeungbojeon"
+      "titleKo": "눈 내리는 겨울 보갑사와 동자승",
+      "captionKo": "함박눈이 소복이 내려앉은 난간 위 동자승 인형들과 설경 속 고즈넉한 대웅보전",
+      "titleEn": "Snowy Winter & Little Monk Figurines",
+      "captionEn": "Snowflakes drifting over Bogapsa's snow-covered Daeungbojeon and rows of charming little monk figurines along the wooden railing"
     },
     {
       "file": "bogapsa_28.jpg",
@@ -173,6 +209,15 @@
       "captionKo": "눈꽃이 만개한 겨울나무 사이로 눈 덮인 쉼터와 범종각, 대웅보전이 한 폭의 그림처럼 펼쳐진 도량",
       "titleEn": "Bogapsa Winter Scenery Framed by Snow-Frosted Trees",
       "captionEn": "Snow-frosted trees framing the quiet courtyard bench, bell pavilion, and Daeungbojeon on a crisp winter morning"
+    },
+    {
+      "file": "bogapsa_36.jpg",
+      "category": "seasons",
+      "pos": "center center",
+      "titleKo": "벚꽃 만개한 봄날의 대웅보전과 여항산",
+      "captionKo": "맑고 푸른 봄 하늘 아래 대웅보전 뒤편으로 흐드러지게 피어난 연분홍 벚꽃과 여항산의 화사한 풍경",
+      "titleEn": "Spring Cherry Blossoms Behind Daeungbojeon & Mount Yeohangsan",
+      "captionEn": "Radiant pink cherry blossoms in full bloom behind Daeungbojeon against Mount Yeohangsan under a clear spring sky"
     },
     {
       "file": "bogapsa_15.jpg",
@@ -322,10 +367,10 @@
       "file": "bogapsa_24.jpg",
       "category": "hall",
       "pos": "center 35%",
-      "titleKo": "연못 위 탄생불(아기부처님)과 백상",
-      "captionKo": "맑은 연못 위 흰 코끼리와 분홍 연꽃좌대에 모셔진 황금 탄생불과 촛불 공양단",
-      "titleEn": "Baby Buddha on White Elephant by the Pond",
-      "captionEn": "A golden Baby Buddha standing on a pink lotus and white elephant above the tranquil temple pond and candle shrine"
+      "titleKo": "용왕당 연못 위 아기부처님(탄생불)과 백상",
+      "captionKo": "용왕당 맑은 연못 위 흰 코끼리와 분홍 연꽃좌대에 모셔진 황금 아기부처님(탄생불)과 촛불 공양단",
+      "titleEn": "Yongwangdang — Baby Buddha on White Elephant",
+      "captionEn": "A golden Baby Buddha standing on a pink lotus and white elephant above the tranquil pond and candle shrine at Yongwangdang"
     },
     {
       "file": "bogapsa_26.jpg",
