@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T13:51:23Z",
+  "updatedAt": "2026-12-27T06:22:14Z",
   "books": {
     "biwoya": {
       "file": "audio/merged/biwoya_full.m4a",
-      "duration": 484.32,
-      "trackCount": 2,
-      "sourceHash": "be7c194f98ebfc02b3f87ccc",
+      "duration": 1685.33,
+      "trackCount": 7,
+      "sourceHash": "050b1dc7c8ac15ebc8cf3513",
       "chapters": [
         {
           "id": "preface",
@@ -19,6 +19,36 @@
           "start": 142.18,
           "end": 484.32,
           "duration": 342.14
+        },
+        {
+          "id": "ch2",
+          "start": 484.32,
+          "end": 729.33,
+          "duration": 245.01
+        },
+        {
+          "id": "ch3",
+          "start": 729.33,
+          "end": 957.52,
+          "duration": 228.19
+        },
+        {
+          "id": "ch4",
+          "start": 957.52,
+          "end": 1156.62,
+          "duration": 199.1
+        },
+        {
+          "id": "ch5",
+          "start": 1156.62,
+          "end": 1489.63,
+          "duration": 333.01
+        },
+        {
+          "id": "appendix",
+          "start": 1489.63,
+          "end": 1685.33,
+          "duration": 195.7
         }
       ]
     },

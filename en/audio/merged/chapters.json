@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T11:41:11Z",
+  "updatedAt": "2026-12-27T06:22:20Z",
   "books": {
     "en_vol1": {
       "file": "audio/merged/en_vol1_full.m4a",
@@ -99,6 +99,32 @@
           "start": 831.06,
           "end": 962.63,
           "duration": 131.57
+        }
+      ]
+    },
+    "en_vol6": {
+      "file": "audio/merged/en_vol6_full.m4a",
+      "duration": 463.34,
+      "trackCount": 3,
+      "sourceHash": "f0411093c16a0112ff96a240",
+      "chapters": [
+        {
+          "id": "preface",
+          "start": 0.0,
+          "end": 97.91,
+          "duration": 97.91
+        },
+        {
+          "id": "ch1",
+          "start": 97.91,
+          "end": 253.13,
+          "duration": 155.22
+        },
+        {
+          "id": "ch2",
+          "start": 253.13,
+          "end": 463.34,
+          "duration": 210.21
         }
       ]
     },
