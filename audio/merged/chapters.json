@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T13:10:36Z",
+  "updatedAt": "2026-12-28T13:15:52Z",
   "books": {
     "biwoya": {
       "file": "audio/merged/biwoya_full.m4a",
@@ -164,9 +164,9 @@
     },
     "jangae": {
       "file": "audio/merged/jangae_full.m4a",
-      "duration": 1288.6,
-      "trackCount": 6,
-      "sourceHash": "e684d2efe0dd4fc87f5e6e96",
+      "duration": 1473.39,
+      "trackCount": 7,
+      "sourceHash": "bb234972fbfab34d3298e73b",
       "chapters": [
         {
           "id": "preface",
@@ -203,6 +203,12 @@
           "start": 1095.09,
           "end": 1288.6,
           "duration": 193.51
+        },
+        {
+          "id": "appendix",
+          "start": 1288.6,
+          "end": 1473.39,
+          "duration": 184.79
         }
       ]
     },
