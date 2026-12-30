@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bogapsa-app-v72';
+const CACHE_NAME = 'bogapsa-app-v73';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const CORE_ASSETS = [
   './살아서_지옥에_사는_사람들_보갑사_법문집.html',
   './비워야_채워진다_보갑사_법문집.html',
   './vol13_jangae.html',
+  './vol14_chamdaun_gongyang.html',
   './en/index.html',
   './en/gallery.html',
   './en/vol1_the_danger_of_attachment.html',
