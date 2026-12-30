@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T10:49:25Z",
+  "updatedAt": "2026-12-30T10:52:17Z",
   "books": {
     "biwoya": {
       "file": "audio/merged/biwoya_full.m4a",
@@ -164,9 +164,9 @@
     },
     "gongyang": {
       "file": "audio/merged/gongyang_full.m4a",
-      "duration": 502.33,
-      "trackCount": 2,
-      "sourceHash": "5e31dc6b06debdb9e897fc7d",
+      "duration": 1281.07,
+      "trackCount": 5,
+      "sourceHash": "6d94c3598042390b47c0bf1b",
       "chapters": [
         {
           "id": "preface",
@@ -179,6 +179,24 @@
           "start": 133.4,
           "end": 502.33,
           "duration": 368.93
+        },
+        {
+          "id": "ch2",
+          "start": 502.33,
+          "end": 818.83,
+          "duration": 316.5
+        },
+        {
+          "id": "ch3",
+          "start": 818.83,
+          "end": 1057.44,
+          "duration": 238.61
+        },
+        {
+          "id": "ch4",
+          "start": 1057.44,
+          "end": 1281.07,
+          "duration": 223.63
         }
       ]
     },
