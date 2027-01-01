@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>See the Hindrances Within — Bogapsa Dharma Talks (Vol. 13 · English Edition)</title>
+  <meta name="theme-color" content="#7a3e2d" />
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #efe9de; --bg-paper: #fffdf9; --bg-accent: #f4ede1; --bg-quote: #f7f1e6;
+      --text-main: #26221e; --text-sub: #5c534a; --text-muted: #8a7f73;
+      --accent-primary: #7a3e2d; --accent-gold: #a9844f; --accent-ink: #3c342d;
+      --border-soft: #e3d9c8; --shadow-paper: 0 12px 32px rgba(48, 36, 24, 0.09);
+      --font-serif: 'Noto Serif', 'Georgia', serif;
+      --font-sans: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --base-font-size: 20px;
+    }
+    body.theme-dark {
+      --bg-page: #141210; --bg-paper: #211e1b; --bg-accent: #2a2622; --bg-quote: #28231e;
+      --text-main: #e7dfd5; --text-sub: #bfb4a7; --text-muted: #8e8377;
+      --accent-primary: #d4896e; --accent-gold: #cba870; --accent-ink: #d9cfc4;
+      --border-soft: #3a342e; --shadow-paper: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-page); color: var(--text-main);
+      font-family: var(--font-serif); font-size: var(--base-font-size); line-height: 1.92;
+      transition: background-color 0.3s ease, color 0.3s ease; padding-bottom: 24px;
+    }
+    body.audio-open { padding-bottom: 108px; }
+    #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary)); z-index: 1000; transition: width 0.1s linear; }
+    .topbar {
+      position: sticky; top: 0; z-index: 900;
+      background: color-mix(in srgb, var(--bg-paper) 94%, transparent); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft); padding: 0.55rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-family: var(--font-sans); font-size: 0.84rem;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+    .topbar-left { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; white-space: nowrap; }
+    .topbar-title { font-family: var(--font-serif); font-weight: 700; color: var(--text-main); font-size: 0.94rem; }
+    .topbar-badge { font-size: 0.72rem; color: var(--accent-primary); border: 1px solid var(--border-soft); background: var(--bg-accent); padding: 0.12rem 0.55rem; border-radius: 999px; }
+    .topbar-controls { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+    .ctrl-btn {
+      background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft);
+      border-radius: 6px; padding: 0.3rem 0.56rem; font-family: var(--font-sans); font-size: 0.82rem;
+      line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .ctrl-btn:hover, .ctrl-btn.active { border-color: var(--accent-gold); color: var(--accent-primary); }
+    .ctrl-btn.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    @media (max-width: 820px) { .topbar-badge { display: none; } }
+    .layout { max-width: 1180px; margin: 2.2rem auto 4.5rem; padding: 0 1.25rem; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+    .sidebar { position: sticky; top: 4.5rem; background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 12px; padding: 1.4rem 1.2rem; font-family: var(--font-sans); box-shadow: var(--shadow-paper); }
+    .sidebar-heading { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--accent-primary); letter-spacing: 0.08em; padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid var(--border-soft); }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-list a { display: block; text-decoration: none; color: var(--text-sub); font-size: 0.9rem; line-height: 1.48; padding: 0.35rem 0.55rem; border-radius: 6px; border-left: 2px solid transparent; transition: all 0.2s ease; }
+    .toc-list a:hover, .toc-list a.active { background: var(--bg-accent); color: var(--accent-primary); border-left-color: var(--accent-primary); font-weight: 600; }
+    .toc-chapter-num { display: inline-block; font-size: 0.74rem; color: var(--accent-gold); margin-right: 0.35rem; font-weight: 700; }
+    .book-pages { display: flex; flex-direction: column; gap: 2.4rem; }
+    .book-page { background: var(--bg-paper); border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: var(--shadow-paper); padding: 3.8rem 4rem 3.2rem; position: relative; page-break-before: always; break-before: page; }
+    .book-page.cover-page { page-break-before: auto; break-before: auto; padding: 4.2rem 3.2rem; text-align: center; background: radial-gradient(circle at top center, color-mix(in srgb, var(--accent-gold) 14%, var(--bg-paper)), var(--bg-paper) 72%); min-height: 760px; display: flex; flex-direction: column; justify-content: center; }
+    .page-footer { margin-top: 3.2rem; padding-top: 1rem; border-top: 1px dashed var(--border-soft); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted); }
+    .cover-frame { border: 1px solid color-mix(in srgb, var(--accent-gold) 58%, transparent); padding: 3.6rem 2.4rem; position: relative; }
+    .cover-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--accent-gold) 26%, transparent); pointer-events: none; }
+    .cover-ornament { width: 68px; height: 68px; margin: 0 auto 1.6rem; color: var(--accent-gold); opacity: 0.9; }
+    .cover-series { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 1.1rem; font-weight: 600; }
+    .cover-title { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 700; color: var(--text-main); line-height: 1.25; margin-bottom: 1.2rem; }
+    .cover-subtitle { font-size: 1.02em; color: var(--text-sub); max-width: 580px; margin: 0 auto 2.3rem; line-height: 1.75; }
+    .cover-divider { width: 64px; height: 1px; background: var(--accent-gold); margin: 0 auto 1.8rem; }
+    .cover-meta { font-family: var(--font-sans); font-size: 0.86em; color: var(--text-muted); line-height: 1.85; }
+    .cover-meta strong { color: var(--text-sub); }
+    .cover-audio-pill { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.4rem; padding: 0.45rem 1rem; border-radius: 999px; border: none; background: var(--accent-primary); color: #fff; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .cover-audio-pill:hover { filter: brightness(1.08); }
+    .chapter-header { margin-bottom: 2.7rem; text-align: center; }
+    .chapter-art-wrap { margin: 0.4rem auto 2.1rem; max-width: 350px; padding: 1.2rem 1.4rem 0.9rem; background: color-mix(in srgb, var(--bg-accent) 70%, transparent); border: 1px solid var(--border-soft); border-radius: 12px; }
+    .chapter-art { width: 100%; height: auto; max-height: 144px; display: block; margin: 0 auto; }
+    .chapter-art-caption { margin-top: 0.55rem; font-family: var(--font-sans); font-size: 0.76rem; color: var(--text-muted); text-align: center; }
+    .chapter-label { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 0.95rem; display: inline-flex; align-items: center; gap: 0.7rem; }
+    .chapter-label::before, .chapter-label::after { content: ""; width: 26px; height: 1px; background: var(--accent-gold); opacity: 0.65; }
+    .chapter-title { font-size: 1.5em; font-weight: 700; color: var(--text-main); line-height: 1.38; margin-bottom: 0.95rem; text-align: center; }
+    .chapter-lead { font-size: 0.94em; color: var(--text-muted); line-height: 1.65; text-align: center; }
+    h3.subhead { font-size: 1.15em; font-weight: 700; color: var(--accent-primary); margin: 2.6rem 0 1.15rem; display: flex; align-items: center; gap: 0.55rem; }
+    h3.subhead::before { content: "◆"; font-size: 0.62rem; color: var(--accent-gold); }
+    p { margin-bottom: 1.4rem; text-align: left; }
+    blockquote.dharma-quote { margin: 2.2rem 0; padding: 1.4rem 1.75rem; background: var(--bg-quote); border-left: 4px solid var(--accent-primary); border-radius: 0 8px 8px 0; font-size: 1.01em; color: var(--text-main); line-height: 1.82; font-style: italic; }
+    blockquote.dharma-quote p { margin-bottom: 0; }
+    .insight-box { margin: 2.4rem 0; padding: 1.55rem 1.75rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 10px; }
+    .insight-title { font-family: var(--font-sans); font-size: 0.95em; font-weight: 700; color: var(--accent-primary); margin-bottom: 0.85rem; }
+    .insight-box p { font-size: 0.95em; color: var(--text-sub); margin-bottom: 0.85rem; line-height: 1.82; }
+    .insight-box p:last-child { margin-bottom: 0; }
+    .aphorism-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem; }
+    .aphorism-card { padding: 1.15rem 1.4rem; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--bg-paper); display: flex; gap: 1rem; align-items: flex-start; }
+    .aphorism-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-primary); color: #fff; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 0.2rem; }
+    .aphorism-text strong { display: block; font-size: 1.02em; color: var(--text-main); margin-bottom: 0.35rem; }
+    .aphorism-text span { font-size: 0.93em; color: var(--text-sub); line-height: 1.75; }
+    .reflection-list { list-style: none; margin-top: 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .reflection-list li { padding: 0.95rem 1.25rem; background: var(--bg-accent); border-radius: 8px; font-size: 0.95em; color: var(--text-sub); border-left: 3px solid var(--accent-gold); }
+    .colophon { margin-top: 2.4rem; padding: 1.4rem 1.6rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 10px; font-family: var(--font-sans); font-size: 0.82rem; color: var(--text-muted); line-height: 1.78; }
+    .colophon h4 { font-family: var(--font-serif); font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.45rem; }
+    .colophon p { margin-bottom: 0; }
+    .colophon a { color: var(--accent-primary); text-decoration: underline; }
+    .mobile-toc-btn { display: none; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; margin-top: 1rem; }
+      .sidebar { position: static; display: none; margin-bottom: 1rem; }
+      .sidebar.open { display: block; }
+      .mobile-toc-btn { display: inline-block; }
+      .book-page { padding: 2.3rem 1.4rem 2rem; }
+      .book-page.cover-page { padding: 2.4rem 1.3rem; min-height: auto; }
+      .cover-frame { padding: 2.2rem 1.1rem; }
+    }
+    .chapter-play-btn { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.36rem 0.92rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent-gold) 65%, var(--border-soft)); background: var(--bg-accent); color: var(--accent-primary); font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+    .chapter-play-btn:hover, .chapter-play-btn.playing { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .tts-active { background: color-mix(in srgb, var(--accent-gold) 20%, transparent) !important; box-shadow: -5px 0 0 0 var(--accent-primary); border-radius: 6px; transition: background-color 0.25s ease; }
+    .audio-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 950; background: color-mix(in srgb, var(--bg-paper) 96%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 24px rgba(38, 30, 22, 0.1); padding: 0.65rem 1.4rem; font-family: var(--font-sans); transition: transform 0.28s ease, opacity 0.25s ease; }
+    .audio-bar.hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
+    .audio-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap; }
+    .audio-controls { display: flex; align-items: center; gap: 0.38rem; }
+    .audio-btn { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.38rem 0.72rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.28rem; }
+    .audio-btn.primary { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); min-width: 86px; justify-content: center; }
+    .audio-btn.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .audio-status { flex: 1 1 220px; min-width: 180px; display: flex; flex-direction: column; gap: 0.24rem; }
+    .audio-status-text { font-size: 0.8rem; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .audio-status-text strong { color: var(--accent-primary); }
+    .audio-seek-row { display: flex; align-items: center; gap: 0.55rem; }
+    .audio-time { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+    .audio-seek { flex: 1; height: 5px; accent-color: var(--accent-primary); cursor: pointer; }
+    .audio-settings { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .audio-select { background: var(--bg-accent); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.34rem 0.5rem; font-family: var(--font-sans); font-size: 0.84rem; }
+    .audio-bgm-group { display: inline-flex; align-items: center; gap: 0.32rem; background: var(--bg-accent); border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.22rem 0.48rem; }
+    .bgm-toggle-btn { background: transparent; border: none; color: var(--text-main); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 0.22rem; }
+    .bgm-toggle-btn.active { color: var(--accent-primary); font-weight: 600; }
+    .bgm-volume { width: 54px; accent-color: var(--accent-primary); cursor: pointer; }
+    @media (max-width: 760px) { body.audio-open { padding-bottom: 160px; } .audio-bar { padding: 0.6rem 0.85rem; } .audio-settings { width: 100%; justify-content: space-between; } }
+    .sleep-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(18, 14, 10, 0.58); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
+    .sleep-backdrop.open { display: flex; }
+    .sleep-sheet { width: 100%; max-width: 440px; background: var(--bg-paper); color: var(--text-main); border: 1px solid var(--border-soft); border-radius: 18px 18px 0 0; font-family: var(--font-sans); overflow: hidden; }
+    @media (min-width: 600px) { .sleep-backdrop { align-items: center; padding: 1rem; } .sleep-sheet { border-radius: 16px; } }
+    .sleep-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-soft); }
+    .sleep-title { font-size: 1.05rem; font-weight: 700; }
+    .sleep-close { background: transparent; border: none; color: var(--text-sub); font-size: 1.2rem; cursor: pointer; }
+    .sleep-options { padding: 0.35rem 0; }
+    .sleep-option { width: 100%; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; padding: 0.82rem 1.25rem; font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-main); cursor: pointer; }
+    .sleep-option:hover { background: var(--bg-accent); }
+    .sleep-option.selected { color: var(--accent-primary); font-weight: 700; }
+    @media print { #progress-bar, .topbar, .sidebar, .audio-bar, .chapter-play-btn, .cover-audio-pill, #audioBarToggle, .page-footer { display: none !important; } body { background: #fff !important; color: #111 !important; font-size: 13pt; line-height: 1.85; padding-bottom: 0 !important; } .layout { display: block; max-width: 100%; margin: 0; padding: 0; } .book-page { border: none; box-shadow: none; padding: 0.6rem 0 0; background: #fff !important; } }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="ctrl-btn" href="index.html" title="Back to English Dharma Library">← Library</a>
+      <button class="ctrl-btn mobile-toc-btn" id="tocToggle">Contents</button>
+      <span class="topbar-title">See the Hindrances Within</span>
+      <span class="topbar-badge">Bogapsa Temple Dharma Talks · Vol. 13</span>
+    </div>
+    <div class="topbar-controls">
+      <a class="ctrl-btn" href="../vol13_jangae.html" title="한국어 원문 보기">🇰🇷 한국어</a>
+      <button class="ctrl-btn" id="audioBarToggle" title="Open or close English audiobook player">🎧 Listen (EN)</button>
+      <button class="ctrl-btn" id="fontDec" title="Decrease font size">A-</button>
+      <button class="ctrl-btn" id="fontInc" title="Increase font size">A+</button>
+      <button class="ctrl-btn" id="themeToggle" title="Toggle Dark/Light mode">Dark</button>
+      <button class="ctrl-btn" onclick="window.print()" title="Print or Save as PDF">Print</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading">CONTENTS</div>
+      <ul class="toc-list">
+        <li><a href="#cover"><span class="toc-chapter-num">Cover</span>Title Page</a></li>
+        <li><a href="#preface"><span class="toc-chapter-num">Pref.</span>Illuminating the Hindrances Within</a></li>
+        <li><a href="#ch1"><span class="toc-chapter-num">01</span>Self-Binding Karma of Stinginess</a></li>
+        <li><a href="#ch2"><span class="toc-chapter-num">02</span>Mental Hindrances &amp; the Mirror of Dignity</a></li>
+        <li><a href="#ch3"><span class="toc-chapter-num">03</span>Delusion &amp; the Hindrance of Superiority</a></li>
+        <li><a href="#ch4"><span class="toc-chapter-num">04</span>Thirty Years of Endurance &amp; Flying Stones</a></li>
+        <li><a href="#ch5"><span class="toc-chapter-num">05</span>Cutting Off Offense &amp; the Empty Buddha-Mind</a></li>
+        <li><a href="#appendix"><span class="toc-chapter-num">App.</span>Seven Essential Dharma Sayings</a></li>
+      </ul>
+    </aside>
+
+    <main class="book-pages">
+      <!-- Title Page -->
+      <section class="book-page cover-page" id="cover">
+        <div class="cover-frame">
+          <svg class="cover-ornament" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M40 12C57 12 68 24 68 40C68 56 56 68 40 68C24 68 12 56 12 40C12 26 21 15 34 12.6" />
+            <circle cx="40" cy="40" r="14" stroke-dasharray="3 4" opacity="0.55" />
+            <path d="M40 28C35.5 36 35.5 44 40 52C44.5 44 44.5 36 40 28Z" stroke-width="1.4" />
+            <path d="M26 59H54" stroke-width="1.3" />
+          </svg>
+          <div class="cover-series">Yeohangsan Bogapsa Gwaneum Fasting Day Dharma Talks · Volume 13</div>
+          <h1 class="cover-title">See the Hindrances Within</h1>
+          <p class="cover-subtitle">
+            To the eye of the Buddha, each of us carries our own distinct “hindrance of the mind.”<br />
+            These hindrances arise from greed, anger, and delusion—taking shape as self-binding stinginess without generosity, smug superiority, and perverse behavior that degrades another's dignity.<br />
+            Therefore, we must examine ourselves moment by moment, empty the three poisons, and walk the upright path of ordinary mind toward the empty mind of the Buddha.
+          </p>
+          <div class="cover-divider"></div>
+          <div class="cover-meta">
+            <strong>Assembly Date</strong> &nbsp;January 21, 2017 (Lunar 12th Month, 24th Day · Gwaneum Fasting Day)<br />
+            <strong>Dharma Teacher</strong> &nbsp;Great Dharma Master Myoilsim<br />
+            <strong>Dharma Hall</strong> &nbsp;Yeohangsan Bogapsa Jindong Dharma Center<br />
+            <strong>Series</strong> &nbsp;Ordinary Mind Is the Way, Part 11<br />
+            <strong>English Audiobook</strong> &nbsp;7 Tracks · Full Narration (23:58)
+          </div>
+          <button class="cover-audio-pill" id="coverListenBtn" type="button">🎧 Start English Audiobook</button>
+        </div>
+      </section>
+
+      <!-- Preface -->
+      <section class="book-page chapter" id="preface">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="A clear mirror reflecting the hindrances within one's own mind">
+              <circle cx="160" cy="64" r="38" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65" />
+              <circle cx="160" cy="64" r="24" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <path d="M148 54L168 74" stroke="var(--accent-gold)" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+              <path d="M156 50L172 66" stroke="var(--accent-gold)" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+              <path d="M90 116H230" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">Recognizing the hidden hindrances behind an ordinary exterior and examining oneself daily</div>
+          </div>
+          <div class="chapter-label">PREFACE</div>
+          <h2 class="chapter-title">Preface — Illuminating the Hindrances Within and Turning Toward the Empty Mind of the Buddha</h2>
+          <button class="chapter-play-btn" data-chapter="preface" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Delivered on January 21, 2017 (Lunar 12th Month, 24th Day), at the Yeohangsan Bogapsa Jindong Dharma Center Gwaneum Fasting Day Assembly, this is the eleventh installment in Great Dharma Master Myoilsim's <em>Ordinary Mind Is the Way</em> series. At the final Gwaneum assembly closing out the lunar year, Master Myoilsim shone a direct light upon the “hindrances of the mind” that we carry unnoticed even while appearing completely fine on the outside.
+        </p>
+        <p>
+          This discourse vividly recounts the tragedy of an elderly couple who worked tirelessly all their lives yet fell into a self-binding trap because they never learned to give; the folly of people who degrade their own dignity and then lash out blaming others; the tendency to chase baseless exorcism rituals over an injured child; and the hidden hindrance of “superiority” that creeps into monastics and lay practitioners alike.
+        </p>
+        <p>
+          In particular, Master Myoilsim's stories of living for thirty years alongside someone with severe compulsive disorder—the freezing winter bucket of water at an outhouse and the bus curtain that stopped flying stones outside Kyungnam University—convey the breathtaking depth of patient endurance (<em>inyok</em>). Closing the assembly, she sternly rebukes the arrogant illusions that “sentient beings and the Buddha are equal” and “my mind is already Buddha,” urging us to empty the five desires and the three poisons so we may walk toward the empty mind of the Buddha.
+        </p>
+
+        <div class="page-footer">
+          <span>See the Hindrances Within — Bogapsa Dharma Talks</span>
+          <span>Preface</span>
+        </div>
+      </section>
+
+      <!-- Chapter 1 -->
+      <section class="book-page chapter" id="ch1">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Self-binding karmic knots and the open path of generosity">
+              <circle cx="160" cy="64" r="38" stroke="var(--accent-gold)" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.65" />
+              <path d="M126 64C126 48 144 44 160 64C176 84 194 80 194 64C194 48 176 44 160 64C144 84 126 80 126 64Z" stroke="var(--accent-primary)" stroke-width="1.8" fill="none" />
+              <path d="M92 112H228" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">When ordinary mind is neglected and generosity ceases, we trap ourselves in karma of our own making</div>
+          </div>
+          <div class="chapter-label">CHAPTER 01</div>
+          <h2 class="chapter-title">The Self-Binding Karma of Stinginess Without Generosity</h2>
+          <p class="chapter-lead">Ordinary mind and self-binding karma, the tragic end of an overly frugal elderly couple, guarding against forced offerings, and hearing every Dharma talk as one's own</p>
+          <button class="chapter-play-btn" data-chapter="ch1" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Today's theme is once again “Ordinary mind is the Way” (<em>Pyeongsangsim si do</em>). Only by cultivating the Way of ordinary mind do we avoid piling up heavy karma. When we fail to practice ordinary mind properly, we unknowingly accumulate karma and commit offenses. Eventually, we fall into the very karma we created and find ourselves trapped inside our own offenses, unable to escape. This is called <strong>binding oneself with one's own rope (<em>jaseung jabak</em>)</strong>.
+        </p>
+
+        <h3 class="subhead">“Frugality” in Name Only — An Elderly Couple Cut Off in Heart</h3>
+        <p>
+          Consider the story of a couple in their seventies. Having met in their youth, they farmed and worked harder than anyone else, raising three sons, sending all three to prestigious universities, and living with nothing to envy. Yet they spent what they had exclusively on themselves and their own children—excessively “frugal,” to put it generously.
+        </p>
+        <p>
+          Even when they craved meat, they held back because they begrudged spending money; even contributing fifty or a hundred thousand won to a family memorial rite felt too painful to part with. Because of this extreme stinginess, they could not maintain warm ties with relatives or neighbors; kin drifted away and not a single friend remained. For decades, even when they crossed paths face to face, their hearts lived completely cut off from the world. In truth, the couple had been drawn together in marriage precisely because both carried the same karmic temperament even before they met.
+        </p>
+        <p>
+          Years passed, and just when their sons graduated from university and happiness should finally have begun, they fell straight into the self-binding snare of their own karma. Only the eldest son became a civil servant and built a family, while the other two sons ended up broken in life with nothing left but the empty titles of prestigious universities. Worse still, the mother died in a traffic accident, and the father soon passed away suddenly as well. In the end, they left this world without ever truly enjoying the wealth they had scraped together so desperately all their lives.
+        </p>
+
+        <h3 class="subhead">Offerings That Arise Naturally, and Hearing Every Dharma Talk as Your Own</h3>
+        <p>
+          Trying to teach generosity to someone who has never practiced giving easily breeds misunderstanding—“That temple only wants money.” That is why Master Myoilsim never mentions offerings to anyone whose heart has not opened. By contrast, when a laywoman thoughtfully prepared roasted grain powder by hand and rejoiced, saying, “I am so grateful to make this offering to the Buddha,” it reaffirmed that true offering must arise naturally from within, never from pressure.
+        </p>
+        <p>
+          To everyone encountering this Dharma talk, let us offer one earnest request:
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Starting today, please lay down the habit of walking out after an assembly and saying, ‘Today's talk was about so-and-so—that was for you, or that was for me.’<br />
+            The Buddha's words are never aimed at one single person; they are a mirror meant for every one of us—my own story.”
+          </p>
+        </blockquote>
+
+        <div class="page-footer">
+          <span>Chapter 01 · The Self-Binding Karma of Stinginess Without Generosity</span>
+          <span>1</span>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section class="book-page chapter" id="ch2">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="The mirror of dignity and honest inquiry at the temple">
+              <circle cx="160" cy="64" r="38" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <circle cx="160" cy="64" r="28" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" />
+              <path d="M160 46V68" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="160" cy="78" r="2.5" fill="var(--accent-primary)" />
+              <path d="M94 114H226" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">Even when no one insults us, the world clearly sees the indignity of our own perverse conduct</div>
+          </div>
+          <div class="chapter-label">CHAPTER 02</div>
+          <h2 class="chapter-title">The Mental Hindrances We All Carry and the Mirror of Dignity</h2>
+          <p class="chapter-lead">Another name for the hindrances seen by the Buddha's eye, degrading one's own dignity while blaming others, and the right way to ask about difficulties at a temple</p>
+          <button class="chapter-play-btn" data-chapter="ch2" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          On the outside we look completely ordinary and fine, yet to the eye of the Buddha each sentient being wears the name of their own <strong>hindrance (<em>jangae</em>)</strong>. Most of us live without ever realizing it is a hindrance, and we finish our entire lives without once learning the name of our own mental obstacle.
+        </p>
+        <p>
+          Everyone carries ample seeds inside that can flare into a hindrance. The difference is that some people press those tendencies down and govern them through patient endurance, while others restrain themselves thinking, “If I behave like this, I will injure my own dignity.”
+        </p>
+
+        <h3 class="subhead">Do Not Degrade Your Own Dignity and Lash Out Blaming Others</h3>
+        <blockquote class="dharma-quote">
+          <p>
+            “There are people who degrade their own dignity by their own conduct, yet act outrageously as though others had insulted their character.<br />
+            What they must never forget is that when others look at them, those eyes are not insulting them—they are simply seeing straight through the ugly truth that they are degrading their own dignity.”
+          </p>
+        </blockquote>
+
+        <h3 class="subhead">A Place to Ask Honestly About Your Struggles—Not to Boast or Gossip</h3>
+        <p>
+          When Buddhists come to a temple, they should lay out their genuine struggles honestly—whether troubles with children, tension between husband and wife, or friction among siblings. Only then can we examine and reflect on the matter calmly and discover the answer: “Ah, this comes from such-and-such karma, and this conflict arises from these clashing temperaments.”
+        </p>
+        <p>
+          Yet quite often people arrive at the temple and pour out an incoherent tangle of bragging and fault-finding that leaves even the listener bewildered. Master Myoilsim spoke firmly: if you simply want to vent endlessly about your husband, children, or family's faults, do not muddy the sanctuary—go talk it all out with your friends instead.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 02 · The Mental Hindrances We All Carry and the Mirror of Dignity</span>
+          <span>2</span>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section class="book-page chapter" id="ch3">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Wisdom shedding the shell of delusion and the hindrance of superiority">
+              <circle cx="160" cy="64" r="40" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.6" />
+              <path d="M126 88L160 32L194 88H126Z" stroke="var(--accent-primary)" stroke-width="1.7" fill="var(--bg-paper)" />
+              <circle cx="160" cy="68" r="6" fill="var(--accent-gold)" opacity="0.8" />
+              <path d="M94 112H226" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">Shedding baseless exorcism rituals and the illusion of superiority opens true wisdom</div>
+          </div>
+          <div class="chapter-label">CHAPTER 03</div>
+          <h2 class="chapter-title">Layers of Delusion and the Hindrance Called Superiority</h2>
+          <p class="chapter-lead">Slow recovery after a leg cast and guarding against superstitious rituals, boasting of imagined confrontations out of superiority, and hindrances that can be healed</p>
+          <button class="chapter-play-btn" data-chapter="ch3" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          When you ask honestly about your struggle, a clear answer comes forth. Recently, a laywoman called to say that her child had injured a leg and worn a cast at a major hospital for a long time, yet still was not recovering properly. Whenever someone phones the Dharma Master troubled by a lingering ailment, there is usually an unspoken worry behind the call. Sure enough, she cautiously asked, “Could some spirit have attached itself to my child?”
+        </p>
+        <p>
+          Master Myoilsim paused to compose her mind, looked into the situation, and called her back with simple guidance: “When a leg has been in a cast for a long time, the muscles and ligaments still lack strength after it comes off. Give it a little more recovery time, then combine acupuncture and massage, and it will get better.” Following that advice with acupuncture and steady care, the child's leg healed swiftly.
+        </p>
+        <p>
+          By contrast, all too many temples across the country hear a story like this and immediately push for a spirit-appeasing healing ritual (<em>gubyeong sisik</em>)—and then take zero responsibility for the outcome afterward. Doing so is nothing more than wrapping yet another thick shell of delusion around an already deluded mind.
+        </p>
+
+        <h3 class="subhead">The Hindrance of “Superiority” That Boasts of Imagined Triumphs as Fact</h3>
+        <p>
+          Another laywoman routinely raises her voice boasting, “That person's way of talking was so nasty I tore into them!” or “They had no manners, so I slapped them right across the face!” Yet contrary to her loud claims, she never actually did any such thing. She had merely imagined slapping and scolding the person inside her own head, and then spoke of that fantasy as real fact to project dominance over others. Such behavior springs from a <strong>complex of superiority (<em>uwolgam</em>)</strong>.
+        </p>
+        <p>
+          This superiority is not limited to lay Buddhists—it appears among monastic practitioners as well. Some monastics subtly brag, “Yesterday I strolled with a renowned senior nun and she asked my advice on this,” or “Even a senior meditation monk kept trailing after me asking questions.” Acting out of an eager craving to be admired and treated as special is the exact same hindrance of superiority.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Everyone carries a small trace of these tendencies. Yet when their intensity deepens and hardens, we call them a ‘hindrance.’<br />
+            Just as modern medicine can cure some physical disabilities while others remain beyond cure, among mental and spiritual hindrances there are some that the Buddha's words can heal and others that are deeply difficult to cure.”
+          </p>
+        </blockquote>
+
+        <div class="page-footer">
+          <span>Chapter 03 · Layers of Delusion and the Hindrance Called Superiority</span>
+          <span>3</span>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section class="book-page chapter" id="ch4">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Thirty years of patient endurance opening awakening bit by bit">
+              <path d="M96 94Q128 50 160 64T224 44" stroke="var(--accent-primary)" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <circle cx="116" cy="74" r="4" fill="var(--accent-gold)" />
+              <circle cx="160" cy="64" r="5" fill="var(--accent-primary)" />
+              <circle cx="206" cy="50" r="4" fill="var(--accent-gold)" />
+              <path d="M90 112H230" stroke="var(--accent-gold)" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+            </svg>
+            <div class="chapter-art-caption">Thirty years of endurance improving by the eye of a needle; only becoming a child of the Buddha liberates karma</div>
+          </div>
+          <div class="chapter-label">CHAPTER 04</div>
+          <h2 class="chapter-title">Thirty Years of Endurance with Compulsion and the Flying Stones Outside Kyungnam University</h2>
+          <p class="chapter-lead">Walking back and forth all day in five-minute loops, freezing water at a winter outhouse, a bus curtain stopping a stone, and a firm warning to drop childish entitlement</p>
+          <button class="chapter-play-btn" data-chapter="ch4" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          Master Myoilsim lived for thirty years alongside someone suffering from severe <strong>compulsive disorder</strong>. Truly, without patient endurance (<em>inyok</em>), it would have been impossible to survive even a single day together.
+        </p>
+        <p>
+          Watching that person skip meals, drenched in sweat, endlessly pacing up and down a path less than five minutes long all day, Master Myoilsim sighed deeply: “Ah, compulsion is truly a grave hindrance. Ordinary human wisdom and strength cannot heal this child. Please grant me the Buddha's wisdom and the Buddha's strength.” With that earnest vow, she embarked on a daunting and perilous journey.
+        </p>
+
+        <h3 class="subhead">Freezing Water at a Winter Outhouse and Endless Endurance</h3>
+        <p>
+          Because the compulsion was so severe, stepping into the restroom meant staying inside for forty minutes to an hour as a matter of course. Trapped in an internal thought loop, he simply refused to come out until it felt resolved. One bitter midwinter day back when the small Dharma hall still used an outdoor pit latrine, he went in and still had not come out after a full hour. Reaching the limit of her patience, Master Myoilsim scooped a gourd of icy water outside and splashed it straight through the open gap of the door.
+        </p>
+        <p>
+          No matter how deeply trapped in thought, the body still feels heat and cold—shocked by the freezing water, he finally leaped out. Yet rushing out like that usually triggered immediate blows and quarrels, so Master Myoilsim had to brace herself defensively just to avoid being struck. At first she sustained herself with patience—“I am the teacher, so I must bear it”—yet the relentless daily ordeal wore on until even that patience was stretched to its edge.
+        </p>
+
+        <h3 class="subhead">The Bus Curtain from Jindong to Masan and the Stones Outside Kyungnam University</h3>
+        <p>
+          One day, sitting side by side on a bus heading from Jindong to Masan, Master Myoilsim suddenly felt an urge to pull the window curtain shut and hold it firmly. When she drew it across, he yanked it back open complaining it blocked the light; when she pulled it shut again, he burst into curses right there on the bus because things weren't going his way.
+        </p>
+        <p>
+          Whether he cursed or not, Master Myoilsim kept a tight grip on the curtain. Just then, as the bus passed in front of Kyungnam University, a street demonstration erupted and large stones came hurtling through the air. Because she was gripping the curtain from inside, a heavy stone that shattered straight through the window caught in the fabric and dropped harmlessly to the floor—while another stone struck the passenger beside them in the head, sending blood pouring down.
+        </p>
+        <p>
+          Only after surviving that chilling moment did the words <strong>“I am sorry—I was wrong”</strong> finally come from his lips for the very first time. Just having the awareness “I am sorry, I was wrong” return to his mind was already an immense transformation. We must never demand huge leaps overnight. Improving bit by bit—no wider than the eye of a needle—took thirty full years, and even now Master Myoilsim still does not call the work “finished.”
+        </p>
+        <p>
+          At times he harbored an arrogant assumption: though his physical body was born of his mother and father, his mind had been reborn into the world through Master Myoilsim, so no matter what he did, she would indulge all his tantrums like a mother. Seeing straight through this, Master Myoilsim admonished him firmly—“Do not imagine that a mother indulges every tantrum”—and added:
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Do not imagine that a mother indulges every tantrum. When this turns into karma and falls back before you as a self-binding rope, your life will never blossom.<br />
+            If you do not want your life blocked and crushed by this karma, you must become a true child of the Buddha and attain Buddhahood—only then can you fully liberate yourself from this karma.”
+          </p>
+        </blockquote>
+
+        <div class="page-footer">
+          <span>Chapter 04 · Thirty Years of Endurance with Compulsion &amp; the Flying Stones</span>
+          <span>4</span>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section class="book-page chapter" id="ch5">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emptying the three poisons to walk toward the empty mind of the Buddha">
+              <circle cx="160" cy="64" r="42" fill="var(--accent-gold)" opacity="0.1" />
+              <circle cx="160" cy="64" r="28" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <circle cx="160" cy="64" r="16" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7" />
+              <path d="M92 114H228" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            </svg>
+            <div class="chapter-art-caption">Empty the deluded mind packed with the five desires and three poisons to practice toward the empty Buddha-mind</div>
+          </div>
+          <div class="chapter-label">CHAPTER 05</div>
+          <h2 class="chapter-title">Cutting Off Offense and Contention at Once, and Walking Toward the Empty Mind of the Buddha</h2>
+          <p class="chapter-lead">Decisively severing offenses and disputes, the true equality of unsurpassed enlightenment, and the contrast between the three poisons and the empty mind of the Buddha</p>
+          <button class="chapter-play-btn" data-chapter="ch5" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <p>
+          The mental hindrances each of us carries number in the thousands, far too many to explain in a single assembly. Whenever you wish to listen and learn, ask personally and I will share as much as I know. Since today also holds the hundred-day and final memorial rites, let us close this assembly with one earnest reminder: look deeply once more at the self that has lived carrying hindrances without even recognizing them as hindrances.
+        </p>
+
+        <h3 class="subhead">Offenses and Disputes Must Be Cut Off All at Once</h3>
+        <p>
+          When someone degrades their own dignity yet lashes out claiming others insulted them, a grave offense begins right on that very spot. Once an offense begins, it keeps rolling and growing like a snowball, so it must be <strong>cut off all at once</strong>. The endless quarrels and fault-finding we suffer in daily life likewise keep multiplying tail-to-tail simply because we fail to sever them decisively at the start.
+        </p>
+
+        <h3 class="subhead">Two Essential Warnings to Keep in Mind as We Close</h3>
+        <p>
+          First, people casually repeat, “The Buddha and I are equal—just stay neutral.” Yet how could a sentient being trapped inside afflictions possibly be equal to or the same as the Buddha? Only when one has attained <strong>unsurpassed enlightenment (<em>Musang Bori</em>)</strong>—when “you are unsurpassed enlightenment and I am unsurpassed enlightenment”—do we truly speak of equality and sameness. Misunderstanding this brings grave danger.
+        </p>
+        <p>
+          Second, many people chatter carelessly, “Mind itself is Buddha—why bother believing in the Buddha when my own mind is Buddha?” Nothing could be further from the truth.
+        </p>
+
+        <blockquote class="dharma-quote">
+          <p>
+            “Our own mind is packed full of the five desires and the three poisons of greed, anger, and delusion, whereas the Buddha's mind is completely empty—and it is precisely that empty mind that is called the mind of the Buddha.<br />
+            To hold a mind soaked in the three poisons and proclaim, ‘Mind is Buddha—you and I are both Buddhas,’ creates truly heavy offense and karma.”
+          </p>
+        </blockquote>
+
+        <p>
+          Never utter such arrogant words recklessly. Inspect yourself diligently each day, persevere in practice, and draw closer to the Buddha one sincere step at a time. May you all attain Buddhahood.
+        </p>
+
+        <div class="page-footer">
+          <span>Chapter 05 · Cutting Off Offense &amp; Walking Toward the Empty Mind of the Buddha</span>
+          <span>5</span>
+        </div>
+      </section>
+
+      <!-- Appendix -->
+      <section class="book-page chapter" id="appendix">
+        <div class="chapter-header">
+          <div class="chapter-art-wrap">
+            <svg class="chapter-art" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dharmachakra wheel of the Eightfold Path">
+              <circle cx="160" cy="70" r="46" stroke="var(--accent-primary)" stroke-width="1.8" />
+              <circle cx="160" cy="70" r="39" stroke="var(--accent-gold)" stroke-width="1.2" />
+              <circle cx="160" cy="70" r="11" stroke="var(--accent-primary)" stroke-width="1.8" fill="var(--bg-paper)" />
+              <circle cx="160" cy="70" r="4" fill="var(--accent-gold)" />
+              <line x1="160" y1="24" x2="160" y2="59" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="160" y1="81" x2="160" y2="116" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="114" y1="70" x2="149" y2="70" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="171" y1="70" x2="206" y2="70" stroke="var(--accent-primary)" stroke-width="1.5" />
+              <line x1="127.5" y1="37.5" x2="152.2" y2="62.2" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="167.8" y1="77.8" x2="192.5" y2="102.5" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="192.5" y1="37.5" x2="167.8" y2="62.2" stroke="var(--accent-gold)" stroke-width="1.4" />
+              <line x1="152.2" y1="77.8" x2="127.5" y2="102.5" stroke="var(--accent-gold)" stroke-width="1.4" />
+            </svg>
+            <div class="chapter-art-caption">Seven essential teachings on recognizing mental hindrances, cutting off disputes, and practicing with humility</div>
+          </div>
+          <div class="chapter-label">APPENDIX</div>
+          <h2 class="chapter-title">Seven Essential Dharma Sayings to Keep in Mind</h2>
+          <p class="chapter-lead">See the Hindrances Within — Summary of Core Teachings</p>
+          <button class="chapter-play-btn" data-chapter="appendix" type="button"><span aria-hidden="true">🎧</span> Listen from This Chapter</button>
+        </div>
+
+        <div class="aphorism-grid">
+          <div class="aphorism-card">
+            <div class="aphorism-num">1</div>
+            <div class="aphorism-text">
+              <strong>Excessive frugality without generosity cuts off the heart and becomes a self-binding snare.</strong>
+              <span>Cultivate ordinary mind and share warmly with family and neighbors so you do not trap yourself in karma of your own making.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">2</div>
+            <div class="aphorism-text">
+              <strong>A Dharma talk is never “your talk” or “someone else's talk”—every word applies to me.</strong>
+              <span>Set aside whispering about others after an assembly and hold the Buddha's words purely as a mirror reflecting yourself.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">3</div>
+            <div class="aphorism-text">
+              <strong>Never degrade your own dignity and then lash out blaming others.</strong>
+              <span>Remember that even when no one insults you, the world clearly sees the indignity of perverse behavior.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">4</div>
+            <div class="aphorism-text">
+              <strong>At the temple, drop boasting and gossip and ask honestly about your real struggles.</strong>
+              <span>Rather than being swayed by baseless exorcism rituals, examine causes with sound reflection and wisdom to shed layers of delusion.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">5</div>
+            <div class="aphorism-text">
+              <strong>Showing off and boasting of imagined confrontations reveal the hindrance of superiority in laypeople and monastics alike.</strong>
+              <span>Because everyone carries that seed, govern it with patience and restraint before it deepens into a fixed hindrance.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">6</div>
+            <div class="aphorism-text">
+              <strong>Because offenses and disputes snowball once started, cut them off decisively at once.</strong>
+              <span>Like thirty years of patient endurance improving by the width of a needle's eye, karma dissolves when we drop entitlement and become true children of the Buddha.</span>
+            </div>
+          </div>
+          <div class="aphorism-card">
+            <div class="aphorism-num">7</div>
+            <div class="aphorism-text">
+              <strong>Calling a mind full of the three poisons “already Buddha” creates grave offense and karma.</strong>
+              <span>Only by attaining unsurpassed enlightenment and emptying the five desires and three poisons does the mind stand equal to the empty mind of the Buddha.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Three Questions for Quiet Reflection</h3>
+        <ul class="reflection-list">
+          <li><strong>Question 1.</strong> Behind an outwardly upright life, am I hiding a “hindrance of the mind” such as superiority, stubbornness, or blaming others?</li>
+          <li><strong>Question 2.</strong> Both at the temple and in daily life, am I cutting off boasting, gossip, and contention at once to look honestly at my own struggles and karma?</li>
+          <li><strong>Question 3.</strong> Setting aside the arrogance of mistaking a poison-filled mind for the Buddha, what small act of patience and sincere practice will I keep today?</li>
+        </ul>
+
+        <footer class="colophon">
+          <h4>About This Edition</h4>
+          <p>
+            This English edition is adapted from Great Dharma Master Myoilsim's Dharma talk delivered on January 21, 2017 (Lunar 12th Month, 24th Day), at the Yeohangsan Bogapsa Jindong Dharma Center Gwaneum Fasting Day Assembly (<em>Ordinary Mind Is the Way</em>, Part 11), formatted for comfortable large-print reading, dark mode, and A4 printing.<br />
+            Original Korean Talk Video: <a href="http://www.youtube.com/watch?v=fLrzjg-z_sM" target="_blank" rel="noopener noreferrer">Yeohangsan Bogapsa Gwaneum Fasting Day Assembly (January 21, 2017)</a> · <a href="../vol13_jangae.html">Read Original Korean Edition</a>
+          </p>
+        </footer>
+
+        <div class="page-footer">
+          <span>Appendix · Seven Essential Dharma Sayings</span>
+          <span>App.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="audio-bar hidden" id="audioBar" role="region" aria-label="English Dharma Audiobook Player">
+    <div class="audio-bar-inner">
+      <div class="audio-controls">
+        <button class="audio-btn primary" id="audPlayPause" title="Play or Pause">▶ Listen</button>
+        <button class="audio-btn" id="audPrev" title="Previous Chapter">⏮</button>
+        <button class="audio-btn" id="audNext" title="Next Chapter">⏭</button>
+        <button class="audio-btn" id="audStop" title="Stop">⏹</button>
+        <button class="audio-btn" id="audioBarClose" title="Close Player">✕</button>
+      </div>
+      <div class="audio-status">
+        <div class="audio-status-text" id="audStatusText"><strong>English Audiobook Ready</strong> · Full narration (7 tracks · 23:58) with paragraph sync</div>
+        <div class="audio-seek-row">
+          <input class="audio-seek" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="Seek position" />
+          <span class="audio-time" id="audTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <div class="audio-settings">
+        <button class="audio-btn" id="audSleepBtn" type="button" title="Sleep Timer">🌙 Timer</button>
+        <div class="audio-bgm-group" title="Temple Meditation Background Music">
+          <button class="bgm-toggle-btn active" id="bgmToggle" type="button">🎵 BGM On</button>
+          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="20" aria-label="BGM Volume" />
+        </div>
+        <select class="audio-select" id="audRate" aria-label="Playback Speed" title="Playback Speed">
+          <option value="0.85">0.85x Slow</option>
+          <option value="0.95">0.95x Calm</option>
+          <option value="1.0" selected>1.0x Normal</option>
+          <option value="1.1">1.1x Faster</option>
+          <option value="1.25">1.25x Fast</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="sleep-backdrop" id="sleepModal" role="dialog" aria-modal="true" aria-labelledby="sleepModalTitle">
+    <div class="sleep-sheet">
+      <div class="sleep-header">
+        <span class="sleep-title" id="sleepModalTitle">Sleep Timer</span>
+        <button class="sleep-close" id="sleepCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="sleep-options" id="sleepOptions">
+        <button class="sleep-option selected" type="button" data-sleep="off"><span>Off</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="15"><span>15 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="30"><span>30 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="45"><span>45 minutes</span><span class="sleep-radio"></span></button>
+        <button class="sleep-option" type="button" data-sleep="chapter"><span>End of current chapter</span><span class="sleep-radio"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById('progress-bar');
+    const sections = document.querySelectorAll('section.book-page');
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    function updateScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+      let currentId = '';
+      sections.forEach(sec => { if (scrollTop >= sec.offsetTop - 140) currentId = sec.getAttribute('id'); });
+      tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + currentId));
+    }
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    let currentSize = 20;
+    function applyFontSize(size) {
+      currentSize = Math.max(15, Math.min(32, size));
+      document.documentElement.style.setProperty('--base-font-size', currentSize + 'px');
+      document.body.style.fontSize = currentSize + 'px';
+      try { localStorage.setItem('bogapsa_en_font_size', String(currentSize)); } catch (e) {}
+    }
+    try { const s = parseFloat(localStorage.getItem('bogapsa_en_font_size')); if (!isNaN(s) && s >= 15 && s <= 32) applyFontSize(s); } catch (e) {}
+    document.getElementById('fontInc').addEventListener('click', () => applyFontSize(currentSize + 2));
+    document.getElementById('fontDec').addEventListener('click', () => applyFontSize(currentSize - 2));
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('theme-dark');
+      themeBtn.textContent = document.body.classList.contains('theme-dark') ? 'Light' : 'Dark';
+    });
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('tocToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    tocLinks.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    (function initEnglishAudiobook() {
+      const TRACKS = [{"id": "preface", "title": "Preface — Illuminating the Hindrances Within and Turning Toward the Empty Mind of the Buddha", "sources": ["audio/en_vol13_preface.wav", "audio/en_vol13_preface.m4a", "../audio/en_vol13_preface.m4a", "../audio/en_vol13_preface.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Preface_—_Illuminating_the_Hindrances_Within_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Preface_—_Illuminating_the_Hindrances_Within_Leda.wav"]}, {"id": "ch1", "title": "Chapter 01 · The Self-Binding Karma of Stinginess Without Generosity", "sources": ["audio/en_vol13_ch1.wav", "audio/en_vol13_ch1.m4a", "../audio/en_vol13_ch1.m4a", "../audio/en_vol13_ch1.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_1._The_Self-Binding_Karma_of_Stinginess_Without_Generosity_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_1._The_Self-Binding_Karma_of_Stinginess_Without_Generosity_Leda.wav"]}, {"id": "ch2", "title": "Chapter 02 · The Mental Hindrances We All Carry and the Mirror of Dignity", "sources": ["audio/en_vol13_ch2.wav", "audio/en_vol13_ch2.m4a", "../audio/en_vol13_ch2.m4a", "../audio/en_vol13_ch2.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_2._The_Mental_Hindrances_We_All_Carry_and_the_Mirror_of_Dignity_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_2._The_Mental_Hindrances_We_All_Carry_and_the_Mirror_of_Dignity_Leda.wav"]}, {"id": "ch3", "title": "Chapter 03 · Layers of Delusion and the Hindrance Called Superiority", "sources": ["audio/en_vol13_ch3.wav", "audio/en_vol13_ch3.m4a", "../audio/en_vol13_ch3.m4a", "../audio/en_vol13_ch3.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_3._Layers_of_Delusion_and_the_Hindrance_Called_Superiority_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_3._Layers_of_Delusion_and_the_Hindrance_Called_Superiority_Leda.wav"]}, {"id": "ch4", "title": "Chapter 04 · Thirty Years of Endurance with Compulsion and the Flying Stones Outside Kyungnam University", "sources": ["audio/en_vol13_ch4.wav", "audio/en_vol13_ch4.m4a", "../audio/en_vol13_ch4.m4a", "../audio/en_vol13_ch4.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_4._Thirty_Years_of_Endurance_with_Compulsion_and_the_Flying_Stones_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_4._Thirty_Years_of_Endurance_with_Compulsion_and_the_Flying_Stones_Leda.wav"]}, {"id": "ch5", "title": "Chapter 05 · Cutting Off Offense and Contention at Once, and Walking Toward the Empty Mind of the Buddha", "sources": ["audio/en_vol13_ch5.wav", "audio/en_vol13_ch5.m4a", "../audio/en_vol13_ch5.m4a", "../audio/en_vol13_ch5.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_5._Cutting_Off_Offense_and_Walking_Toward_the_Empty_Buddha-Mind_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Chapter_5._Cutting_Off_Offense_and_Walking_Toward_the_Empty_Buddha-Mind_Leda.wav"]}, {"id": "appendix", "title": "Appendix · Seven Essential Dharma Sayings to Keep in Mind", "sources": ["audio/en_vol13_appendix.wav", "audio/en_vol13_appendix.m4a", "../audio/en_vol13_appendix.m4a", "../audio/en_vol13_appendix.wav", "audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_to_Keep_in_Mind_Leda.wav", "../audio/Vol13_See_the_Hindrances_Within_English_Audiobook_Appendix._Seven_Essential_Dharma_Sayings_to_Keep_in_Mind_Leda.wav"]}];
+      const SYNC_TIMINGS = {"preface": [[0.0, 52.34], [52.34, 86.25], [86.25, 115.81], [115.81, 159.94]], "ch1": [[0.0, 6.45], [6.45, 20.54], [20.54, 51.1], [51.1, 57.48], [57.48, 85.69], [85.69, 130.76], [130.76, 172.61], [172.61, 179.05], [179.05, 214.8], [214.8, 221.2], [221.2, 241.04]], "ch2": [[0.0, 7.13], [7.13, 21.49], [21.49, 44.91], [44.91, 64.56], [64.56, 69.45], [69.45, 90.65], [90.65, 96.55], [96.55, 126.16], [126.16, 153.62]], "ch3": [[0.0, 6.34], [6.34, 20.3], [20.3, 51.43], [51.43, 80.06], [80.06, 101.96], [101.96, 108.15], [108.15, 146.04], [146.04, 176.5], [176.5, 200.81]], "ch4": [[0.0, 8.73], [8.73, 24.38], [24.38, 38.3], [38.3, 66.04], [66.04, 71.02], [71.02, 111.56], [111.56, 144.31], [144.31, 151.44], [151.44, 177.6], [177.6, 219.72], [219.72, 248.89], [248.89, 275.96], [275.96, 303.99]], "ch5": [[0.0, 8.77], [8.77, 24.08], [24.08, 59.85], [59.85, 65.98], [65.98, 98.83], [98.83, 103.64], [103.64, 138.05], [138.05, 150.96], [150.96, 179.97], [179.97, 195.89]], "appendix": [[0.0, 4.99], [4.99, 11.02], [11.02, 30.22], [30.22, 48.69], [48.69, 62.58], [62.58, 81.36], [81.36, 99.43], [99.43, 120.1], [120.1, 139.81], [139.81, 143.49], [143.49, 156.78], [156.78, 170.14], [170.14, 182.53]]};
+      const BOOK_META = {"vol": "Volume 13", "bookTitle": "See the Hindrances Within", "file": "vol13_see_the_hindrances_within.html"};
+      const RESUME_KEY = 'bogapsa_en_resume_' + BOOK_META.file;
+
+      const audioBar = document.getElementById('audioBar');
+      const audioBarToggle = document.getElementById('audioBarToggle');
+      const audioBarClose = document.getElementById('audioBarClose');
+      const coverListenBtn = document.getElementById('coverListenBtn');
+      const playPauseBtn = document.getElementById('audPlayPause');
+      const prevBtn = document.getElementById('audPrev');
+      const nextBtn = document.getElementById('audNext');
+      const stopBtn = document.getElementById('audStop');
+      const seekInput = document.getElementById('audSeek');
+      const timeLabel = document.getElementById('audTime');
+      const rateSelect = document.getElementById('audRate');
+      const statusText = document.getElementById('audStatusText');
+      const bgmToggleBtn = document.getElementById('bgmToggle');
+      const bgmVolumeInput = document.getElementById('bgmVolume');
+
+      function setBar(show) {
+        audioBar.classList.toggle('hidden', !show);
+        document.body.classList.toggle('audio-open', show);
+        audioBarToggle.classList.toggle('active', show);
+      }
+      audioBarToggle.addEventListener('click', () => setBar(audioBar.classList.contains('hidden')));
+      audioBarClose.addEventListener('click', () => setBar(false));
+
+      const TempleBGM = (function createTempleBGM() {
+        let ctx = null, masterGain = null, droneNodes = [], chimeTimer = null, isRunning = false, enabled = true;
+        const bowlFreqs = [146.83, 164.81, 196.00, 220.00, 246.94, 293.66, 329.63, 440.00];
+        function getTargetVolume() { return Math.max(0, Math.min(1, Number(bgmVolumeInput ? bgmVolumeInput.value : 20) / 100)) * 0.2; }
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        }
+        function startDrone() {
+          if (!ctx || droneNodes.length > 0) return;
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass'; lowpass.frequency.setValueAtTime(340, ctx.currentTime);
+          lowpass.connect(masterGain);
+          [73.42, 110.00, 146.83].forEach((freq, i) => {
+            const osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = i === 0 ? 'sine' : 'triangle'; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            g.gain.setValueAtTime([0.22, 0.14, 0.08][i], ctx.currentTime);
+            osc.connect(g); g.connect(lowpass); osc.start();
+            droneNodes.push(osc, g);
+          });
+          droneNodes.push(lowpass);
+        }
+        function playSingingBowl() {
+          if (!ctx || !isRunning || !enabled) return;
+          const now = ctx.currentTime, baseFreq = bowlFreqs[Math.floor(Math.random() * bowlFreqs.length)];
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(baseFreq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 7.2);
+          osc.connect(gain); gain.connect(masterGain); osc.start(now); osc.stop(now + 7.4);
+        }
+        function scheduleNextBowl() { if (isRunning && enabled) chimeTimer = setTimeout(() => { playSingingBowl(); scheduleNextBowl(); }, 4600 + Math.random() * 4800); }
+        function start() {
+          if (!enabled || !ensureContext()) return;
+          startDrone(); isRunning = true;
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, getTargetVolume()), now + 1.2);
+          if (!chimeTimer) { playSingingBowl(); scheduleNextBowl(); }
+        }
+        function stop() {
+          isRunning = false;
+          if (chimeTimer) { clearTimeout(chimeTimer); chimeTimer = null; }
+          if (ctx && masterGain) {
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+          }
+        }
+        function updateVolume() { if (ctx && masterGain && isRunning && enabled) masterGain.gain.setTargetAtTime(Math.max(0.0001, getTargetVolume()), ctx.currentTime, 0.15); }
+        function setEnabled(val) { enabled = val; if (!enabled) stop(); }
+        return { start, stop, updateVolume, setEnabled, isEnabled: () => enabled };
+      })();
+
+      bgmToggleBtn.addEventListener('click', () => {
+        const next = !TempleBGM.isEnabled();
+        TempleBGM.setEnabled(next);
+        bgmToggleBtn.classList.toggle('active', next);
+        bgmToggleBtn.textContent = next ? '🎵 BGM On' : '🔇 BGM Off';
+        if (next && !audio.paused) TempleBGM.start();
+      });
+      bgmVolumeInput.addEventListener('input', () => TempleBGM.updateVolume());
+
+      const audio = document.createElement('audio');
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('webkit-playsinline', '');
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
+
+      let curIdx = 0, curSourceSlot = 0, preferredSourceSlot = 0, hasLoaded = false, isSeeking = false, wantPlaying = false, activeEl = null, pendingSeekSec = null, lastSaveTs = 0, lastPosStateTs = 0;
+
+      // ===== Auto-merged single-file English audiobook support =====
+      const BOOK_PREFIX = 'en_vol13';
+      let mergedBook = null;
+      let mergedChapterMap = {};
+      let isMergedMode = false;
+
+      fetch('audio/merged/chapters.json', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          const b = data && data.books && data.books[BOOK_PREFIX];
+          if (b && b.file && Array.isArray(b.chapters) && b.chapters.length) {
+            const cmap = {};
+            b.chapters.forEach(c => { cmap[c.id] = c; });
+            mergedBook = b;
+            mergedChapterMap = cmap;
+          }
+        })
+        .catch(() => {});
+
+      function getChapterRange(idx) {
+        const tr = TRACKS[idx];
+        return (tr && mergedBook) ? (mergedChapterMap[tr.id] || null) : null;
+      }
+      function findMergedIdx(absSec) {
+        let matched = curIdx;
+        for (let i = 0; i < TRACKS.length; i++) {
+          const ch = getChapterRange(i);
+          if (ch && absSec >= ch.start - 0.05) matched = i;
+        }
+        return matched;
+      }
+      function getLocalTime() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return Math.max(0, (audio.currentTime || 0) - ch.start);
+        }
+        return isFinite(audio.currentTime) ? audio.currentTime : 0;
+      }
+      function getLocalDur() {
+        if (isMergedMode) {
+          const ch = getChapterRange(curIdx);
+          if (ch) return ch.duration || Math.max(1, ch.end - ch.start);
+        }
+        return isFinite(audio.duration) ? audio.duration : 0;
+      }
+
+      function fmt(s) { if (!isFinite(s) || s < 0) return '00:00'; return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+
+      function saveResume(force) {
+        const now = Date.now();
+        if (!force && now - lastSaveTs < (document.hidden ? 5000 : 2000)) return;
+        const tr = TRACKS[curIdx];
+        if (!tr) return;
+        const t = Math.floor(getLocalTime());
+        if (t <= 0 && curIdx === 0 && !hasLoaded) return;
+        lastSaveTs = now;
+        const payload = { vol: BOOK_META.vol, bookTitle: BOOK_META.bookTitle, file: BOOK_META.file, trackIdx: curIdx, trackTitle: tr.title, time: t, savedAt: now };
+        try {
+          localStorage.setItem(RESUME_KEY, JSON.stringify(payload));
+          localStorage.setItem('bogapsa_en_last_audio', JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function updateMediaSession(tr, state) {
+        if (!('mediaSession' in navigator)) return;
+        try {
+          if (tr) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: tr.title, artist: BOOK_META.vol + ' · ' + BOOK_META.bookTitle, album: 'Bogapsa Dharma Digital Library',
+              artwork: [{ src: '../icons/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            });
+          }
+          if (state) navigator.mediaSession.playbackState = state;
+          navigator.mediaSession.setActionHandler('play', () => resumeAudio());
+          navigator.mediaSession.setActionHandler('pause', () => pauseAudio());
+          navigator.mediaSession.setActionHandler('previoustrack', () => playTrack(Math.max(0, curIdx - 1), 0));
+          navigator.mediaSession.setActionHandler('nexttrack', () => playTrack(Math.min(TRACKS.length - 1, curIdx + 1), 0));
+          try { navigator.mediaSession.setActionHandler('seekto', (d) => { if (d && typeof d.seekTime === 'number' && isFinite(audio.duration)) audio.currentTime = Math.max(0, Math.min(audio.duration, d.seekTime)); }); } catch (e) {}
+        } catch (e) {}
+      }
+
+      TRACKS.forEach((tr, tIdx) => {
+        const sec = document.getElementById(tr.id);
+        tr.segments = [];
+        if (!sec) return;
+        const valid = Array.from(sec.querySelectorAll('.chapter-title, .chapter-lead, h3.subhead, p, .insight-title, .aphorism-card, .reflection-list li'))
+          .filter(n => !n.closest('.colophon') && !n.closest('.page-footer') && (n.textContent || '').trim());
+        const arr = SYNC_TIMINGS[tr.id] || [];
+        valid.forEach((node, i) => {
+          const pair = arr[i] || [0, 0];
+          tr.segments.push({ el: node, startSec: pair[0], endSec: pair[1] });
+          node.style.cursor = 'pointer';
+          node.title = 'Double-click to listen from this paragraph';
+          node.addEventListener('dblclick', () => {
+            setBar(true);
+            playTrack(tIdx, pair[0]);
+          });
+        });
+      });
+
+      function syncHighlight() {
+        const tr = TRACKS[curIdx];
+        if (!tr || !tr.segments.length) return;
+        const cur = getLocalTime();
+        const found = tr.segments.find(s => cur >= s.startSec && cur < s.endSec) || tr.segments[tr.segments.length - 1];
+        if (found && found.el !== activeEl) {
+          if (activeEl) activeEl.classList.remove('tts-active');
+          activeEl = found.el;
+          activeEl.classList.add('tts-active');
+          if (!document.hidden) {
+            const rect = activeEl.getBoundingClientRect();
+            if (rect.top < 80 || rect.bottom > window.innerHeight - 130) activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function updateBtns(id, playing) {
+        document.querySelectorAll('.chapter-play-btn').forEach(b => {
+          const on = b.getAttribute('data-chapter') === id && playing;
+          b.classList.toggle('playing', on);
+          b.innerHTML = on ? '<span aria-hidden="true">⏸</span> Pause Chapter' : '<span aria-hidden="true">🎧</span> Listen from This Chapter';
+        });
+      }
+
+      function playTrack(idx, seekSec) {
+        if (idx < 0) idx = 0;
+        if (idx >= TRACKS.length) {
+          stopAll();
+          statusText.innerHTML = '<strong>Audiobook Complete</strong> · Press Listen to replay from the beginning';
+          return;
+        }
+        curIdx = idx; curSourceSlot = preferredSourceSlot; hasLoaded = true; wantPlaying = true;
+        const tr = TRACKS[curIdx];
+        const ch = getChapterRange(curIdx);
+        const offset = (typeof seekSec === 'number' && seekSec > 0) ? seekSec : 0;
+
+        if (mergedBook && ch) {
+          isMergedMode = true;
+          const targetAbs = ch.start + offset;
+          if (audio.dataset.mergedSrc === mergedBook.file && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+            pendingSeekSec = null;
+            audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, targetAbs));
+          } else {
+            pendingSeekSec = targetAbs;
+            audio.dataset.mergedSrc = mergedBook.file;
+            audio.src = encodeURI(mergedBook.file);
+            audio.load();
+          }
+        } else {
+          isMergedMode = false;
+          audio.dataset.mergedSrc = '';
+          pendingSeekSec = offset > 0 ? offset : null;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+        }
+
+        audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        statusText.innerHTML = '<strong>' + tr.title + '</strong> · Loading...';
+        updateMediaSession(tr, 'playing');
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            playPauseBtn.textContent = '⏸ Pause';
+            statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+            updateBtns(tr.id, true);
+            try { if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start(); } catch (e) {}
+          }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            playPauseBtn.textContent = '▶ Listen';
+            statusText.innerHTML = '<strong>Tap ▶ Listen once more</strong> · ' + tr.title;
+          });
+        }
+      }
+
+      function pauseAudio() {
+        wantPlaying = false; saveResume(true); audio.pause(); TempleBGM.stop();
+        updateMediaSession(TRACKS[curIdx], 'paused');
+        playPauseBtn.textContent = '▶ Resume';
+        updateBtns(TRACKS[curIdx] ? TRACKS[curIdx].id : null, false);
+      }
+
+      function resumeAudio() {
+        if (!hasLoaded) { playTrack(curIdx, 0); return; }
+        wantPlaying = true; audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+        updateMediaSession(TRACKS[curIdx], 'playing');
+        audio.play().then(() => {
+          playPauseBtn.textContent = '⏸ Pause';
+          updateBtns(TRACKS[curIdx].id, true);
+          if (!document.hidden && TempleBGM.isEnabled()) TempleBGM.start();
+        }).catch(() => {});
+      }
+
+      function stopAll() {
+        wantPlaying = false; audio.pause(); TempleBGM.stop();
+        const ch = isMergedMode ? getChapterRange(curIdx) : null;
+        audio.currentTime = ch ? ch.start : 0;
+        updateMediaSession(null, 'none');
+        if (activeEl) { activeEl.classList.remove('tts-active'); activeEl = null; }
+        playPauseBtn.textContent = '▶ Listen'; seekInput.value = '0';
+        timeLabel.textContent = '00:00 / ' + fmt(getLocalDur());
+        updateBtns(null, false);
+        statusText.innerHTML = '<strong>English Audiobook Ready</strong> · Full narration (7 tracks · 23:58) with paragraph sync';
+      }
+
+      audio.addEventListener('loadedmetadata', () => {
+        if (pendingSeekSec !== null && isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.1, pendingSeekSec));
+          pendingSeekSec = null;
+        }
+        if (!document.hidden) timeLabel.textContent = fmt(getLocalTime()) + ' / ' + fmt(getLocalDur());
+      });
+      audio.addEventListener('playing', () => {
+        if (!isMergedMode) preferredSourceSlot = curSourceSlot;
+        const tr = TRACKS[curIdx];
+        if (tr) {
+          playPauseBtn.textContent = '⏸ Pause';
+          statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+          updateBtns(tr.id, true);
+        }
+      });
+      audio.addEventListener('error', () => {
+        const tr = TRACKS[curIdx];
+        if (!tr || !wantPlaying || audio.ended) return;
+        if (isMergedMode) {
+          mergedBook = null; mergedChapterMap = {}; isMergedMode = false; audio.dataset.mergedSrc = '';
+          curSourceSlot = preferredSourceSlot;
+          audio.src = encodeURI(tr.sources[curSourceSlot] || tr.sources[0]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {});
+          return;
+        }
+        if (curSourceSlot + 1 < tr.sources.length) {
+          curSourceSlot++;
+          audio.src = encodeURI(tr.sources[curSourceSlot]);
+          audio.load();
+          audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+          audio.play().catch(() => {
+            playPauseBtn.textContent = '▶ Listen';
+            statusText.innerHTML = '<strong>Ready</strong> · Tap ▶ Listen to play ' + tr.title;
+          });
+        } else {
+          statusText.innerHTML = '<strong>Audio load failed</strong> · Check <code>en/audio/</code>';
+          playPauseBtn.textContent = '▶ Listen';
+        }
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (isSeeking || !isFinite(audio.duration) || audio.duration <= 0) return;
+        if (isMergedMode) {
+          const nextIdx = findMergedIdx(audio.currentTime);
+          if (nextIdx !== curIdx) {
+            if (sleepMode === 'chapter' && nextIdx > curIdx) { pauseAudio(); setSleepMode('off'); return; }
+            curIdx = nextIdx;
+            const tr = TRACKS[curIdx];
+            if (tr) {
+              updateMediaSession(tr, 'playing');
+              if (!document.hidden) {
+                statusText.innerHTML = '<strong>' + tr.title + '</strong> · Playing (' + (curIdx + 1) + '/' + TRACKS.length + ')';
+                updateBtns(tr.id, true);
+              }
+            }
+          }
+        }
+        if (!document.hidden) {
+          const lt = getLocalTime(), ld = getLocalDur();
+          if (ld > 0) {
+            seekInput.value = String(Math.round((lt / ld) * 1000));
+            timeLabel.textContent = fmt(lt) + ' / ' + fmt(ld);
+          }
+          syncHighlight();
+        }
+        saveResume(false);
+        const now = Date.now();
+        if (now - lastPosStateTs >= (document.hidden ? 5000 : 1000) && 'mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function') {
+          lastPosStateTs = now;
+          try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1.0, position: Math.min(audio.currentTime, audio.duration) }); } catch (e) {}
+        }
+      });
+      audio.addEventListener('ended', () => {
+        if (sleepMode === 'chapter') { pauseAudio(); setSleepMode('off'); return; }
+        if (isMergedMode) { stopAll(); statusText.innerHTML = '<strong>Audiobook Complete</strong>'; return; }
+        if (curIdx < TRACKS.length - 1) playTrack(curIdx + 1, 0);
+        else stopAll();
+      });
+
+      seekInput.addEventListener('input', () => { isSeeking = true; const ld = getLocalDur(); if (ld > 0) timeLabel.textContent = fmt((Number(seekInput.value) / 1000) * ld) + ' / ' + fmt(ld); });
+      seekInput.addEventListener('change', () => {
+        const ld = getLocalDur();
+        if (ld > 0) {
+          const lt = (Number(seekInput.value) / 1000) * ld;
+          const ch = isMergedMode ? getChapterRange(curIdx) : null;
+          audio.currentTime = ch ? Math.min(audio.duration - 0.1, ch.start + lt) : lt;
+          syncHighlight();
+        }
+        isSeeking = false;
+      });
+      playPauseBtn.addEventListener('click', () => { if (!hasLoaded) playTrack(curIdx, 0); else if (audio.paused) resumeAudio(); else pauseAudio(); });
+      stopBtn.addEventListener('click', stopAll);
+      prevBtn.addEventListener('click', () => playTrack(Math.max(0, curIdx - 1), 0));
+      nextBtn.addEventListener('click', () => playTrack(Math.min(TRACKS.length - 1, curIdx + 1), 0));
+      rateSelect.addEventListener('change', () => { audio.playbackRate = parseFloat(rateSelect.value) || 1.0; });
+      if (coverListenBtn) coverListenBtn.addEventListener('click', () => { setBar(true); playTrack(0, 0); });
+      document.querySelectorAll('.chapter-play-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = TRACKS.findIndex(t => t.id === btn.getAttribute('data-chapter'));
+          if (idx === -1) return;
+          setBar(true);
+          if (hasLoaded && curIdx === idx && !audio.paused) pauseAudio();
+          else playTrack(idx, 0);
+        });
+      });
+
+      const sleepBtn = document.getElementById('audSleepBtn');
+      const sleepModal = document.getElementById('sleepModal');
+      const sleepCloseBtn = document.getElementById('sleepCloseBtn');
+      const sleepOpts = document.querySelectorAll('#sleepOptions .sleep-option');
+      let sleepMode = 'off', sleepEndAt = 0, sleepTick = null;
+      function setSleepMode(mode) {
+        if (sleepTick) { clearInterval(sleepTick); sleepTick = null; }
+        audio.volume = 1.0; sleepMode = mode;
+        sleepOpts.forEach(o => o.classList.toggle('selected', o.getAttribute('data-sleep') === mode));
+        if (mode === 'off') { sleepBtn.classList.remove('active'); sleepBtn.textContent = '🌙 Timer'; return; }
+        sleepBtn.classList.add('active');
+        if (mode === 'chapter') { sleepBtn.textContent = '🌙 End Ch.'; return; }
+        sleepEndAt = Date.now() + parseInt(mode, 10) * 60 * 1000;
+        sleepTick = setInterval(() => {
+          const rem = Math.ceil((sleepEndAt - Date.now()) / 1000);
+          if (rem <= 0) { pauseAudio(); setSleepMode('off'); }
+          else { if (rem <= 8 && !audio.paused) audio.volume = Math.max(0.08, rem / 8); if (!document.hidden) sleepBtn.textContent = '🌙 ' + fmt(rem); }
+        }, 500);
+      }
+      sleepBtn.addEventListener('click', () => sleepModal.classList.add('open'));
+      sleepCloseBtn.addEventListener('click', () => sleepModal.classList.remove('open'));
+      sleepModal.addEventListener('click', e => { if (e.target === sleepModal) sleepModal.classList.remove('open'); });
+      sleepOpts.forEach(o => o.addEventListener('click', () => { setSleepMode(o.getAttribute('data-sleep')); sleepModal.classList.remove('open'); }));
+
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.get('resume') === '1') {
+          const raw = localStorage.getItem(RESUME_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            if (typeof saved.trackIdx === 'number' && saved.trackIdx >= 0 && saved.trackIdx < TRACKS.length) { setBar(true); playTrack(saved.trackIdx, saved.time || 0); }
+          }
+        }
+      } catch (e) {}
+
+      // Pause Web Audio BGM when screen turns off to avoid Android audio session interruption
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          TempleBGM.stop();
+          saveResume(true);
+        } else if (document.visibilityState === 'visible' && !audio.paused) {
+          syncHighlight();
+          if (TempleBGM.isEnabled()) TempleBGM.start();
+        }
+      });
+      window.addEventListener('beforeunload', () => { saveResume(true); audio.pause(); TempleBGM.stop(); });
+    })();
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
